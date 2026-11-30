@@ -10,6 +10,7 @@ import { plotsQueryOptions } from "@/api/plots.queries";
 import { TILLAGE_ACTIONS, type TillageAction, type Plot } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
 import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
 import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
 import { Input } from "@/components/ui/input";
@@ -207,32 +208,35 @@ function CreateTillage() {
         )}
 
         {step === "summary" && (
-          <dl className="divide-y rounded-lg border text-sm">
-            <SummaryRow
-              label={t("fieldCalendar.tillages.action")}
-              value={actionLabel}
-            />
-            <SummaryRow
-              label={t("fieldCalendar.tillages.date")}
-              value={new Date(watchedDate).toLocaleDateString()}
-            />
-            {watchedNotes && (
+          <div className="space-y-4">
+            <SelectedPlotsMap plots={selectedPlots} />
+            <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
-                label={t("fieldCalendar.tillages.notes")}
-                value={watchedNotes}
+                label={t("fieldCalendar.tillages.action")}
+                value={actionLabel}
               />
-            )}
-            <SummaryRow
-              label={t("fieldCalendar.plots.title")}
-              value={
-                <ul className="space-y-0.5">
-                  {selectedPlots.map((plot) => (
-                    <li key={plot.id}>{plot.name}</li>
-                  ))}
-                </ul>
-              }
-            />
-          </dl>
+              <SummaryRow
+                label={t("fieldCalendar.tillages.date")}
+                value={new Date(watchedDate).toLocaleDateString()}
+              />
+              {watchedNotes && (
+                <SummaryRow
+                  label={t("fieldCalendar.tillages.notes")}
+                  value={watchedNotes}
+                />
+              )}
+              <SummaryRow
+                label={t("fieldCalendar.plots.title")}
+                value={
+                  <ul className="space-y-0.5">
+                    {selectedPlots.map((plot) => (
+                      <li key={plot.id}>{plot.name}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </dl>
+          </div>
         )}
 
         <WizardNav

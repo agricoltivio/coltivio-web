@@ -1213,7 +1213,7 @@
         "saveFailed": "Le champ n'a pas pu être enregistré."
       },
       "drawArea": "Dessiner une surface",
-      "drawHint": "Place des points sur la carte et fais-les glisser pour les déplacer. Les petits points intermédiaires ajoutent un point. Valide à partir de 3 points. Un autre dessin sur le même champ s'ajoute à sa surface.",
+      "drawHint": "Place des points, clique sur le premier point pour terminer.",
       "undoPoint": "Défaire",
       "finishDrawing": "Utiliser la surface",
       "editDrawingHint": "Clique sur une surface dessinée pour la modifier.",

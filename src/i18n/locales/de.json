@@ -1213,7 +1213,7 @@
         "saveFailed": "Der Schlag konnte nicht gespeichert werden."
       },
       "drawArea": "Fläche zeichnen",
-      "drawHint": "Punkte auf die Karte setzen und zum Verschieben ziehen. Die kleinen Punkte dazwischen fügen einen Punkt ein. Ab 3 Punkten übernehmen. Eine weitere Zeichnung auf demselben Schlag kommt zur Fläche dazu.",
+      "drawHint": "Punkte setzen, zum Abschliessen den ersten Punkt anklicken.",
       "undoPoint": "Rückgängig",
       "finishDrawing": "Fläche übernehmen",
       "editDrawingHint": "Gezeichnete Fläche anklicken, um sie zu bearbeiten.",

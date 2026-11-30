@@ -18,6 +18,7 @@ import type { Plot, SowingPreset, SowingUnit } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
 import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
 import { PlotDivideSection, sumDivided } from "@/components/PlotDivideSection";
 import {
@@ -575,6 +576,21 @@ function CreateSowing() {
         {/* Step: summary */}
         {activeStep === "summary" && (
           <div className="space-y-4">
+            <SelectedPlotsMap
+              plots={selectedPlots}
+              amountLabels={Object.fromEntries(
+                selectedPlots.map((plot) => {
+                  // a split total per plot; a per-area rate (or a single plot) shows the entered amount
+                  const plotAmount = needsDivide
+                    ? parseFloat(amountsByPlot[plot.id] ?? "") || 0
+                    : roundedTotal;
+                  return [
+                    plot.id,
+                    `${plotAmount.toLocaleString(i18n.language, { maximumFractionDigits: 2 })} ${unitLabel}`,
+                  ];
+                }),
+              )}
+            />
             <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
                 label={t("fieldCalendar.sowings.seed")}

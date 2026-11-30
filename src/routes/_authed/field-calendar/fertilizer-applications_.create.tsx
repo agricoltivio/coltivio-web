@@ -25,6 +25,7 @@ import {
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
 import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
 import { PlotDivideSection, sumDivided } from "@/components/PlotDivideSection";
 import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
@@ -107,7 +108,7 @@ type FertilizerModalFormData = {
 };
 
 function CreateFertilizerApplication() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { confirmDelete, confirmDeleteDialog } = useConfirmDelete();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -611,6 +612,21 @@ function CreateFertilizerApplication() {
         {/* Step: summary */}
         {activeStep === "summary" && (
           <div className="space-y-4">
+            <SelectedPlotsMap
+              plots={selectedPlots}
+              amountLabels={Object.fromEntries(
+                selectedPlots.map((plot) => {
+                  // a single plot gets the whole amount, several plots their split from the divide step
+                  const plotAmount = isMultiPlot
+                    ? parseFloat(unitsByPlot[plot.id] ?? "") || 0
+                    : roundedTotal;
+                  return [
+                    plot.id,
+                    `${plotAmount.toLocaleString(i18n.language, { maximumFractionDigits: 2 })} ${fertilizerUnitLabel}`,
+                  ];
+                }),
+              )}
+            />
             <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
                 label={t("fieldCalendar.fertilizerApplications.fertilizer")}

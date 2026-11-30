@@ -26,6 +26,7 @@ import {
 import { insertVertexAfter } from "@/lib/ringMidpoints";
 import { MidpointMarkers } from "@/components/MidpointMarker";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 
 const EMPTY_STYLE: maplibregl.StyleSpecification = {
   version: 8,
@@ -42,6 +43,8 @@ type BaseLayer = "satellite" | "pixelkarte";
 
 // Clicks closer than this to the last point count as the same point
 const SAME_POINT_DISTANCE_PX = 6;
+// A click this close to the first point closes the outline (like drawing a plot)
+const CLOSE_DISTANCE_PX = 20;
 
 const EMPTY_COLLECTION: GeoJSON.FeatureCollection = {
   type: "FeatureCollection",
@@ -85,12 +88,14 @@ function drawnAreasCollection(
   };
 }
 
-// In-progress drawing outline; its points are draggable markers
+// In-progress drawing outline; its points are draggable markers. It only connects back to
+// the first point once closed.
 function drawingCollection(
   vertices: [number, number][],
+  closed: boolean,
 ): GeoJSON.FeatureCollection {
   if (vertices.length < 2) return EMPTY_COLLECTION;
-  const outline = vertices.length >= 3 ? [...vertices, vertices[0]] : vertices;
+  const outline = closed ? [...vertices, vertices[0]] : vertices;
   return {
     type: "FeatureCollection",
     features: [
@@ -144,23 +149,40 @@ export function PlotPickerMap({
   const selectedKey = selectedIds.join(",");
   const [drawing, setDrawing] = useState(false);
   const [drawnVertices, setDrawnVertices] = useState<[number, number][]>([]);
+  // a new outline is closed by clicking its first point; a reopened drawing is closed already
+  const [drawingClosed, setDrawingClosed] = useState(false);
   const [editedRing, setEditedRing] = useState<[number, number][] | null>(null);
-  // Earlier states of the drawing, so "undo" reverts the last action (added, inserted or moved point)
-  const [vertexHistory, setVertexHistory] = useState<[number, number][][]>([]);
+  // Earlier states of the drawing, so "undo" reverts the last action (added, inserted or moved
+  // point, closing the outline)
+  const [vertexHistory, setVertexHistory] = useState<
+    { vertices: [number, number][]; closed: boolean }[]
+  >([]);
   // Why the last "apply" changed nothing, shown until the drawing changes
   const [drawingProblem, setDrawingProblem] = useState<Exclude<
     DrawingOutcome,
     "applied"
   > | null>(null);
-  function changeVertices(nextVertices: [number, number][]) {
-    setVertexHistory((history) => [...history, drawnVertices]);
-    setDrawnVertices(nextVertices);
+  function rememberDrawing() {
+    setVertexHistory((history) => [
+      ...history,
+      { vertices: drawnVertices, closed: drawingClosed },
+    ]);
     setDrawingProblem(null);
+  }
+  function changeVertices(nextVertices: [number, number][]) {
+    rememberDrawing();
+    setDrawnVertices(nextVertices);
+  }
+  function closeDrawing() {
+    if (drawnVertices.length < 3) return;
+    rememberDrawing();
+    setDrawingClosed(true);
   }
   function undoVertexChange() {
     const previous = vertexHistory[vertexHistory.length - 1];
     if (!previous) return;
-    setDrawnVertices(previous);
+    setDrawnVertices(previous.vertices);
+    setDrawingClosed(previous.closed);
     setVertexHistory((history) => history.slice(0, -1));
     setDrawingProblem(null);
   }
@@ -171,7 +193,10 @@ export function PlotPickerMap({
       ),
     );
   }
-  const drawingSelfCrosses = drawing && isSelfCrossing(drawnVertices);
+  // a drag of the first point ends with a click on it, that click must not close the outline
+  const vertexDraggedRef = useRef(false);
+  const drawingSelfCrosses =
+    drawing && drawingClosed && isSelfCrossing(drawnVertices);
   // a reopened drawing counts only once it was changed, closing it unchanged loses nothing
   const hasUnappliedDrawing =
     drawing &&
@@ -342,21 +367,21 @@ export function PlotPickerMap({
   useEffect(() => {
     const source = mapRef.current?.getMap().getSource("drawing");
     if (source instanceof maplibregl.GeoJSONSource) {
-      source.setData(drawingCollection(drawnVertices));
+      source.setData(drawingCollection(drawnVertices, drawingClosed));
     }
-  }, [drawnVertices, mapReady]);
+  }, [drawnVertices, drawingClosed, mapReady]);
 
   function stopDrawing() {
     setDrawing(false);
     setDrawnVertices([]);
+    setDrawingClosed(false);
     setEditedRing(null);
     setVertexHistory([]);
     setDrawingProblem(null);
   }
 
   function finishDrawing() {
-    if (drawnVertices.length < 3 || drawingSelfCrosses || !onDrawComplete)
-      return;
+    if (!drawingClosed || drawingSelfCrosses || !onDrawComplete) return;
     const outcome = onDrawComplete(drawnVertices, editedRing);
     if (outcome !== "applied") {
       setDrawingProblem(outcome);
@@ -371,6 +396,7 @@ export function PlotPickerMap({
     if (!drawnArea || !onDrawComplete) return;
     const drawnRing = drawnRingAt(drawnArea, lngLat);
     setDrawnVertices(drawnRing);
+    setDrawingClosed(true);
     setEditedRing(drawnRing);
     setVertexHistory([]);
     setDrawingProblem(null);
@@ -445,9 +471,23 @@ export function PlotPickerMap({
           )
             return;
           if (drawing) {
+            if (drawingClosed) return; // closed: only dragging and inserting points
+            const map = mapRef.current;
+            // a click on (or next to) the first point closes the outline
+            if (drawnVertices.length >= 3 && map) {
+              const firstPoint = map.project(drawnVertices[0]);
+              if (
+                Math.hypot(
+                  firstPoint.x - event.point.x,
+                  firstPoint.y - event.point.y,
+                ) < CLOSE_DISTANCE_PX
+              ) {
+                closeDrawing();
+                return;
+              }
+            }
             // A double click (or a second click on the same spot) adds no second point there
             const lastVertex = drawnVertices[drawnVertices.length - 1];
-            const map = mapRef.current;
             if (lastVertex && map) {
               const lastPoint = map.project(lastVertex);
               if (
@@ -490,19 +530,44 @@ export function PlotPickerMap({
               latitude={lat}
               anchor="center"
               draggable
-              onDragStart={() => {
-                setVertexHistory((history) => [...history, drawnVertices]);
-                setDrawingProblem(null);
-              }}
+              onDragStart={rememberDrawing}
               onDrag={(event) => moveVertex(index, event.lngLat)}
+              onDragEnd={() => {
+                vertexDraggedRef.current = true;
+                setTimeout(() => {
+                  vertexDraggedRef.current = false;
+                }, 0);
+              }}
+              onClick={(event) => {
+                // the first point closes an open outline (map clicks on markers are ignored)
+                if (index !== 0 || drawingClosed || vertexDraggedRef.current)
+                  return;
+                event.originalEvent.stopPropagation();
+                closeDrawing();
+              }}
             >
               {/* larger transparent hit area around the visible point, easier to grab on a tablet */}
-              <div className="flex size-7 cursor-move items-center justify-center">
-                <div className="size-3 rounded-full border-2 border-[#db751d] bg-white" />
+              <div
+                className={cn(
+                  "flex size-7 items-center justify-center",
+                  index === 0 && !drawingClosed && drawnVertices.length >= 3
+                    ? "cursor-pointer"
+                    : "cursor-move",
+                )}
+              >
+                <div
+                  className={cn(
+                    "rounded-full border-2 border-[#db751d] bg-white",
+                    // the first point is larger while it can close the outline
+                    index === 0 && !drawingClosed && drawnVertices.length >= 3
+                      ? "size-4"
+                      : "size-3",
+                  )}
+                />
               </div>
             </Marker>
           ))}
-        {drawing && (
+        {drawing && drawingClosed && (
           <MidpointMarkers
             vertices={drawnVertices}
             className="border-[#db751d]"
@@ -562,7 +627,7 @@ export function PlotPickerMap({
                 <span className="text-sm text-destructive">
                   {t("fieldCalendar.plots.drawFailed")}
                 </span>
-              ) : (
+              ) : drawingClosed ? null : (
                 <span className="text-sm text-muted-foreground">
                   {t("fieldCalendar.plots.drawHint")}
                 </span>
@@ -588,7 +653,7 @@ export function PlotPickerMap({
               <Button
                 type="button"
                 size="sm"
-                disabled={drawnVertices.length < 3 || drawingSelfCrosses}
+                disabled={!drawingClosed || drawingSelfCrosses}
                 onClick={finishDrawing}
               >
                 {t("fieldCalendar.plots.finishDrawing")}
