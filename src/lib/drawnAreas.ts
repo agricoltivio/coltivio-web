@@ -10,6 +10,10 @@ export type DrawnArea = {
   size: number;
   // the drawn outlines this area was cut from (merged), kept so each drawing can be edited
   drawnRings: Ring[];
+  // The drawings cover the (nearly) whole plot: it's shown and toggled like a plot selected
+  // as a whole, with its own geometry and size. The drawings are still kept, so editing them
+  // away from the plot deselects it again.
+  wholePlot: boolean;
 };
 
 /** Stable empty default, so effects depending on drawn areas don't rerun every render. */
@@ -99,7 +103,12 @@ function coveredPart(plot: Plot, drawnRings: Ring[]): Coverage {
       : merged.geometry.coordinates;
   return {
     status: "partial",
-    area: { geometry: { type: "MultiPolygon", coordinates }, size, drawnRings },
+    area: {
+      geometry: { type: "MultiPolygon", coordinates },
+      size,
+      drawnRings,
+      wholePlot: false,
+    },
   };
 }
 
@@ -125,8 +134,8 @@ function sameRing(first: Ring, second: Ring): boolean {
 /**
  * Applies a new or edited drawing to a selection. Every plot the drawing touches is
  * selected with the covered part as its area; a second drawing on a plot adds to its
- * area. A plot the drawings cover (nearly) fully is selected as a whole, without a drawn
- * area. Plots already selected as a whole stay whole. When an existing drawing
+ * area. A plot the drawings cover (nearly) fully counts as the whole plot (`wholePlot`), but
+ * keeps the drawings. Plots already selected as a whole (clicked) stay whole. When an existing drawing
  * (`editedRing`) was changed, it is replaced in every plot it covered, and plots
  * that no drawing covers any more are deselected again.
  * `outcome` tells the caller when a new drawing changed nothing, so it can tell the user
@@ -203,9 +212,16 @@ export function applyDrawing({
       nextPlotIds = nextPlotIds.filter((selectedId) => selectedId !== plot.id);
       continue;
     }
-    // a (nearly) fully covered plot is selected as a whole, like a plot clicked on the map
-    if (coverage.status === "whole") delete nextAreas[plot.id];
-    else nextAreas[plot.id] = coverage.area;
+    // a (nearly) fully covered plot counts as the whole plot, but keeps its drawings
+    nextAreas[plot.id] =
+      coverage.status === "whole"
+        ? {
+            geometry: plot.geometry,
+            size: plot.size,
+            drawnRings: touchesPlot ? [...otherRings, drawnRing] : otherRings,
+            wholePlot: true,
+          }
+        : coverage.area;
     if (!nextPlotIds.includes(plot.id)) nextPlotIds.push(plot.id);
   }
   // Editing a drawing away from every plot is a valid change (it removes the drawing)

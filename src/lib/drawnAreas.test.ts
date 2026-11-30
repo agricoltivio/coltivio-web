@@ -101,8 +101,10 @@ describe("drawing on an empty selection", () => {
     );
     expect(next.outcome).toBe("applied");
     expect(next.plotIds).toEqual(["a"]);
-    // no drawn area: shown and toggled like a plot clicked on the map
-    expect(next.drawnAreas).toEqual({});
+    // shown and toggled like a plot clicked on the map, but the drawing is kept
+    expect(next.drawnAreas.a.wholePlot).toBe(true);
+    expect(next.drawnAreas.a.size).toBe(squareSize);
+    expect(next.drawnAreas.a.geometry.coordinates).toEqual(squareCoordinates);
   });
 
   test("a self-crossing drawing selects nothing", () => {
@@ -202,6 +204,7 @@ describe("withDrawnArea", () => {
         },
         size: 1234,
         drawnRings: [leftHalf],
+        wholePlot: false,
       },
     };
     expect(withDrawnArea(plot("a"), drawnAreas).size).toBe(1234);
@@ -331,7 +334,53 @@ describe("applyDrawing", () => {
       editedRing: leftHalf,
     });
     expect(edited.plotIds).toEqual(["a"]);
-    expect(edited.drawnAreas).toEqual({});
+    expect(edited.drawnAreas.a.wholePlot).toBe(true);
+    expect(edited.drawnAreas.a.size).toBe(squareSize);
+    expect(edited.drawnAreas.a.drawnRings).toEqual([grown]);
+  });
+
+  test("editing a drawing away from a plot it covered fully deselects that plot", () => {
+    // plot b lies right of a; the drawing covers a fully and the left half of b
+    const neighbour = plot("b", [
+      [
+        [
+          [8.001, 47],
+          [8.002, 47],
+          [8.002, 47.001],
+          [8.001, 47.001],
+          [8.001, 47],
+        ],
+      ],
+    ]);
+    const acrossBoth: [number, number][] = [
+      [7.9995, 46.9995],
+      [8.0015, 46.9995],
+      [8.0015, 47.0015],
+      [7.9995, 47.0015],
+    ];
+    const first = drawOn([plot("a"), neighbour], acrossBoth);
+    expect(first.plotIds).toEqual(["a", "b"]);
+    expect(first.drawnAreas.a.wholePlot).toBe(true);
+    expect(first.drawnAreas.b.wholePlot).toBe(false);
+
+    // the drawing is reopened on b and shrunk to b only
+    const onlyB: [number, number][] = [
+      [8.0012, 47.0002],
+      [8.0018, 47.0002],
+      [8.0018, 47.0008],
+      [8.0012, 47.0008],
+    ];
+    const edited = applyDrawing({
+      plots: [plot("a"), neighbour],
+      plotIds: first.plotIds,
+      drawnAreas: first.drawnAreas,
+      drawnRing: onlyB,
+      editedRing: acrossBoth,
+    });
+    expect(edited.outcome).toBe("applied");
+    expect(edited.plotIds).toEqual(["b"]);
+    expect(edited.drawnAreas.a).toBeUndefined();
+    expect(edited.drawnAreas.b.drawnRings).toEqual([onlyB]);
   });
 
   test("a drawing turf can't clip leaves the whole selection unchanged", () => {

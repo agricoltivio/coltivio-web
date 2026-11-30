@@ -156,7 +156,8 @@ export function MultiPlotPicker({
   }
   function toggle(plotId: string) {
     // clicking the rest of a partly drawn plot takes the whole plot, a second click deselects it
-    if (drawnAreas[plotId]) clearDrawnArea(plotId);
+    if (drawnAreas[plotId] && !drawnAreas[plotId].wholePlot)
+      clearDrawnArea(plotId);
     else if (value.includes(plotId)) remove(plotId);
     else add(plotId);
   }
@@ -170,11 +171,11 @@ export function MultiPlotPicker({
               key={plot.id}
               className="inline-flex items-center gap-1 rounded-full border bg-muted/40 py-1 pl-2.5 pr-1 text-sm"
             >
-              {drawnAreas[plot.id] && (
+              {drawnAreas[plot.id] && !drawnAreas[plot.id].wholePlot && (
                 <PencilIcon className="size-3 text-muted-foreground" />
               )}
               {plot.name}
-              {drawnAreas[plot.id] && (
+              {drawnAreas[plot.id] && !drawnAreas[plot.id].wholePlot && (
                 <span className="text-muted-foreground">
                   ({(drawnAreas[plot.id].size / 100).toFixed(1)} a)
                 </span>

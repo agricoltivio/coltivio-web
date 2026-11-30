@@ -58,7 +58,12 @@ function toFeatureCollection(
   drawnAreas: Record<string, DrawnArea> = NO_DRAWN_AREAS,
 ): GeoJSON.FeatureCollection {
   // a plot with a drawn area isn't highlighted as a whole, its drawn part is
-  const selected = new Set(selectedIds.filter((plotId) => !drawnAreas[plotId]));
+  // (a plot the drawings cover fully is highlighted as a whole)
+  const selected = new Set(
+    selectedIds.filter(
+      (plotId) => !drawnAreas[plotId] || drawnAreas[plotId].wholePlot,
+    ),
+  );
   return {
     type: "FeatureCollection",
     features: plots.map((plot) => ({
@@ -80,11 +85,14 @@ function drawnAreasCollection(
 ): GeoJSON.FeatureCollection {
   return {
     type: "FeatureCollection",
-    features: Object.entries(drawnAreas).map(([plotId, area]) => ({
-      type: "Feature",
-      properties: { plotId },
-      geometry: area.geometry,
-    })),
+    // a fully covered plot has no overlay: it's shown (and clicked) like a whole plot
+    features: Object.entries(drawnAreas)
+      .filter(([, area]) => !area.wholePlot)
+      .map(([plotId, area]) => ({
+        type: "Feature",
+        properties: { plotId },
+        geometry: area.geometry,
+      })),
   };
 }
 
@@ -670,7 +678,7 @@ export function PlotPickerMap({
                 <PencilIcon className="size-4" />
                 {t("fieldCalendar.plots.drawArea")}
               </Button>
-              {Object.keys(drawnAreas).length > 0 && (
+              {Object.values(drawnAreas).some((area) => !area.wholePlot) && (
                 <span className="text-sm text-muted-foreground">
                   {t("fieldCalendar.plots.editDrawingHint")}
                 </span>
