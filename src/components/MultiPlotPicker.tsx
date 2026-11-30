@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Fuse from "fuse.js";
-import { X } from "lucide-react";
+import { PencilIcon, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Plot } from "@/api/types";
 import {
@@ -20,6 +20,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PlotPickerMap } from "@/components/PlotPickerMap";
+import {
+  applyDrawing,
+  NO_DRAWN_AREAS,
+  type DrawingOutcome,
+  type DrawnArea,
+} from "@/lib/drawnAreas";
 
 type PlotOption = {
   value: string;
@@ -30,22 +36,53 @@ type PlotOption = {
 
 /**
  * Select one or more plots. Selected plots show as removable chips; more can be
- * added via the search combobox or by clicking polygons on the map.
+ * added via the search combobox or by clicking polygons on the map. With
+ * `onDrawnAreasChange`, an area can also be drawn on the map: every plot it touches
+ * is selected, and plots it only partly covers get the drawn part as their area.
  */
 export function MultiPlotPicker({
   plots,
   value,
   onChange,
+  drawnAreas = NO_DRAWN_AREAS,
+  onDrawnAreasChange,
   id,
 }: {
   plots: Plot[];
   value: string[];
   onChange: (plotIds: string[]) => void;
+  drawnAreas?: Record<string, DrawnArea>;
+  onDrawnAreasChange?: (drawnAreas: Record<string, DrawnArea>) => void;
   id?: string;
 }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [mapOpen, setMapOpen] = useState(false);
+  // closing the map unmounts it and would throw away points not applied yet
+  const [hasUnappliedDrawing, setHasUnappliedDrawing] = useState(false);
+  const [showUnappliedWarning, setShowUnappliedWarning] = useState(false);
+  function changeMapOpen(open: boolean) {
+    if (!open && hasUnappliedDrawing) {
+      setShowUnappliedWarning(true);
+      return;
+    }
+    setShowUnappliedWarning(false);
+    setMapOpen(open);
+  }
+
+  // Drawn areas of plots that are no longer selected (e.g. the form changed plotIds without
+  // this picker) are dropped, so a later whole-plot selection doesn't pick them up again
+  const valueKey = value.join(",");
+  useEffect(() => {
+    if (!onDrawnAreasChange) return;
+    const staleIds = Object.keys(drawnAreas).filter(
+      (plotId) => !value.includes(plotId),
+    );
+    if (staleIds.length === 0) return;
+    const remainingAreas = { ...drawnAreas };
+    for (const plotId of staleIds) delete remainingAreas[plotId];
+    onDrawnAreasChange(remainingAreas);
+  }, [valueKey, drawnAreas]);
 
   const options: PlotOption[] = useMemo(
     () =>
@@ -85,14 +122,43 @@ export function MultiPlotPicker({
     .map((plotId) => plots.find((p) => p.id === plotId))
     .filter((p): p is Plot => p != null);
 
+  // a plot added or removed as a whole drops its drawn area
+  function clearDrawnArea(plotId: string) {
+    if (!drawnAreas[plotId] || !onDrawnAreasChange) return;
+    const remainingAreas = { ...drawnAreas };
+    delete remainingAreas[plotId];
+    onDrawnAreasChange(remainingAreas);
+  }
   function add(plotId: string) {
     if (!value.includes(plotId)) onChange([...value, plotId]);
+    clearDrawnArea(plotId);
   }
   function remove(plotId: string) {
     onChange(value.filter((existingId) => existingId !== plotId));
+    clearDrawnArea(plotId);
+  }
+  function handleDrawComplete(
+    drawnRing: [number, number][],
+    editedRing: [number, number][] | null,
+  ): DrawingOutcome {
+    if (!onDrawnAreasChange) return "touches_no_plot";
+    const next = applyDrawing({
+      plots,
+      plotIds: value,
+      drawnAreas,
+      drawnRing,
+      editedRing,
+    });
+    if (next.outcome !== "applied") return next.outcome;
+    onChange(next.plotIds);
+    onDrawnAreasChange(next.drawnAreas);
+    return next.outcome;
   }
   function toggle(plotId: string) {
-    if (value.includes(plotId)) remove(plotId);
+    // clicking the rest of a partly drawn plot takes the whole plot, a second click deselects it
+    if (drawnAreas[plotId] && !drawnAreas[plotId].wholePlot)
+      clearDrawnArea(plotId);
+    else if (value.includes(plotId)) remove(plotId);
     else add(plotId);
   }
 
@@ -105,7 +171,15 @@ export function MultiPlotPicker({
               key={plot.id}
               className="inline-flex items-center gap-1 rounded-full border bg-muted/40 py-1 pl-2.5 pr-1 text-sm"
             >
+              {drawnAreas[plot.id] && !drawnAreas[plot.id].wholePlot && (
+                <PencilIcon className="size-3 text-muted-foreground" />
+              )}
               {plot.name}
+              {drawnAreas[plot.id] && !drawnAreas[plot.id].wholePlot && (
+                <span className="text-muted-foreground">
+                  ({(drawnAreas[plot.id].size / 100).toFixed(1)} a)
+                </span>
+              )}
               <button
                 type="button"
                 onClick={() => remove(plot.id)}
@@ -173,14 +247,29 @@ export function MultiPlotPicker({
         </Button>
       </div>
 
-      <Dialog open={mapOpen} onOpenChange={setMapOpen}>
+      <Dialog open={mapOpen} onOpenChange={changeMapOpen}>
         <DialogContent className="sm:max-w-[95vw]">
           <DialogHeader>
             <DialogTitle>{t("fieldCalendar.plots.selectPlot")}</DialogTitle>
           </DialogHeader>
-          <PlotPickerMap plots={plots} selectedIds={value} onPick={toggle} />
-          <DialogFooter>
-            <Button type="button" onClick={() => setMapOpen(false)}>
+          <PlotPickerMap
+            plots={plots}
+            selectedIds={value}
+            onPick={toggle}
+            drawnAreas={drawnAreas}
+            onDrawComplete={onDrawnAreasChange ? handleDrawComplete : undefined}
+            onUnappliedDrawingChange={(hasUnapplied) => {
+              setHasUnappliedDrawing(hasUnapplied);
+              if (!hasUnapplied) setShowUnappliedWarning(false);
+            }}
+          />
+          <DialogFooter className="items-center">
+            {showUnappliedWarning && (
+              <span className="text-sm text-destructive">
+                {t("fieldCalendar.plots.unappliedDrawing")}
+              </span>
+            )}
+            <Button type="button" onClick={() => changeMapOpen(false)}>
               {t("common.done")}
             </Button>
           </DialogFooter>

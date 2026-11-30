@@ -20,6 +20,8 @@ import {
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
+import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
 import { PlotDivideSection, sumDivided } from "@/components/PlotDivideSection";
 import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
 import {
@@ -110,7 +112,7 @@ type CropModalFormData = {
 
 
 function CreateHarvest() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { confirmDelete, confirmDeleteDialog } = useConfirmDelete();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -126,6 +128,8 @@ function CreateHarvest() {
   }
 
   const [step, setStep] = useState<WizardStep>("crop");
+  // parts of plots selected by drawing on the map, keyed by plot id
+  const [drawnAreas, setDrawnAreas] = useState<Record<string, DrawnArea>>({});
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
   const [savePresetOpen, setSavePresetOpen] = useState(false);
   const [managePresetsOpen, setManagePresetsOpen] = useState(false);
@@ -165,9 +169,7 @@ function CreateHarvest() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const selectedPlots = data.plotIds
-        .map((plotId) => plots.find((p) => p.id === plotId))
-        .filter((p): p is Plot => p != null);
+      // the same list as the plots/summary steps show (drawn areas applied)
       if (selectedPlots.length === 0) throw new Error("Plot not found");
 
       const kilosPerUnit = parseFloat(data.kilosPerUnit) || 0;
@@ -299,7 +301,9 @@ function CreateHarvest() {
   const selectedCrop = crops.find((c) => c.id === watchedCropId);
   const selectedPlots = watchedPlotIds
     .map((plotId) => plots.find((p) => p.id === plotId))
-    .filter((p): p is Plot => p != null);
+    .filter((p): p is Plot => p != null)
+    // drawn areas replace the geometry and size of partly covered plots
+    .map((plot) => withDrawnArea(plot, drawnAreas));
   const isMultiPlot = selectedPlots.length > 1;
   const isFixedAmountUnit = watchedUnit === "total_amount";
 
@@ -377,6 +381,21 @@ function CreateHarvest() {
           stepIndex={stepIndex}
           total={steps.length}
           label={t(`fieldCalendar.harvests.wizard.steps.${activeStep}`)}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={activeStep === "summary"}
+              canAdvance={
+                activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
+              }
+              saving={createMutation.isPending}
+              onBack={goBack}
+              onCancel={goToOverview}
+              onNext={goNext}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {/* Step: crop + date */}
@@ -554,6 +573,8 @@ function CreateHarvest() {
               plots={plots}
               value={watchedPlotIds}
               onChange={(ids) => setValue("plotIds", ids, { shouldDirty: true })}
+              drawnAreas={drawnAreas}
+              onDrawnAreasChange={setDrawnAreas}
             />
           </div>
         )}
@@ -574,6 +595,21 @@ function CreateHarvest() {
         {/* Step: summary */}
         {activeStep === "summary" && (
           <div className="space-y-4">
+            <SelectedPlotsMap
+              plots={selectedPlots}
+              amountLabels={Object.fromEntries(
+                selectedPlots.map((plot) => {
+                  // a single plot gets the whole amount, several plots their split from the divide step
+                  const plotKilos = isMultiPlot
+                    ? parseFloat(unitsByPlot[plot.id] ?? "") || 0
+                    : roundedTotal;
+                  return [
+                    plot.id,
+                    `${plotKilos.toLocaleString(i18n.language, { maximumFractionDigits: 1 })} kg`,
+                  ];
+                }),
+              )}
+            />
             <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
                 label={t("fieldCalendar.harvests.crop")}
@@ -634,18 +670,6 @@ function CreateHarvest() {
           </div>
         )}
 
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={activeStep === "summary"}
-          canAdvance={
-            activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
-          }
-          saving={createMutation.isPending}
-          onBack={goBack}
-          onCancel={goToOverview}
-          onNext={goNext}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
 
       {/* Save as preset dialog */}
