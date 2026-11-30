@@ -32,8 +32,8 @@ import {
   type MeadowGeometryError,
 } from "@/lib/meadowGeometry";
 import { Switch } from "@/components/ui/switch";
-import { MidpointMarker } from "@/components/MidpointMarker";
-import { insertVertexAfter, ringMidpoints } from "@/lib/ringMidpoints";
+import { MidpointMarkers } from "@/components/MidpointMarker";
+import { insertVertexAfter } from "@/lib/ringMidpoints";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { z } from "zod";
@@ -1424,19 +1424,17 @@ function PlotsMap() {
               </Marker>
             ))
           )}
-          {mode.type === "edit" && mode.rings.map((ring, rIdx) =>
-            ringMidpoints(ring, true).map(({ afterIndex, lngLat }) => (
-              <MidpointMarker
-                key={`edit-midpoint-${rIdx}-${afterIndex}`}
-                lngLat={lngLat}
-                className="border-blue-500"
-                onInsert={(insertedLngLat) => {
-                  dispatch({ type: "INSERT_EDIT_VERTEX", ringIndex: rIdx, afterIndex, lngLat: insertedLngLat });
-                  setToolError(null);
-                }}
-              />
-            ))
-          )}
+          {mode.type === "edit" && mode.rings.map((ring, rIdx) => (
+            <MidpointMarkers
+              key={`edit-midpoints-${rIdx}`}
+              vertices={ring}
+              className="border-blue-500"
+              onInsert={(afterIndex, insertedLngLat) => {
+                dispatch({ type: "INSERT_EDIT_VERTEX", ringIndex: rIdx, afterIndex, lngLat: insertedLngLat });
+                setToolError(null);
+              }}
+            />
+          ))}
 
           {/* Draggable vertex markers for closed polygon (split-area) */}
           {mode.type === "split" && mode.tool === "polygon" && mode.polygonClosed && mode.drawnVertices.map((vertex, i) => (
@@ -1445,14 +1443,13 @@ function PlotsMap() {
               <div className="w-3 h-3 rounded-full bg-white border-2 border-yellow-400 cursor-move shadow" />
             </Marker>
           ))}
-          {mode.type === "split" && mode.tool === "polygon" && mode.polygonClosed && ringMidpoints(mode.drawnVertices, true).map(({ afterIndex, lngLat }) => (
-            <MidpointMarker
-              key={`poly-midpoint-${afterIndex}`}
-              lngLat={lngLat}
+          {mode.type === "split" && mode.tool === "polygon" && mode.polygonClosed && (
+            <MidpointMarkers
+              vertices={mode.drawnVertices}
               className="border-yellow-400"
-              onInsert={(insertedLngLat) => dispatch({ type: "INSERT_POLYGON_VERTEX", afterIndex, lngLat: insertedLngLat })}
+              onInsert={(afterIndex, insertedLngLat) => dispatch({ type: "INSERT_POLYGON_VERTEX", afterIndex, lngLat: insertedLngLat })}
             />
-          ))}
+          )}
 
           {/* Draggable vertex markers for closed polygon (create) */}
           {mode.type === "create" && mode.closed && mode.drawnVertices.map((vertex, i) => (
@@ -1461,14 +1458,13 @@ function PlotsMap() {
               <div className="w-3 h-3 rounded-full bg-white border-2 border-green-500 cursor-move shadow" />
             </Marker>
           ))}
-          {mode.type === "create" && mode.closed && ringMidpoints(mode.drawnVertices, true).map(({ afterIndex, lngLat }) => (
-            <MidpointMarker
-              key={`create-midpoint-${afterIndex}`}
-              lngLat={lngLat}
+          {mode.type === "create" && mode.closed && (
+            <MidpointMarkers
+              vertices={mode.drawnVertices}
               className="border-green-500"
-              onInsert={(insertedLngLat) => dispatch({ type: "INSERT_POLYGON_VERTEX", afterIndex, lngLat: insertedLngLat })}
+              onInsert={(afterIndex, insertedLngLat) => dispatch({ type: "INSERT_POLYGON_VERTEX", afterIndex, lngLat: insertedLngLat })}
             />
-          ))}
+          )}
 
           <NavigationControl position="top-left" />
           <AttributionControl compact={false} position="bottom-right" />

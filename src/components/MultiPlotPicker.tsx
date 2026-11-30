@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Fuse from "fuse.js";
 import { PencilIcon, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -58,6 +58,31 @@ export function MultiPlotPicker({
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [mapOpen, setMapOpen] = useState(false);
+  // closing the map unmounts it and would throw away points not applied yet
+  const [hasUnappliedDrawing, setHasUnappliedDrawing] = useState(false);
+  const [showUnappliedWarning, setShowUnappliedWarning] = useState(false);
+  function changeMapOpen(open: boolean) {
+    if (!open && hasUnappliedDrawing) {
+      setShowUnappliedWarning(true);
+      return;
+    }
+    setShowUnappliedWarning(false);
+    setMapOpen(open);
+  }
+
+  // Drawn areas of plots that are no longer selected (e.g. the form changed plotIds without
+  // this picker) are dropped, so a later whole-plot selection doesn't pick them up again
+  const valueKey = value.join(",");
+  useEffect(() => {
+    if (!onDrawnAreasChange) return;
+    const staleIds = Object.keys(drawnAreas).filter(
+      (plotId) => !value.includes(plotId),
+    );
+    if (staleIds.length === 0) return;
+    const remainingAreas = { ...drawnAreas };
+    for (const plotId of staleIds) delete remainingAreas[plotId];
+    onDrawnAreasChange(remainingAreas);
+  }, [valueKey, drawnAreas]);
 
   const options: PlotOption[] = useMemo(
     () =>
@@ -221,7 +246,7 @@ export function MultiPlotPicker({
         </Button>
       </div>
 
-      <Dialog open={mapOpen} onOpenChange={setMapOpen}>
+      <Dialog open={mapOpen} onOpenChange={changeMapOpen}>
         <DialogContent className="sm:max-w-[95vw]">
           <DialogHeader>
             <DialogTitle>{t("fieldCalendar.plots.selectPlot")}</DialogTitle>
@@ -232,9 +257,18 @@ export function MultiPlotPicker({
             onPick={toggle}
             drawnAreas={drawnAreas}
             onDrawComplete={onDrawnAreasChange ? handleDrawComplete : undefined}
+            onUnappliedDrawingChange={(hasUnapplied) => {
+              setHasUnappliedDrawing(hasUnapplied);
+              if (!hasUnapplied) setShowUnappliedWarning(false);
+            }}
           />
-          <DialogFooter>
-            <Button type="button" onClick={() => setMapOpen(false)}>
+          <DialogFooter className="items-center">
+            {showUnappliedWarning && (
+              <span className="text-sm text-destructive">
+                {t("fieldCalendar.plots.unappliedDrawing")}
+              </span>
+            )}
+            <Button type="button" onClick={() => changeMapOpen(false)}>
               {t("common.done")}
             </Button>
           </DialogFooter>

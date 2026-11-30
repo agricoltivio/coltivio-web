@@ -81,11 +81,7 @@ function CreateTillage() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const selectedPlots = data.plotIds
-        .map((plotId) => plots.find((p) => p.id === plotId))
-        .filter((p): p is Plot => p != null)
-        // drawn areas replace the geometry and size of partly covered plots
-        .map((plot) => withDrawnArea(plot, drawnAreas));
+      // the same list as the plots/summary steps show (drawn areas applied)
       if (selectedPlots.length === 0) throw new Error("Plot not found");
 
       const response = await apiClient.POST("/v1/tillages/batch", {

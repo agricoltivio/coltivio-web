@@ -23,8 +23,8 @@ import {
   type DrawnArea,
   type DrawingOutcome,
 } from "@/lib/drawnAreas";
-import { insertVertexAfter, ringMidpoints } from "@/lib/ringMidpoints";
-import { MidpointMarker } from "@/components/MidpointMarker";
+import { insertVertexAfter } from "@/lib/ringMidpoints";
+import { MidpointMarkers } from "@/components/MidpointMarker";
 import { useTranslation } from "react-i18next";
 
 const EMPTY_STYLE: maplibregl.StyleSpecification = {
@@ -116,17 +116,20 @@ export function PlotPickerMap({
   onPick,
   drawnAreas = NO_DRAWN_AREAS,
   onDrawComplete,
+  onUnappliedDrawingChange,
 }: {
   plots: Plot[];
   selectedIds: string[];
   onPick: (plotId: string) => void;
   drawnAreas?: Record<string, DrawnArea>;
-  // editedRing: the drawing that was reopened and changed, null for a new one. Returns false
-  // when the drawing touches no plot: the drawing stays open with a message.
+  // editedRing: the drawing that was reopened and changed, null for a new one. Any outcome
+  // other than "applied" keeps the drawing open with a message saying why.
   onDrawComplete?: (
     drawnRing: [number, number][],
     editedRing: [number, number][] | null,
   ) => DrawingOutcome;
+  // true while there are placed or changed points that "apply" hasn't taken over yet
+  onUnappliedDrawingChange?: (hasUnappliedDrawing: boolean) => void;
 }) {
   const { t, i18n } = useTranslation();
   const mapRef = useRef<MapRef>(null);
@@ -169,6 +172,13 @@ export function PlotPickerMap({
     );
   }
   const drawingSelfCrosses = drawing && isSelfCrossing(drawnVertices);
+  // a reopened drawing counts only once it was changed, closing it unchanged loses nothing
+  const hasUnappliedDrawing =
+    drawing &&
+    (editedRing ? vertexHistory.length > 0 : drawnVertices.length > 0);
+  useEffect(() => {
+    onUnappliedDrawingChange?.(hasUnappliedDrawing);
+  }, [hasUnappliedDrawing]);
 
   const farm = useQuery(farmQueryOptions()).data;
 
@@ -492,19 +502,17 @@ export function PlotPickerMap({
               </div>
             </Marker>
           ))}
-        {drawing &&
-          ringMidpoints(drawnVertices, true).map(({ afterIndex, lngLat }) => (
-            <MidpointMarker
-              key={`midpoint-${afterIndex}`}
-              lngLat={lngLat}
-              className="border-[#db751d]"
-              onInsert={(insertedLngLat) =>
-                changeVertices(
-                  insertVertexAfter(drawnVertices, afterIndex, insertedLngLat),
-                )
-              }
-            />
-          ))}
+        {drawing && (
+          <MidpointMarkers
+            vertices={drawnVertices}
+            className="border-[#db751d]"
+            onInsert={(afterIndex, insertedLngLat) =>
+              changeVertices(
+                insertVertexAfter(drawnVertices, afterIndex, insertedLngLat),
+              )
+            }
+          />
+        )}
         {farm?.location?.coordinates && (
           <Marker
             longitude={farm.location.coordinates[0]}
@@ -549,6 +557,10 @@ export function PlotPickerMap({
               ) : drawingProblem === "only_whole_plots" ? (
                 <span className="text-sm text-destructive">
                   {t("fieldCalendar.plots.drawOnlyWholePlots")}
+                </span>
+              ) : drawingProblem === "failed" ? (
+                <span className="text-sm text-destructive">
+                  {t("fieldCalendar.plots.drawFailed")}
                 </span>
               ) : (
                 <span className="text-sm text-muted-foreground">

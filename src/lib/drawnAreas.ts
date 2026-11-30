@@ -25,30 +25,20 @@ const WHOLE_PLOT_SHARE = 0.995;
 const MIN_PLOT_SHARE = 0.01;
 const MIN_DRAWING_SHARE = 0.05;
 
-function samePoint(first: [number, number], second: [number, number]) {
-  return first[0] === second[0] && first[1] === second[1];
-}
-
-// The same point twice in a row (e.g. a double click, or the first point clicked again to
-// close the outline) isn't a corner: without this, turf.kinks reports it as a self-crossing
-function withoutRepeatedPoints(drawnRing: Ring): Ring {
-  const points: Ring = [];
-  for (const point of drawnRing) {
-    if (points.length === 0 || !samePoint(points[points.length - 1], point)) {
-      points.push(point);
-    }
-  }
-  while (points.length > 1 && samePoint(points[0], points[points.length - 1])) {
-    points.pop();
-  }
-  return points;
-}
-
 /** A drawing whose outline crosses itself has no well-defined area and is rejected. */
 export function isSelfCrossing(drawnRing: Ring): boolean {
-  const ring = withoutRepeatedPoints(drawnRing);
-  if (ring.length < 3) return false;
-  return turf.kinks(turf.polygon([[...ring, ring[0]]])).features.length > 0;
+  if (drawnRing.length < 3) return false;
+  try {
+    // same check as the plot editor (plots.tsx): cleanCoords drops a point placed twice (a
+    // double click, the first point clicked again), which turf.kinks would report as a crossing
+    return (
+      turf.kinks(turf.cleanCoords(turf.polygon([[...drawnRing, drawnRing[0]]])))
+        .features.length > 0
+    );
+  } catch {
+    // fewer than 3 distinct points: no area, nothing that could cross
+    return false;
+  }
 }
 
 function drawingArea(drawnRings: Ring[]): number {
@@ -62,16 +52,24 @@ function drawingArea(drawnRings: Ring[]): number {
 }
 
 /**
- * The part of a plot covered by the drawings together (overlapping drawings count once).
- * A fully covered plot gets its own geometry and size; null when the drawings cover nothing
- * or only a sliver of it.
+ * How the drawings cover a plot: a partial area, the whole plot (selected as a whole, without
+ * a drawn area), nothing (or only a sliver), or `failed` when turf can't clip the shapes.
  */
-function coveredPart(plot: Plot, drawnRings: Ring[]): DrawnArea | null {
+type Coverage =
+  | { status: "partial"; area: DrawnArea }
+  | { status: "whole" }
+  | { status: "not_covered" }
+  | { status: "failed" };
+
+/** The part of a plot covered by the drawings together (overlapping drawings count once). */
+function coveredPart(plot: Plot, drawnRings: Ring[]): Coverage {
   const plotFeature = turf.multiPolygon(plot.geometry.coordinates);
   const parts: GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon>[] = [];
-  for (const drawnRing of drawnRings) {
-    if (drawnRing.length < 3) continue;
-    try {
+  let merged: GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon> | null =
+    null;
+  try {
+    for (const drawnRing of drawnRings) {
+      if (drawnRing.length < 3) continue;
       const part = turf.intersect(
         turf.featureCollection<GeoJSON.Polygon | GeoJSON.MultiPolygon>([
           plotFeature,
@@ -79,52 +77,39 @@ function coveredPart(plot: Plot, drawnRings: Ring[]): DrawnArea | null {
         ]),
       );
       if (part) parts.push(part);
-    } catch {
-      // a broken plot geometry only leaves out this plot, not the whole selection
-      return null;
     }
+    if (parts.length === 0) return { status: "not_covered" };
+    merged =
+      parts.length === 1 ? parts[0] : turf.union(turf.featureCollection(parts));
+  } catch {
+    // a degenerate drawing (or plot geometry): the caller keeps the selection unchanged
+    return { status: "failed" };
   }
-  if (parts.length === 0) return null;
-  let merged: GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon> | null =
-    parts[0];
-  if (parts.length > 1) {
-    try {
-      merged = turf.union(turf.featureCollection(parts));
-    } catch {
-      return null;
-    }
-  }
-  if (!merged) return null;
+  if (!merged) return { status: "not_covered" };
   const plotArea = turf.area(plotFeature);
   const size = Math.round(turf.area(merged));
   const isSliver =
     size < plotArea * MIN_PLOT_SHARE &&
     size < drawingArea(drawnRings) * MIN_DRAWING_SHARE;
-  if (size === 0 || isSliver) return null;
-  // fully covered plots keep the drawings too, so editing them can deselect the plot again
-  if (size >= plotArea * WHOLE_PLOT_SHARE) {
-    return { geometry: plot.geometry, size: plot.size, drawnRings };
-  }
+  if (size === 0 || isSliver) return { status: "not_covered" };
+  if (size >= plotArea * WHOLE_PLOT_SHARE) return { status: "whole" };
   const coordinates =
     merged.geometry.type === "Polygon"
       ? [merged.geometry.coordinates]
       : merged.geometry.coordinates;
-  return { geometry: { type: "MultiPolygon", coordinates }, size, drawnRings };
+  return {
+    status: "partial",
+    area: { geometry: { type: "MultiPolygon", coordinates }, size, drawnRings },
+  };
 }
 
-/**
- * Intersects a drawn polygon with every plot. Returns the touched plots with the covered
- * part as their area. A self-crossing drawing touches nothing.
- */
-export function intersectDrawing(
-  plots: Plot[],
-  drawnRing: Ring,
-): { plotId: string; area: DrawnArea }[] {
-  if (drawnRing.length < 3 || isSelfCrossing(drawnRing)) return [];
-  return plots.flatMap((plot) => {
-    const area = coveredPart(plot, [drawnRing]);
-    return area ? [{ plotId: plot.id, area }] : [];
-  });
+function bboxesOverlap(first: GeoJSON.BBox, second: GeoJSON.BBox): boolean {
+  return (
+    first[0] <= second[2] &&
+    second[0] <= first[2] &&
+    first[1] <= second[3] &&
+    second[1] <= first[3]
+  );
 }
 
 function sameRing(first: Ring, second: Ring): boolean {
@@ -140,12 +125,14 @@ function sameRing(first: Ring, second: Ring): boolean {
 /**
  * Applies a new or edited drawing to a selection. Every plot the drawing touches is
  * selected with the covered part as its area; a second drawing on a plot adds to its
+ * area. A plot the drawings cover (nearly) fully is selected as a whole, without a drawn
  * area. Plots already selected as a whole stay whole. When an existing drawing
  * (`editedRing`) was changed, it is replaced in every plot it covered, and plots
  * that no drawing covers any more are deselected again.
  * `outcome` tells the caller when a new drawing changed nothing, so it can tell the user
- * instead of closing the drawing silently: it touches no plot (or crosses itself), or only
- * plots that are already selected as a whole.
+ * instead of closing the drawing silently: it touches no plot (or crosses itself), only
+ * plots that are already selected as a whole, or the shapes couldn't be clipped (`failed`,
+ * the whole selection stays as it was).
  */
 export function applyDrawing({
   plots,
@@ -167,19 +154,16 @@ export function applyDrawing({
   if (drawnRing.length < 3 || isSelfCrossing(drawnRing)) {
     return { plotIds, drawnAreas, outcome: "touches_no_plot" };
   }
+  const unchanged = { plotIds, drawnAreas };
   const selectedAsWhole = new Set(
     plotIds.filter((plotId) => !drawnAreas[plotId]),
   );
+  const drawingBbox = turf.bbox(turf.polygon([[...drawnRing, drawnRing[0]]]));
   const nextAreas = { ...drawnAreas };
   let nextPlotIds = [...plotIds];
   let touchesAnyPlot = false;
   let touchesPlotNotSelectedAsWhole = false;
   for (const plot of plots) {
-    const touchesPlot = coveredPart(plot, [drawnRing]) !== null;
-    if (touchesPlot) touchesAnyPlot = true;
-    if (selectedAsWhole.has(plot.id)) continue;
-    if (touchesPlot) touchesPlotNotSelectedAsWhole = true;
-
     const existingRings = drawnAreas[plot.id]?.drawnRings ?? [];
     const otherRings = editedRing
       ? existingRings.filter(
@@ -187,29 +171,59 @@ export function applyDrawing({
         )
       : existingRings;
     const coveredByEditedRing = otherRings.length !== existingRings.length;
+    // cheap pre-check, so only plots near the drawing are clipped
+    const nearDrawing = bboxesOverlap(
+      drawingBbox,
+      turf.bbox(turf.multiPolygon(plot.geometry.coordinates)),
+    );
+    if (!nearDrawing && !coveredByEditedRing) continue;
+
+    const drawingCoverage: Coverage = nearDrawing
+      ? coveredPart(plot, [drawnRing])
+      : { status: "not_covered" };
+    if (drawingCoverage.status === "failed") {
+      return { ...unchanged, outcome: "failed" };
+    }
+    const touchesPlot = drawingCoverage.status !== "not_covered";
+    if (touchesPlot) touchesAnyPlot = true;
+    if (selectedAsWhole.has(plot.id)) continue;
+    if (touchesPlot) touchesPlotNotSelectedAsWhole = true;
     if (!touchesPlot && !coveredByEditedRing) continue;
 
-    const rings = touchesPlot ? [...otherRings, drawnRing] : otherRings;
-    const area = coveredPart(plot, rings);
-    if (area) {
-      nextAreas[plot.id] = area;
-      if (!nextPlotIds.includes(plot.id)) nextPlotIds.push(plot.id);
-    } else {
+    // the drawing alone covers the plot when it has no other drawings: reuse that result
+    const coverage =
+      touchesPlot && otherRings.length === 0
+        ? drawingCoverage
+        : coveredPart(plot, touchesPlot ? [...otherRings, drawnRing] : otherRings);
+    if (coverage.status === "failed") {
+      return { ...unchanged, outcome: "failed" };
+    }
+    if (coverage.status === "not_covered") {
       delete nextAreas[plot.id];
       nextPlotIds = nextPlotIds.filter((selectedId) => selectedId !== plot.id);
+      continue;
     }
+    // a (nearly) fully covered plot is selected as a whole, like a plot clicked on the map
+    if (coverage.status === "whole") delete nextAreas[plot.id];
+    else nextAreas[plot.id] = coverage.area;
+    if (!nextPlotIds.includes(plot.id)) nextPlotIds.push(plot.id);
   }
   // Editing a drawing away from every plot is a valid change (it removes the drawing)
   if (editedRing === null && !touchesAnyPlot) {
-    return { plotIds, drawnAreas, outcome: "touches_no_plot" };
+    return { ...unchanged, outcome: "touches_no_plot" };
   }
   if (editedRing === null && !touchesPlotNotSelectedAsWhole) {
-    return { plotIds, drawnAreas, outcome: "only_whole_plots" };
+    return { ...unchanged, outcome: "only_whole_plots" };
   }
   return { plotIds: nextPlotIds, drawnAreas: nextAreas, outcome: "applied" };
 }
 
-export type DrawingOutcome = "applied" | "touches_no_plot" | "only_whole_plots";
+// failed: turf couldn't clip the drawing (e.g. a degenerate outline), nothing was changed
+export type DrawingOutcome =
+  | "applied"
+  | "touches_no_plot"
+  | "only_whole_plots"
+  | "failed";
 
 /** The drawing of a plot's drawn area that contains the point, else its first drawing. */
 export function drawnRingAt(
@@ -236,10 +250,3 @@ export function withDrawnArea(
     : plot;
 }
 
-/** Selected plots with drawn areas in place of their full geometry and size. */
-export function applyDrawnAreas(
-  plots: Plot[],
-  drawnAreas: Record<string, DrawnArea>,
-): Plot[] {
-  return plots.map((plot) => withDrawnArea(plot, drawnAreas));
-}

@@ -163,16 +163,12 @@ function CreateCropProtectionApplication() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const selectedPlotsForSubmit = data.plotIds
-        .map((plotId) => plots.find((p) => p.id === plotId))
-        .filter((p): p is Plot => p != null)
-        // drawn areas replace the geometry and size of partly covered plots
-        .map((plot) => withDrawnArea(plot, drawnAreas));
-      if (selectedPlotsForSubmit.length === 0) throw new Error("Plot not found");
+      // the same list as the plots/summary steps show (drawn areas applied)
+      if (selectedPlots.length === 0) throw new Error("Plot not found");
 
       const amountPerUnit = parseFloat(data.amountPerUnit) || 0;
       const numberOfUnits = parseFloat(data.numberOfUnits) || 0;
-      const multi = selectedPlotsForSubmit.length > 1;
+      const multi = selectedPlots.length > 1;
 
       const response = await apiClient.POST(
         "/v1/cropProtectionApplications/batch",
@@ -186,7 +182,7 @@ function CreateCropProtectionApplication() {
             additionalNotes: data.additionalNotes || undefined,
             // The divide step works in total-amount space (amountPerUnit ×
             // numberOfUnits); convert each plot's amount back to a unit count.
-            plots: selectedPlotsForSubmit.map((plot) => {
+            plots: selectedPlots.map((plot) => {
               if (!multi) {
                 return {
                   plotId: plot.id,

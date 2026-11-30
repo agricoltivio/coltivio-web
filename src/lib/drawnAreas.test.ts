@@ -3,10 +3,9 @@ import { describe, expect, test } from "vitest";
 import type { Plot } from "@/api/types";
 import {
   applyDrawing,
-  applyDrawnAreas,
   drawnRingAt,
-  intersectDrawing,
   isSelfCrossing,
+  withDrawnArea,
 } from "./drawnAreas";
 
 // a square plot of about 76 m × 111 m near 8° E / 47° N
@@ -70,25 +69,28 @@ const farAway: [number, number][] = [
   [9.001, 46.001],
 ];
 
-describe("intersectDrawing", () => {
+// a new drawing on an empty selection
+function drawOn(plots: Plot[], drawnRing: [number, number][]) {
+  return applyDrawing({
+    plots,
+    plotIds: [],
+    drawnAreas: {},
+    drawnRing,
+    editedRing: null,
+  });
+}
+
+describe("drawing on an empty selection", () => {
   test("keeps the covered part of a plot", () => {
-    const [touched] = intersectDrawing(
-      [plot("a")],
-      [
-        [8, 47],
-        [8.0005, 47],
-        [8.0005, 47.001],
-        [8, 47.001],
-      ],
-    );
-    expect(touched.plotId).toBe("a");
-    expect(touched.area.geometry.type).toBe("MultiPolygon");
+    const next = drawOn([plot("a")], leftHalf);
+    expect(next.plotIds).toEqual(["a"]);
+    expect(next.drawnAreas.a.geometry.type).toBe("MultiPolygon");
     // about half of the plot
-    expect(touched.area.size / squareSize).toBeCloseTo(0.5, 2);
+    expect(next.drawnAreas.a.size / squareSize).toBeCloseTo(0.5, 2);
   });
 
-  test("treats a drawing around the whole plot as the whole plot", () => {
-    const [touched] = intersectDrawing(
+  test("a drawing around the whole plot selects it as a whole", () => {
+    const next = drawOn(
       [plot("a")],
       [
         [7.999, 46.999],
@@ -97,15 +99,16 @@ describe("intersectDrawing", () => {
         [7.999, 47.002],
       ],
     );
-    expect(touched.plotId).toBe("a");
-    expect(touched.area.size).toBe(squareSize);
-    expect(touched.area.geometry.coordinates).toEqual(squareCoordinates);
+    expect(next.outcome).toBe("applied");
+    expect(next.plotIds).toEqual(["a"]);
+    // no drawn area: shown and toggled like a plot clicked on the map
+    expect(next.drawnAreas).toEqual({});
   });
 
   test("a self-crossing drawing selects nothing", () => {
     expect(isSelfCrossing(bowTie)).toBe(true);
     expect(isSelfCrossing(leftHalf)).toBe(false);
-    expect(intersectDrawing([plot("a")], bowTie)).toEqual([]);
+    expect(drawOn([plot("a")], bowTie).plotIds).toEqual([]);
   });
 
   test("keeps a small spot drawn inside a large plot", () => {
@@ -127,9 +130,9 @@ describe("intersectDrawing", () => {
       [8.0012, 47.000835],
       [8.001, 47.000835],
     ];
-    const [touched] = intersectDrawing([largePlot], spot);
-    expect(touched.plotId).toBe("large");
-    expect(touched.area.size / largePlot.size).toBeLessThan(0.01);
+    const next = drawOn([largePlot], spot);
+    expect(next.plotIds).toEqual(["large"]);
+    expect(next.drawnAreas.large.size / largePlot.size).toBeLessThan(0.01);
   });
 
   test("a point placed twice (double click, first point clicked again) isn't a self-crossing", () => {
@@ -170,50 +173,39 @@ describe("intersectDrawing", () => {
         ],
       ],
     ]);
-    const touched = intersectDrawing([plot("a"), neighbour], overlappingEdge);
-    expect(touched.map((entry) => entry.plotId)).toEqual(["a"]);
+    expect(drawOn([plot("a"), neighbour], overlappingEdge).plotIds).toEqual([
+      "a",
+    ]);
   });
 
   test("ignores plots outside the drawing and drawings with fewer than 3 points", () => {
+    expect(drawOn([plot("a")], farAway).plotIds).toEqual([]);
     expect(
-      intersectDrawing(
-        [plot("a")],
-        [
-          [9, 46],
-          [9.001, 46],
-          [9.001, 46.001],
-        ],
-      ),
-    ).toEqual([]);
-    expect(
-      intersectDrawing(
+      drawOn(
         [plot("a")],
         [
           [8, 47],
           [8.001, 47],
         ],
-      ),
+      ).plotIds,
     ).toEqual([]);
   });
 });
 
-describe("applyDrawnAreas", () => {
+describe("withDrawnArea", () => {
   test("replaces geometry and size only for plots with a drawn area", () => {
-    const [withArea, withoutArea] = applyDrawnAreas([plot("a"), plot("b")], {
+    const drawnAreas = {
       a: {
-        geometry: { type: "MultiPolygon", coordinates: squareCoordinates },
+        geometry: {
+          type: "MultiPolygon" as const,
+          coordinates: squareCoordinates,
+        },
         size: 1234,
-        drawnRings: [
-          [
-            [8, 47],
-            [8.0005, 47],
-            [8.0005, 47.001],
-          ],
-        ],
+        drawnRings: [leftHalf],
       },
-    });
-    expect(withArea.size).toBe(1234);
-    expect(withoutArea.size).toBe(squareSize);
+    };
+    expect(withDrawnArea(plot("a"), drawnAreas).size).toBe(1234);
+    expect(withDrawnArea(plot("b"), drawnAreas).size).toBe(squareSize);
   });
 });
 
@@ -317,7 +309,7 @@ describe("applyDrawing", () => {
     expect(edited.drawnAreas).toEqual({});
   });
 
-  test("an edited drawing that grows over the whole plot gives it its full size", () => {
+  test("an edited drawing that grows over the whole plot selects it as a whole", () => {
     const first = applyDrawing({
       plots: [plot("a")],
       plotIds: [],
@@ -339,7 +331,33 @@ describe("applyDrawing", () => {
       editedRing: leftHalf,
     });
     expect(edited.plotIds).toEqual(["a"]);
-    expect(edited.drawnAreas.a.size).toBe(squareSize);
-    expect(edited.drawnAreas.a.drawnRings).toEqual([grown]);
+    expect(edited.drawnAreas).toEqual({});
+  });
+
+  test("a drawing turf can't clip leaves the whole selection unchanged", () => {
+    const first = drawOn([plot("a")], leftHalf);
+    // a broken point in the plot geometry makes turf.intersect throw
+    const brokenPlot = plot("a", [
+      [
+        [
+          [8, 47],
+          [8.001, 47],
+          [8.001, 47.001],
+          [Number.NaN, 47.0005],
+          [8, 47.001],
+          [8, 47],
+        ],
+      ],
+    ]);
+    const edited = applyDrawing({
+      plots: [brokenPlot],
+      plotIds: first.plotIds,
+      drawnAreas: first.drawnAreas,
+      drawnRing: rightQuarter,
+      editedRing: leftHalf,
+    });
+    expect(edited.outcome).toBe("failed");
+    expect(edited.plotIds).toEqual(["a"]);
+    expect(edited.drawnAreas).toBe(first.drawnAreas);
   });
 });
