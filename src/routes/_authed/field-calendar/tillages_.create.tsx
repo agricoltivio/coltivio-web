@@ -152,6 +152,19 @@ function CreateTillage() {
           stepIndex={stepIndex}
           total={STEPS.length}
           label={t(`fieldCalendar.tillages.wizard.steps.${step}`)}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={step === "summary"}
+              canAdvance={stepValid(step)}
+              saving={createMutation.isPending}
+              onBack={() => setStep(STEPS[stepIndex - 1])}
+              onCancel={goToOverview}
+              onNext={() => setStep(STEPS[stepIndex + 1])}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {step === "plots" && (
@@ -239,16 +252,6 @@ function CreateTillage() {
           </div>
         )}
 
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={step === "summary"}
-          canAdvance={stepValid(step)}
-          saving={createMutation.isPending}
-          onBack={() => setStep(STEPS[stepIndex - 1])}
-          onCancel={goToOverview}
-          onNext={() => setStep(STEPS[stepIndex + 1])}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
       <DiscardChangesPrompt when={isDirty} />
     </PageContent>

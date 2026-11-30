@@ -344,6 +344,21 @@ function CreateSowing() {
           stepIndex={stepIndex}
           total={steps.length}
           label={t(`fieldCalendar.sowings.wizard.steps.${activeStep}`)}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={activeStep === "summary"}
+              canAdvance={
+                activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
+              }
+              saving={createMutation.isPending}
+              onBack={goBack}
+              onCancel={goToOverview}
+              onNext={goNext}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {/* Step: seed, crop + date */}
@@ -658,18 +673,6 @@ function CreateSowing() {
         {createMutation.isError && (
           <p className="text-sm text-destructive">{t("common.saveFailed")}</p>
         )}
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={activeStep === "summary"}
-          canAdvance={
-            activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
-          }
-          saving={createMutation.isPending}
-          onBack={goBack}
-          onCancel={goToOverview}
-          onNext={goNext}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
 
       {/* Save as preset dialog */}

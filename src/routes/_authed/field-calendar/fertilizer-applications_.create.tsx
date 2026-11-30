@@ -408,6 +408,23 @@ function CreateFertilizerApplication() {
           label={t(
             `fieldCalendar.fertilizerApplications.wizard.steps.${activeStep}`,
           )}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={activeStep === "summary"}
+              canAdvance={
+                activeStep === "summary"
+                  ? !divideInvalid
+                  : stepValid(activeStep)
+              }
+              saving={createMutation.isPending}
+              onBack={goBack}
+              onCancel={goToOverview}
+              onNext={goNext}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {/* Step: fertilizer + date */}
@@ -689,18 +706,6 @@ function CreateFertilizerApplication() {
           </div>
         )}
 
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={activeStep === "summary"}
-          canAdvance={
-            activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
-          }
-          saving={createMutation.isPending}
-          onBack={goBack}
-          onCancel={goToOverview}
-          onNext={goNext}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
 
       {/* Save as preset dialog */}
