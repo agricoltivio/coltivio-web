@@ -4004,7 +4004,7 @@ export interface components {
         GetV1JournalNegativeResponse: {
             error: string;
             /** @enum {string} */
-            code?: "invalid_geometry" | "sowing_unit_mismatch" | "seed_not_found" | "sowing_crop_mismatch" | "sowing_crop_required" | "crop_not_found" | "plot_not_found" | "seed_default_amount_without_unit" | "ear_tag_range_conflict" | "invalid_ear_tag_range" | "ear_tag_assigned" | "ear_tag_number_taken" | "invalid_sire" | "invalid_parent" | "invalid_date_range" | "crop_rotation_overlap" | "outdoor_schedule_overlap" | "outdoor_schedule_override_overlap" | "invalid_image" | "invalid_image_reference" | "too_many_pending_images" | "invalid_reference" | "farm_location_missing" | "unknown_weather_station";
+            code?: "invalid_geometry" | "sowing_unit_mismatch" | "seed_not_found" | "sowing_crop_mismatch" | "sowing_crop_required" | "crop_not_found" | "plot_not_found" | "seed_default_amount_without_unit" | "ear_tag_range_conflict" | "invalid_ear_tag_range" | "ear_tag_assigned" | "ear_tag_number_taken" | "invalid_sire" | "invalid_parent" | "invalid_date_range" | "crop_rotation_overlap" | "outdoor_schedule_overlap" | "outdoor_schedule_override_overlap" | "invalid_image" | "invalid_image_reference" | "too_many_pending_images" | "invalid_reference" | "farm_location_missing" | "unknown_weather_station" | "imported_value";
         };
         GetV1PrecipitationPositiveResponse: {
             data: {

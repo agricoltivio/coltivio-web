@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import {
   deletePrecipitation,
   setPrecipitation,
   type PrecipitationMeasurement,
+  weatherStationQueryOptions,
 } from "@/api/precipitation.queries";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,6 +41,14 @@ export function PrecipitationDialog({
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { confirmDelete, confirmDeleteDialog } = useConfirmDelete();
+  // A value entered by hand can always be deleted. An imported one only when it isn't from the current import
+  // station (import off or another station): the next import would bring it back.
+  const stationQuery = useQuery(weatherStationQueryOptions());
+  const canDelete =
+    measurement?.source === "manual" ||
+    (measurement?.source === "meteoswiss" &&
+      stationQuery.isSuccess &&
+      measurement.stationAbbr !== (stationQuery.data?.abbr ?? null));
   const [date, setDate] = useState(todayString());
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
@@ -130,8 +139,9 @@ export function PrecipitationDialog({
           )}
         </div>
         <DialogFooter className="gap-2">
-          {/* imported values aren't deleted (the import would bring them back); entering a value replaces them */}
-          {measurement?.source === "manual" && (
+          {/* values of the current station aren't deleted (the import would bring them back); entering a value
+              replaces them */}
+          {canDelete && (
             <Button
               variant="destructive"
               className="sm:mr-auto"

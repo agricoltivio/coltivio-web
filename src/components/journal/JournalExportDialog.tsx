@@ -31,7 +31,7 @@ export function JournalExportDialog({
   const [includePrecipitation, setIncludePrecipitation] = useState(true);
   // precipitation (chart and table) needs field calendar access
   const canReadPrecipitation = useFeatureAccess("field_calendar").canRead;
-  const MAX_EXPORT_YEARS = 5;
+  const MAX_EXPORT_YEARS = 2;
   const maxToDate = fromDate ? `${Number(fromDate.slice(0, 4)) + MAX_EXPORT_YEARS}${fromDate.slice(4)}` : "";
   const periodError = !fromDate || !toDate
     ? null
