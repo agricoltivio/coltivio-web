@@ -1,3 +1,4 @@
+import { requireFarmOwner } from "@/lib/requireFarmOwner";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -10,6 +11,7 @@ import {
 } from "@/components/JournalEntryForm";
 
 export const Route = createFileRoute("/_authed/journal/create")({
+  beforeLoad: ({ context: { queryClient } }) => requireFarmOwner(queryClient),
   component: FarmJournalCreatePage,
 });
 

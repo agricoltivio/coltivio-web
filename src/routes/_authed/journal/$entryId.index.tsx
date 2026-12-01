@@ -1,3 +1,4 @@
+import { requireFarmOwner } from "@/lib/requireFarmOwner";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authed/journal/$entryId/")({
+  beforeLoad: ({ context: { queryClient } }) => requireFarmOwner(queryClient),
   loader: ({ context: { queryClient }, params: { entryId } }) => {
     queryClient.ensureQueryData(farmJournalEntryQueryOptions(entryId));
   },

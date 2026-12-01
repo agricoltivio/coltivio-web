@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { plotQueryOptions } from "@/api/plots.queries";
 import { z } from "zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
 import { uploadPlotJournalImage } from "@/api/plotJournal.queries";
@@ -13,18 +14,24 @@ import {
 export const Route = createFileRoute(
   "/_authed/field-calendar/plots_/$plotId_/journal/create",
 )({
-  validateSearch: z.object({ returnTo: z.string().optional() }),
+  // from: "diary" when started from the diary: back and saving return there
+  validateSearch: z.object({ returnTo: z.string().optional(), from: z.enum(["diary"]).optional() }),
   component: PlotJournalCreatePage,
 });
 
 function PlotJournalCreatePage() {
   const { t } = useTranslation();
   const { plotId } = Route.useParams();
-  const { returnTo } = Route.useSearch();
+  const { returnTo, from } = Route.useSearch();
+  const plotName = useQuery(plotQueryOptions(plotId)).data?.name;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   function backToList() {
+    if (from === "diary") {
+      navigate({ to: "/journal" });
+      return;
+    }
     navigate({
       to: "/field-calendar/plots/$plotId/journal",
       params: { plotId },
@@ -70,6 +77,7 @@ function PlotJournalCreatePage() {
   return (
     <PageContent
       title={t("journal.add")}
+      description={plotName}
       showBackButton
       backTo={backToList}
     >

@@ -185,12 +185,11 @@ export const SECTIONS: readonly NavSection[] = [
   },
   {
     id: "journal",
-    labelKey: "nav.farmJournal",
+    labelKey: "nav.journal",
     icon: NotebookPen,
     to: "/journal",
     match: ["/journal"],
     requiresFarm: true,
-    ownerOnly: true,
     items: [],
   },
   {

@@ -1,12 +1,7 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { meQueryOptions } from "@/api/user.queries";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
+// The diary is open to every member (it shows the journals they can read); the farm journal pages
+// below it check for the owner themselves (requireFarmOwner)
 export const Route = createFileRoute("/_authed/journal")({
-  beforeLoad: async ({ context: { queryClient } }) => {
-    const me = await queryClient.ensureQueryData(meQueryOptions());
-    if (me.farmRole !== "owner") {
-      throw redirect({ to: "/dashboard" });
-    }
-  },
   component: () => <Outlet />,
 });
