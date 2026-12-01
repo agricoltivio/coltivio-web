@@ -159,7 +159,7 @@
     "registrationNumberOptional": "Marque auriculaire / numéro du herd-book (facultatif)",
     "originFarm": "Exploitation d'origine",
     "originFarmOptional": "Exploitation d'origine (facultative)",
-    "deleteExternalAnimalConfirm": "L'animal est supprimé et retiré comme mère ou père de ses descendants. Cette action est irréversible.",
+    "deleteExternalAnimalConfirm": "L'animal est supprimé et retiré comme mère ou père de ses descendants ainsi que comme père des entrées de gestation. Cette action est irréversible.",
     "fatherEarTagNumber": "N° boucle père",
     "children": "Descendants",
     "showDeceased": "Afficher les décédés",

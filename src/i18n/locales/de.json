@@ -159,7 +159,7 @@
     "registrationNumberOptional": "Ohrmarke / Herdebuchnummer (optional)",
     "originFarm": "Herkunftsbetrieb",
     "originFarmOptional": "Herkunftsbetrieb (optional)",
-    "deleteExternalAnimalConfirm": "Das Tier wird gelöscht und bei seinen Nachkommen als Mutter bzw. Vater entfernt. Das kann nicht rückgängig gemacht werden.",
+    "deleteExternalAnimalConfirm": "Das Tier wird gelöscht und bei seinen Nachkommen als Mutter bzw. Vater sowie in den Trächtigkeitseinträgen als Vatertier entfernt. Das kann nicht rückgängig gemacht werden.",
     "fatherEarTagNumber": "Ohrmarke Vater",
     "children": "Nachkommen",
     "showDeceased": "Verstorbene anzeigen",

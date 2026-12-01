@@ -250,7 +250,10 @@ function AnimalDetailPage() {
                 value={
                   animal.mother ? (
                     animal.mother.external ? (
-                      // An animal of another farm has no page of its own
+                      // An animal of another farm has no page of its own, only its dialog for writers
+                      !canWriteAnimals ? (
+                        `${animal.mother.name} (${t("animals.externalAnimal")})`
+                      ) : (
                       <Link
                         className={inlineLink}
                         to="/animals/external-animals"
@@ -258,6 +261,7 @@ function AnimalDetailPage() {
                       >
                         {animal.mother.name} ({t("animals.externalAnimal")})
                       </Link>
+                      )
                     ) : (
                       <Link
                         className={inlineLink}
@@ -277,7 +281,10 @@ function AnimalDetailPage() {
                 value={
                   animal.father ? (
                     animal.father.external ? (
-                      // An animal of another farm has no page of its own
+                      // An animal of another farm has no page of its own, only its dialog for writers
+                      !canWriteAnimals ? (
+                        `${animal.father.name} (${t("animals.externalAnimal")})`
+                      ) : (
                       <Link
                         className={inlineLink}
                         to="/animals/external-animals"
@@ -285,6 +292,7 @@ function AnimalDetailPage() {
                       >
                         {animal.father.name} ({t("animals.externalAnimal")})
                       </Link>
+                      )
                     ) : (
                       <Link
                         to="/animals/$animalId"

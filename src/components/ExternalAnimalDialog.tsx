@@ -28,7 +28,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { toLocalDateString } from "@/lib/utils";
 
 type ExternalAnimalFormData = {
   name: string;
@@ -87,7 +86,7 @@ export function ExternalAnimalDialog({
         name: data.name.trim(),
         type: data.type,
         sex: data.sex,
-        dateOfBirth: data.dateOfBirth || toLocalDateString(new Date()),
+        dateOfBirth: data.dateOfBirth,
         // An emptied field clears the value
         registrationNumber: data.registrationNumber.trim() || null,
         originFarm: data.originFarm.trim() || null,
@@ -192,7 +191,13 @@ export function ExternalAnimalDialog({
               <FieldLabel htmlFor="externalDateOfBirth">
                 {t("animals.dateOfBirth")}
               </FieldLabel>
-              <Input id="externalDateOfBirth" type="date" {...register("dateOfBirth")} />
+              {/* Required without a default: an unknown date must not silently become today */}
+              <Input
+                id="externalDateOfBirth"
+                type="date"
+                aria-invalid={!!errors.dateOfBirth}
+                {...register("dateOfBirth", { required: true })}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="externalRegistrationNumber">

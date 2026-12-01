@@ -159,7 +159,7 @@
     "registrationNumberOptional": "Marca auricolare / numero del libro genealogico (facoltativo)",
     "originFarm": "Azienda di provenienza",
     "originFarmOptional": "Azienda di provenienza (facoltativo)",
-    "deleteExternalAnimalConfirm": "L'animale viene eliminato e rimosso come madre o padre dai suoi discendenti. Questa azione non può essere annullata.",
+    "deleteExternalAnimalConfirm": "L'animale viene eliminato e rimosso come madre o padre dai suoi discendenti e come padre dalle registrazioni di gravidanza. Questa azione non può essere annullata.",
     "fatherEarTagNumber": "N° marchio padre",
     "children": "Discendenti",
     "showDeceased": "Mostra deceduti",

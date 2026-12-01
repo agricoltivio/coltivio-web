@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useCallback } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { z } from "zod";
 import { useState } from "react";
 import dagre from "@dagrejs/dagre";
@@ -134,6 +135,7 @@ function computeLayoutedElements(
 // Custom node component — defined outside the parent to keep nodeTypes stable
 function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
   const { t } = useTranslation();
+  const { canWrite: canWriteAnimals } = useFeatureAccess("animals");
   const { animal, isFocused, isConnected, hasFocus } = data;
   const isDead = !!animal.dateOfDeath;
   const referenceDate = animal.dateOfDeath
@@ -191,7 +193,8 @@ function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
       {isDead && (
         <div className="text-xs text-destructive/70">{t("animals.deceased")}</div>
       )}
-      {isFocused && (
+      {/* An animal of another farm only has its edit dialog, nothing to open without write access */}
+      {isFocused && (!animal.external || canWriteAnimals) && (
         <div className="mt-1 border-t pt-1">
           {/* An animal of another farm has no page of its own */}
           {animal.external ? (

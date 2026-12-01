@@ -159,7 +159,7 @@
     "registrationNumberOptional": "Ear tag / herd book number (optional)",
     "originFarm": "Farm of origin",
     "originFarmOptional": "Farm of origin (optional)",
-    "deleteExternalAnimalConfirm": "The animal is deleted and removed as mother or father from its offspring. This can't be undone.",
+    "deleteExternalAnimalConfirm": "The animal is deleted and removed as mother or father from its offspring and as sire from pregnancy entries. This can't be undone.",
     "fatherEarTagNumber": "Father Ear Tag No.",
     "children": "Children",
     "showDeceased": "Show deceased",
