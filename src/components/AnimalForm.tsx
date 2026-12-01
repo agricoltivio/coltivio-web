@@ -452,6 +452,7 @@ export function AnimalForm({
         <ExternalAnimalDialog
           initialType={animalType}
           initialSex={externalParentSex}
+          lockTypeAndSex
           onSaved={(saved) =>
             setValue(saved.sex === "female" ? "motherId" : "fatherId", saved.id, {
               shouldDirty: true,

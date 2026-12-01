@@ -47,6 +47,9 @@ export interface ExternalAnimalDialogProps {
   // Presets for a new animal, e.g. from the mother / father selection
   initialType?: AnimalType;
   initialSex?: AnimalSex;
+  // Opened from a mother / father selection: type and sex are given by it, another type wouldn't
+  // fit the child and the sex decides mother or father
+  lockTypeAndSex?: boolean;
   onSaved?: (animal: SavedExternalAnimal) => void;
   onClose: () => void;
 }
@@ -57,6 +60,7 @@ export function ExternalAnimalDialog({
   animal,
   initialType,
   initialSex,
+  lockTypeAndSex = false,
   onSaved,
   onClose,
 }: ExternalAnimalDialogProps) {
@@ -150,7 +154,7 @@ export function ExternalAnimalDialog({
                   name="type"
                   control={control}
                   render={({ field }) => (
-                    <Select value={field.value} onValueChange={field.onChange}>
+                    <Select value={field.value} onValueChange={field.onChange} disabled={lockTypeAndSex}>
                       <SelectTrigger id="externalType" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
@@ -171,7 +175,7 @@ export function ExternalAnimalDialog({
                   name="sex"
                   control={control}
                   render={({ field }) => (
-                    <Select value={field.value} onValueChange={field.onChange}>
+                    <Select value={field.value} onValueChange={field.onChange} disabled={lockTypeAndSex}>
                       <SelectTrigger id="externalSex" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
