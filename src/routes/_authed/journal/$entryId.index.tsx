@@ -45,6 +45,8 @@ function FarmJournalEntryPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["farmJournal"] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       navigate({ to: "/journal" });
     },
   });

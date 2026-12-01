@@ -1958,9 +1958,13 @@
       "stationNearest": "Stazioni nelle vicinanze",
       "stationDetails": "{{distance}} km · {{altitude}} m s.l.m. · {{canton}}",
       "stationLocationMissing": "Per le stazioni nelle vicinanze l'azienda ha bisogno di una posizione.",
-      "stationSource": "Fonte: MeteoSvizzera"
+      "stationSource": "Fonte: MeteoSvizzera",
+      "amountInvalid": "Inserisci una quantità tra 0 e {{max}} mm.",
+      "saveFailed": "Salvataggio non riuscito. Riprova."
     },
-    "exportIncludePrecipitation": "Includere le precipitazioni (grafico e tabella)"
+    "exportIncludePrecipitation": "Includere le precipitazioni (grafico e tabella)",
+    "exportPeriodReversed": "La data di fine non può precedere la data di inizio.",
+    "exportPeriodTooLong": "Il periodo può coprire al massimo {{years}} anni."
   },
   "users": {
     "title": "Utenti",

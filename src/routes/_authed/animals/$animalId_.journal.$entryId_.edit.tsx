@@ -54,6 +54,8 @@ function AnimalJournalEditPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["animalJournal", animalId] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       queryClient.invalidateQueries({
         queryKey: ["animalJournal", "entry", entryId],
       });

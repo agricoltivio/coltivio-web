@@ -52,6 +52,8 @@ function FarmJournalEditPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["farmJournal"] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       backToEntry();
     },
   });

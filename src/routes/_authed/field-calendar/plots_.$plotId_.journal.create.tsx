@@ -70,6 +70,8 @@ function PlotJournalCreatePage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["plotJournal", plotId] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       backToList();
     },
   });

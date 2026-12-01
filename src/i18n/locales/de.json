@@ -1958,9 +1958,13 @@
       "stationNearest": "Stationen in der Nähe",
       "stationDetails": "{{distance}} km · {{altitude}} m ü. M. · {{canton}}",
       "stationLocationMissing": "Für die Stationen in der Nähe braucht der Hof einen Standort.",
-      "stationSource": "Quelle: MeteoSchweiz"
+      "stationSource": "Quelle: MeteoSchweiz",
+      "amountInvalid": "Gib eine Menge zwischen 0 und {{max}} mm ein.",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte versuche es nochmals."
     },
-    "exportIncludePrecipitation": "Niederschlag einfügen (Diagramm und Tabelle)"
+    "exportIncludePrecipitation": "Niederschlag einfügen (Diagramm und Tabelle)",
+    "exportPeriodReversed": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+    "exportPeriodTooLong": "Der Zeitraum darf höchstens {{years}} Jahre umfassen."
   },
   "users": {
     "title": "Benutzer",

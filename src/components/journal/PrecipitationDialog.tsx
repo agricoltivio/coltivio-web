@@ -17,11 +17,13 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useConfirmDelete } from "@/components/useConfirmDelete";
+import { toLocalDateString } from "@/lib/utils";
 
-// "YYYY-MM-DD" in local time
+// the API's limit for one day
+const MAX_AMOUNT_MM = 1000;
+
 function todayString() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  return toLocalDateString(new Date());
 }
 
 /** Enter the precipitation of a day, or change / delete an existing value. One value per day. */
@@ -42,13 +44,6 @@ export function PrecipitationDialog({
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
 
-  // Start from the edited value (or empty) each time the dialog opens
-  useEffect(() => {
-    if (!open) return;
-    setDate(measurement ? measurement.date.slice(0, 10) : todayString());
-    setAmount(measurement ? String(measurement.amountMm) : "");
-    setNote(measurement?.note ?? "");
-  }, [open, measurement]);
 
   const onSaved = () => {
     queryClient.invalidateQueries({ queryKey: ["precipitation"] });
@@ -67,8 +62,23 @@ export function PrecipitationDialog({
     onSuccess: onSaved,
   });
 
+  // Start from the edited value (or empty) each time the dialog opens
+  useEffect(() => {
+    if (!open) return;
+    setDate(measurement ? measurement.date.slice(0, 10) : todayString());
+    setAmount(measurement ? String(measurement.amountMm) : "");
+    setNote(measurement?.note ?? "");
+    saveMutation.reset();
+    deleteMutation.reset();
+    // only when opening, the mutations are stable
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, measurement]);
+
   const amountNumber = Number(amount.replace(",", "."));
-  const canSave = date !== "" && amount.trim() !== "" && Number.isFinite(amountNumber) && amountNumber >= 0;
+  const amountValid = amount.trim() !== "" && Number.isFinite(amountNumber) && amountNumber >= 0 && amountNumber <= MAX_AMOUNT_MM;
+  // a typed date isn't limited by the picker's max
+  const dateValid = date !== "" && date <= todayString();
+  const canSave = dateValid && amountValid;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -104,15 +114,24 @@ export function PrecipitationDialog({
             <Label htmlFor="precipitation-note">{t("journal.precipitation.note")}</Label>
             <Input id="precipitation-note" value={note} onChange={(event) => setNote(event.target.value)} />
           </div>
+          {amount.trim() !== "" && !amountValid && (
+            <p className="text-sm text-destructive">
+              {t("journal.precipitation.amountInvalid", { max: MAX_AMOUNT_MM })}
+            </p>
+          )}
           {measurement === null && (
             <p className="text-xs text-muted-foreground">{t("journal.precipitation.overwriteInfo")}</p>
+          )}
+          {(saveMutation.isError || deleteMutation.isError) && (
+            <p className="text-sm text-destructive">{t("journal.precipitation.saveFailed")}</p>
           )}
           {measurement?.source === "meteoswiss" && (
             <p className="text-xs text-muted-foreground">{t("journal.precipitation.stationSource")}</p>
           )}
         </div>
         <DialogFooter className="gap-2">
-          {measurement && (
+          {/* imported values aren't deleted (the import would bring them back); entering a value replaces them */}
+          {measurement?.source === "manual" && (
             <Button
               variant="destructive"
               className="sm:mr-auto"

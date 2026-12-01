@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRightIcon, CloudRainIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -40,13 +40,14 @@ export function PrecipitationTab({ canEdit }: { canEdit: boolean }) {
     () => [...new Set(monthlyTotals.map((total) => total.year))].sort((first, second) => first - second),
     [monthlyTotals],
   );
-  const [selectedYears, setSelectedYears] = useState<number[]>([]);
-  // Once the data is there, start with the latest years
-  useEffect(() => {
-    if (selectedYears.length === 0 && availableYears.length > 0) {
-      setSelectedYears(availableYears.slice(-INITIAL_YEAR_COUNT));
-    }
-  }, [availableYears, selectedYears.length]);
+  const [chosenYears, setSelectedYears] = useState<number[] | null>(null);
+  // The latest years until the user picks; years without values (any more) drop out
+  const selectedYears = useMemo(() => {
+    const years = (chosenYears ?? availableYears.slice(-INITIAL_YEAR_COUNT)).filter((year) =>
+      availableYears.includes(year),
+    );
+    return years.length > 0 ? years : availableYears.slice(-INITIAL_YEAR_COUNT);
+  }, [chosenYears, availableYears]);
 
   const yearColors = useMemo(() => assignYearColors(availableYears), [availableYears]);
   const yearData: YearData[] = useMemo(
@@ -102,12 +103,12 @@ export function PrecipitationTab({ canEdit }: { canEdit: boolean }) {
   }, [measurements, selectedYears, i18n.language]);
 
   function toggleYear(year: number) {
-    setSelectedYears((previous) =>
-      previous.includes(year)
-        ? previous.length > 1
-          ? previous.filter((selected) => selected !== year)
-          : previous
-        : [...previous, year].sort((first, second) => first - second),
+    setSelectedYears(
+      selectedYears.includes(year)
+        ? selectedYears.length > 1
+          ? selectedYears.filter((selected) => selected !== year)
+          : selectedYears
+        : [...selectedYears, year].sort((first, second) => first - second),
     );
   }
 

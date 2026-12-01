@@ -1958,9 +1958,13 @@
       "stationNearest": "Stations nearby",
       "stationDetails": "{{distance}} km · {{altitude}} m a.s.l. · {{canton}}",
       "stationLocationMissing": "The farm needs a location for the stations nearby.",
-      "stationSource": "Source: MeteoSwiss"
+      "stationSource": "Source: MeteoSwiss",
+      "amountInvalid": "Enter an amount between 0 and {{max}} mm.",
+      "saveFailed": "Saving failed. Please try again."
     },
-    "exportIncludePrecipitation": "Include precipitation (chart and table)"
+    "exportIncludePrecipitation": "Include precipitation (chart and table)",
+    "exportPeriodReversed": "The end date can't be before the start date.",
+    "exportPeriodTooLong": "The period can span at most {{years}} years."
   },
   "users": {
     "title": "Users",

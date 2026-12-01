@@ -40,7 +40,16 @@ export function JournalEntriesTab() {
       search: search || undefined,
     }),
   );
-  const entries = useMemo(() => query.data?.pages.flatMap((page) => page.entries) ?? [], [query.data]);
+  // An entry added between two page loads moves the offsets: one already shown can come again
+  const entries = useMemo(() => {
+    const seen = new Set<string>();
+    return (query.data?.pages.flatMap((page) => page.entries) ?? []).filter((entry) => {
+      const key = `${entry.type}-${entry.id}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [query.data]);
   const readableTypes = query.data?.pages[0]?.readableTypes ?? [];
 
   // Month sections, in the order the entries come (newest first)
@@ -174,6 +183,9 @@ export function JournalEntriesTab() {
         ))
       )}
 
+      {query.isFetchNextPageError && (
+        <p className="text-center text-sm text-destructive">{t("common.error")}</p>
+      )}
       {query.hasNextPage && (
         <div className="flex justify-center">
           <Button variant="outline" disabled={query.isFetchingNextPage} onClick={() => query.fetchNextPage()}>

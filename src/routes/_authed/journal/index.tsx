@@ -48,18 +48,18 @@ function DiaryPage() {
   const plotsQuery = useQuery({ ...plotsQueryOptions(), enabled: picking === "plot" });
   const animalsQuery = useQuery({ ...animalsQueryOptions(true), enabled: picking === "animal" });
 
-  const newEntryOptions = [
-    ...(isOwner ? [{ key: "farm" as const, label: t("journal.newEntryFarm"), icon: HomeIcon }] : []),
-    ...(fieldCalendar.canWrite ? [{ key: "plot" as const, label: t("journal.newEntryPlot"), icon: LeafIcon }] : []),
-    ...(animalAccess.canWrite
-      ? [{ key: "animal" as const, label: t("journal.newEntryAnimal"), icon: PawPrintIcon }]
-      : []),
-    ...(fieldCalendar.canWrite
-      ? [{ key: "precipitation" as const, label: t("journal.newEntryPrecipitation"), icon: CloudRainIcon }]
-      : []),
-  ];
+  type NewEntryKey = "farm" | "plot" | "animal" | "precipitation";
+  const newEntryOptions: { key: NewEntryKey; label: string; icon: typeof HomeIcon }[] = [];
+  if (isOwner) newEntryOptions.push({ key: "farm", label: t("journal.newEntryFarm"), icon: HomeIcon });
+  if (fieldCalendar.canWrite) newEntryOptions.push({ key: "plot", label: t("journal.newEntryPlot"), icon: LeafIcon });
+  if (animalAccess.canWrite) {
+    newEntryOptions.push({ key: "animal", label: t("journal.newEntryAnimal"), icon: PawPrintIcon });
+  }
+  if (fieldCalendar.canWrite) {
+    newEntryOptions.push({ key: "precipitation", label: t("journal.newEntryPrecipitation"), icon: CloudRainIcon });
+  }
 
-  function chooseNewEntry(key: (typeof newEntryOptions)[number]["key"]) {
+  function chooseNewEntry(key: NewEntryKey) {
     if (key === "farm") navigate({ to: "/journal/create" });
     else if (key === "precipitation") setPrecipitationOpen(true);
     else setPicking(key);
@@ -120,6 +120,7 @@ function DiaryPage() {
         open={picking === "plot"}
         onOpenChange={(open) => !open && setPicking(null)}
         title={t("journal.choosePlot")}
+        isLoading={plotsQuery.isLoading}
         items={(plotsQuery.data?.result ?? []).map((plot) => ({
           id: plot.id,
           label: plot.name,
@@ -138,6 +139,7 @@ function DiaryPage() {
         open={picking === "animal"}
         onOpenChange={(open) => !open && setPicking(null)}
         title={t("journal.chooseAnimal")}
+        isLoading={animalsQuery.isLoading}
         items={(animalsQuery.data?.result ?? []).map((animal) => ({
           id: animal.id,
           label: animal.name,

@@ -54,6 +54,8 @@ function PlotJournalEditPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["plotJournal", plotId] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       queryClient.invalidateQueries({
         queryKey: ["plotJournal", "entry", entryId],
       });

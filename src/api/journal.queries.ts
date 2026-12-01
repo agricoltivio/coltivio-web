@@ -44,5 +44,6 @@ export async function downloadJournalReport(input: {
   anchor.href = url;
   anchor.download = fileName;
   anchor.click();
-  URL.revokeObjectURL(url);
+  // revoked right away, some browsers cancel the download
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

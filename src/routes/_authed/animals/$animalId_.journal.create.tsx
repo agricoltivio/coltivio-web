@@ -66,6 +66,8 @@ function AnimalJournalCreatePage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["animalJournal", animalId] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       backToList();
     },
   });
