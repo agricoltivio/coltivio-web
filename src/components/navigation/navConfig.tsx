@@ -105,6 +105,7 @@ export const SECTIONS: readonly NavSection[] = [
     items: [
       { labelKey: "nav.animals", to: "/animals", groupKey: "registry" },
       { labelKey: "nav.earTags", to: "/animals/ear-tags", groupKey: "registry" },
+      { labelKey: "animals.externalAnimals", to: "/animals/external-animals", groupKey: "registry" },
       { labelKey: "nav.herds", to: "/animals/herds", groupKey: "registry" },
       { labelKey: "nav.turnoutJournal", to: "/animals/turnout-journal", groupKey: "registry" },
       { labelKey: "breeding.calendarTitle", to: "/animals/breeding-calendar", groupKey: "registry" },

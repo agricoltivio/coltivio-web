@@ -77,6 +77,7 @@ import { Route as AuthedAnimalsParasiteChecksRouteImport } from './routes/_authe
 import { Route as AuthedAnimalsImportRouteImport } from './routes/_authed/animals/import'
 import { Route as AuthedAnimalsHerdsRouteImport } from './routes/_authed/animals/herds'
 import { Route as AuthedAnimalsFamilyTreeRouteImport } from './routes/_authed/animals/family-tree'
+import { Route as AuthedAnimalsExternalAnimalsRouteImport } from './routes/_authed/animals/external-animals'
 import { Route as AuthedAnimalsExportRouteImport } from './routes/_authed/animals/export'
 import { Route as AuthedAnimalsEarTagsRouteImport } from './routes/_authed/animals/ear-tags'
 import { Route as AuthedAnimalsCreateRouteImport } from './routes/_authed/animals/create'
@@ -533,6 +534,12 @@ const AuthedAnimalsFamilyTreeRoute = AuthedAnimalsFamilyTreeRouteImport.update({
   path: '/animals/family-tree',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
+const AuthedAnimalsExternalAnimalsRoute =
+  AuthedAnimalsExternalAnimalsRouteImport.update({
+    id: '/animals/external-animals',
+    path: '/animals/external-animals',
+    getParentRoute: () => AuthedRouteRoute,
+  } as any)
 const AuthedAnimalsExportRoute = AuthedAnimalsExportRouteImport.update({
   id: '/animals/export',
   path: '/animals/export',
@@ -1129,6 +1136,7 @@ export interface FileRoutesByFullPath {
   '/animals/create': typeof AuthedAnimalsCreateRoute
   '/animals/ear-tags': typeof AuthedAnimalsEarTagsRoute
   '/animals/export': typeof AuthedAnimalsExportRoute
+  '/animals/external-animals': typeof AuthedAnimalsExternalAnimalsRoute
   '/animals/family-tree': typeof AuthedAnimalsFamilyTreeRoute
   '/animals/herds': typeof AuthedAnimalsHerdsRoute
   '/animals/import': typeof AuthedAnimalsImportRoute
@@ -1286,6 +1294,7 @@ export interface FileRoutesByTo {
   '/animals/create': typeof AuthedAnimalsCreateRoute
   '/animals/ear-tags': typeof AuthedAnimalsEarTagsRoute
   '/animals/export': typeof AuthedAnimalsExportRoute
+  '/animals/external-animals': typeof AuthedAnimalsExternalAnimalsRoute
   '/animals/family-tree': typeof AuthedAnimalsFamilyTreeRoute
   '/animals/herds': typeof AuthedAnimalsHerdsRoute
   '/animals/import': typeof AuthedAnimalsImportRoute
@@ -1449,6 +1458,7 @@ export interface FileRoutesById {
   '/_authed/animals/create': typeof AuthedAnimalsCreateRoute
   '/_authed/animals/ear-tags': typeof AuthedAnimalsEarTagsRoute
   '/_authed/animals/export': typeof AuthedAnimalsExportRoute
+  '/_authed/animals/external-animals': typeof AuthedAnimalsExternalAnimalsRoute
   '/_authed/animals/family-tree': typeof AuthedAnimalsFamilyTreeRoute
   '/_authed/animals/herds': typeof AuthedAnimalsHerdsRoute
   '/_authed/animals/import': typeof AuthedAnimalsImportRoute
@@ -1615,6 +1625,7 @@ export interface FileRouteTypes {
     | '/animals/create'
     | '/animals/ear-tags'
     | '/animals/export'
+    | '/animals/external-animals'
     | '/animals/family-tree'
     | '/animals/herds'
     | '/animals/import'
@@ -1772,6 +1783,7 @@ export interface FileRouteTypes {
     | '/animals/create'
     | '/animals/ear-tags'
     | '/animals/export'
+    | '/animals/external-animals'
     | '/animals/family-tree'
     | '/animals/herds'
     | '/animals/import'
@@ -1934,6 +1946,7 @@ export interface FileRouteTypes {
     | '/_authed/animals/create'
     | '/_authed/animals/ear-tags'
     | '/_authed/animals/export'
+    | '/_authed/animals/external-animals'
     | '/_authed/animals/family-tree'
     | '/_authed/animals/herds'
     | '/_authed/animals/import'
@@ -2563,6 +2576,13 @@ declare module '@tanstack/react-router' {
       path: '/animals/family-tree'
       fullPath: '/animals/family-tree'
       preLoaderRoute: typeof AuthedAnimalsFamilyTreeRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/animals/external-animals': {
+      id: '/_authed/animals/external-animals'
+      path: '/animals/external-animals'
+      fullPath: '/animals/external-animals'
+      preLoaderRoute: typeof AuthedAnimalsExternalAnimalsRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
     '/_authed/animals/export': {
@@ -3474,6 +3494,7 @@ interface AuthedRouteRouteChildren {
   AuthedAnimalsCreateRoute: typeof AuthedAnimalsCreateRoute
   AuthedAnimalsEarTagsRoute: typeof AuthedAnimalsEarTagsRoute
   AuthedAnimalsExportRoute: typeof AuthedAnimalsExportRoute
+  AuthedAnimalsExternalAnimalsRoute: typeof AuthedAnimalsExternalAnimalsRoute
   AuthedAnimalsFamilyTreeRoute: typeof AuthedAnimalsFamilyTreeRoute
   AuthedAnimalsHerdsRoute: typeof AuthedAnimalsHerdsRoute
   AuthedAnimalsImportRoute: typeof AuthedAnimalsImportRoute
@@ -3579,6 +3600,7 @@ const AuthedRouteRouteChildren: AuthedRouteRouteChildren = {
   AuthedAnimalsCreateRoute: AuthedAnimalsCreateRoute,
   AuthedAnimalsEarTagsRoute: AuthedAnimalsEarTagsRoute,
   AuthedAnimalsExportRoute: AuthedAnimalsExportRoute,
+  AuthedAnimalsExternalAnimalsRoute: AuthedAnimalsExternalAnimalsRoute,
   AuthedAnimalsFamilyTreeRoute: AuthedAnimalsFamilyTreeRoute,
   AuthedAnimalsHerdsRoute: AuthedAnimalsHerdsRoute,
   AuthedAnimalsImportRoute: AuthedAnimalsImportRoute,

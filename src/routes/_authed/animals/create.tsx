@@ -4,9 +4,9 @@ import { z } from "zod";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
-import { animalsQueryOptions } from "@/api/animals.queries";
+import { animalsQueryOptions, externalAnimalsQueryOptions } from "@/api/animals.queries";
 import { availableEarTagsQueryOptions } from "@/api/earTags.queries";
-import { ANIMAL_TYPES, type Animal } from "@/api/types";
+import { ANIMAL_TYPES, type Animal, type ExternalAnimal } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { AnimalForm, type AnimalFormData } from "@/components/AnimalForm";
 
@@ -20,23 +20,27 @@ export const Route = createFileRoute("/_authed/animals/create")({
   loader: ({ context: { queryClient } }) => {
     return Promise.all([
       queryClient.ensureQueryData(animalsQueryOptions()),
+      queryClient.ensureQueryData(externalAnimalsQueryOptions()),
       queryClient.ensureQueryData(availableEarTagsQueryOptions()),
     ]);
   },
   component: CreateAnimal,
 });
 
-// Build parent options filtered by sex
+// Build parent options filtered by sex. Animals of other farms are marked as such.
 function buildParentOptions(
-  animals: Animal[],
+  animals: (Animal | ExternalAnimal)[],
   sex: "male" | "female",
+  externalLabel: string,
 ): { value: string; label: string; description?: string }[] {
   return animals
     .filter((animal) => animal.sex === sex)
     .map((animal) => ({
       value: animal.id,
       label: animal.name,
-      description: animal.earTag?.number,
+      description: animal.external
+        ? [externalLabel, animal.registrationNumber].filter(Boolean).join(" · ")
+        : animal.earTag?.number,
     }));
 }
 
@@ -83,6 +87,7 @@ function CreateAnimal() {
 
   // Data already loaded by loader
   const allAnimals = useQuery(animalsQueryOptions()).data!;
+  const externalAnimals = useQuery(externalAnimalsQueryOptions()).data!;
   const availableEarTags = useQuery(availableEarTagsQueryOptions()).data!;
 
   // Build combobox options
@@ -90,8 +95,10 @@ function CreateAnimal() {
     value: earTag.id,
     label: earTag.number,
   }));
-  const motherOptions = buildParentOptions(allAnimals.result, "female");
-  const fatherOptions = buildParentOptions(allAnimals.result, "male");
+  const parentCandidates = [...allAnimals.result, ...externalAnimals.result];
+  const externalLabel = t("animals.externalAnimal");
+  const motherOptions = buildParentOptions(parentCandidates, "female", externalLabel);
+  const fatherOptions = buildParentOptions(parentCandidates, "male", externalLabel);
 
   const createMutation = useMutation({
     mutationFn: async (data: AnimalFormData) => {

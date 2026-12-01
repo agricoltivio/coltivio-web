@@ -16,6 +16,20 @@ export const animalsQueryOptions = (onlyLiving?: boolean) => {
   });
 };
 
+// Animals of other farms, only referenced as mother, father or sire
+export const externalAnimalsQueryOptions = () => {
+  return queryOptions({
+    queryKey: ["animals", "external"],
+    queryFn: async () => {
+      const response = await apiClient.GET("/v1/animals/external");
+      if (response.error) {
+        throw new Error("Failed to fetch animals of other farms");
+      }
+      return response.data.data;
+    },
+  });
+};
+
 export const animalFamilyTreeQueryOptions = (type: string) => {
   return queryOptions({
     queryKey: ["animals", "familyTree", type],

@@ -50,6 +50,8 @@ type FamilyTreeNode = {
   dateOfBirth: string;
   dateOfDeath: string | null;
   sex: "male" | "female";
+  external: boolean;
+  registrationNumber: string | null;
 };
 
 type FamilyTreeEdge = {
@@ -169,10 +171,16 @@ function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
         <Badge variant="secondary" className="px-1.5 py-0 text-xs">
           {animal.sex === "male" ? "♂" : "♀"}
         </Badge>
-        {animal.earTagNumber && (
+        {animal.external ? (
           <span className="truncate text-xs text-muted-foreground">
-            {animal.earTagNumber}
+            {[t("animals.externalAnimal"), animal.registrationNumber].filter(Boolean).join(" · ")}
           </span>
+        ) : (
+          animal.earTagNumber && (
+            <span className="truncate text-xs text-muted-foreground">
+              {animal.earTagNumber}
+            </span>
+          )
         )}
       </div>
       {ageYears !== null && (
@@ -185,14 +193,26 @@ function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
       )}
       {isFocused && (
         <div className="mt-1 border-t pt-1">
-          <Link
-            to="/animals/$animalId"
-            params={{ animalId: animal.id }}
-            className="text-xs text-primary hover:underline"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {t("animals.viewProfile")} →
-          </Link>
+          {/* An animal of another farm has no page of its own */}
+          {animal.external ? (
+            <Link
+              to="/animals/external-animals"
+              search={{ animalId: animal.id }}
+              className="text-xs text-primary hover:underline"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {t("common.edit")} →
+            </Link>
+          ) : (
+            <Link
+              to="/animals/$animalId"
+              params={{ animalId: animal.id }}
+              className="text-xs text-primary hover:underline"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {t("animals.viewProfile")} →
+            </Link>
+          )}
         </div>
       )}
     </div>

@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { ExternalAnimalDialog } from "@/components/ExternalAnimalDialog";
 import { useForm, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
@@ -126,6 +128,9 @@ export function AnimalForm({
     });
 
   const dateOfDeath = watch("dateOfDeath");
+  const animalType = watch("type");
+  // Adding an animal of another farm as mother (female) or father (male)
+  const [externalParentSex, setExternalParentSex] = useState<AnimalSex | null>(null);
 
   // Clear death reason when date of death is cleared
   useEffect(() => {
@@ -365,6 +370,15 @@ export function AnimalForm({
               </Combobox>
             )}
           />
+          <Button
+            type="button"
+            variant="link"
+            className="h-auto self-start p-0 text-xs"
+            onClick={() => setExternalParentSex("female")}
+          >
+            <Plus className="h-3 w-3" />
+            {t("animals.addExternalAnimal")}
+          </Button>
         </Field>
 
         {/* Father */}
@@ -410,6 +424,15 @@ export function AnimalForm({
               </Combobox>
             )}
           />
+          <Button
+            type="button"
+            variant="link"
+            className="h-auto self-start p-0 text-xs"
+            onClick={() => setExternalParentSex("male")}
+          >
+            <Plus className="h-3 w-3" />
+            {t("animals.addExternalAnimal")}
+          </Button>
         </Field>
 
       </FieldGroup>
@@ -425,6 +448,18 @@ export function AnimalForm({
         </Button>
       </div>
       <DiscardChangesPrompt when={isDirty} />
+      {externalParentSex && (
+        <ExternalAnimalDialog
+          initialType={animalType}
+          initialSex={externalParentSex}
+          onSaved={(saved) =>
+            setValue(saved.sex === "female" ? "motherId" : "fatherId", saved.id, {
+              shouldDirty: true,
+            })
+          }
+          onClose={() => setExternalParentSex(null)}
+        />
+      )}
     </form>
   );
 }

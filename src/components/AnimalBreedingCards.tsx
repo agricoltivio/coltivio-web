@@ -5,7 +5,7 @@ import { LineChart as LineChartIcon } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
-import { animalsQueryOptions } from "@/api/animals.queries";
+import { animalsQueryOptions, externalAnimalsQueryOptions } from "@/api/animals.queries";
 import { herdsQueryOptions } from "@/api/herds.queries";
 import { SelectAnimalsField } from "@/components/SelectAnimalsDialog";
 import {
@@ -332,7 +332,14 @@ export function AnimalHeatsCard({ animal }: { animal: AnimalDetail }) {
   const heatsQuery = useQuery(animalHeatsQueryOptions(animal.id));
   // All animals (dead sires included) to show the sire's name
   const allAnimalsQuery = useQuery(animalsQueryOptions(false));
-  const animalNameById = new Map((allAnimalsQuery.data?.result ?? []).map((candidate) => [candidate.id, candidate.name]));
+  // A sire can also be an animal of another farm
+  const externalAnimalsQuery = useQuery(externalAnimalsQueryOptions());
+  const animalNameById = new Map(
+    [...(allAnimalsQuery.data?.result ?? []), ...(externalAnimalsQuery.data?.result ?? [])].map((candidate) => [
+      candidate.id,
+      candidate.name,
+    ]),
+  );
   // undefined: dialog closed, null: new entry, otherwise the entry being edited
   const [editedHeat, setEditedHeat] = useState<AnimalHeat | null | undefined>(undefined);
   const heats = heatsQuery.data ?? [];
@@ -418,6 +425,8 @@ export function HeatEntryDialog({
   const invalidate = useInvalidateBreeding();
   // All animals, so a sire that died since the mating can still be shown
   const allAnimalsQuery = useQuery(animalsQueryOptions(false));
+  // Animals of other farms (e.g. an insemination bull) can be the sire too
+  const externalAnimalsQuery = useQuery(externalAnimalsQueryOptions());
   const herdsQuery = useQuery(herdsQueryOptions());
   const gestationSettingsQuery = useQuery(gestationSettingsQueryOptions());
   const [pickedAnimalIds, setPickedAnimalIds] = useState<string[]>([]);
@@ -471,7 +480,7 @@ export function HeatEntryDialog({
   // Living males of the same type are offered as sire, plus the saved sire if it died since
   const sireCandidates = useMemo(
     () =>
-      (allAnimalsQuery.data?.result ?? [])
+      [...(allAnimalsQuery.data?.result ?? []), ...(externalAnimalsQuery.data?.result ?? [])]
         .filter(
           (candidate) =>
             candidate.sex === "male" &&
@@ -480,7 +489,7 @@ export function HeatEntryDialog({
             (candidate.dateOfDeath == null || candidate.id === heat?.sireId),
         )
         .sort((a, b) => a.name.localeCompare(b.name)),
-    [allAnimalsQuery.data, animalType, selectedAnimalIds, heat?.sireId],
+    [allAnimalsQuery.data, externalAnimalsQuery.data, animalType, selectedAnimalIds, heat?.sireId],
   );
 
   const saveMutation = useMutation({
@@ -581,6 +590,7 @@ export function HeatEntryDialog({
                     <option key={candidate.id} value={candidate.id}>
                       {candidate.earTag?.number ? `${candidate.earTag.number} - ${candidate.name}` : candidate.name}
                       {candidate.dateOfDeath ? " †" : ""}
+                      {candidate.external ? ` (${t("animals.externalAnimal")})` : ""}
                     </option>
                   ))}
                 </select>

@@ -249,13 +249,24 @@ function AnimalDetailPage() {
                 label={t("animals.mother")}
                 value={
                   animal.mother ? (
-                    <Link
-                      className={inlineLink}
-                      to="/animals/$animalId"
-                      params={{ animalId: animal.mother.id }}
-                    >
-                      {animal.mother.name}
-                    </Link>
+                    animal.mother.external ? (
+                      // An animal of another farm has no page of its own
+                      <Link
+                        className={inlineLink}
+                        to="/animals/external-animals"
+                        search={{ animalId: animal.mother.id }}
+                      >
+                        {animal.mother.name} ({t("animals.externalAnimal")})
+                      </Link>
+                    ) : (
+                      <Link
+                        className={inlineLink}
+                        to="/animals/$animalId"
+                        params={{ animalId: animal.mother.id }}
+                      >
+                        {animal.mother.name}
+                      </Link>
+                    )
                   ) : (
                     t("animals.noMother")
                   )
@@ -265,13 +276,24 @@ function AnimalDetailPage() {
                 label={t("animals.father")}
                 value={
                   animal.father ? (
-                    <Link
-                      to="/animals/$animalId"
-                      params={{ animalId: animal.father.id }}
-                      className={inlineLink}
-                    >
-                      {animal.father.name}
-                    </Link>
+                    animal.father.external ? (
+                      // An animal of another farm has no page of its own
+                      <Link
+                        className={inlineLink}
+                        to="/animals/external-animals"
+                        search={{ animalId: animal.father.id }}
+                      >
+                        {animal.father.name} ({t("animals.externalAnimal")})
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/animals/$animalId"
+                        params={{ animalId: animal.father.id }}
+                        className={inlineLink}
+                      >
+                        {animal.father.name}
+                      </Link>
+                    )
                   ) : (
                     t("animals.noFather")
                   )
