@@ -1933,7 +1933,6 @@
     "exportIncludeImagesInfo": "Sans images, le PDF est plus petit et créé plus vite.",
     "exportFailed": "L'export a échoué.",
     "precipitation": {
-      "title": "Précipitations",
       "amount": "Quantité (mm)",
       "note": "Note (facultative)",
       "date": "Date",
@@ -1943,7 +1942,6 @@
       "maxDay": "Jour le plus humide",
       "sourceManual": "À la main",
       "sourceMeteoswiss": "MétéoSuisse",
-      "source": "Source",
       "noValues": "Pas encore de valeurs",
       "edit": "Modifier les précipitations",
       "add": "Saisir les précipitations",
@@ -1951,7 +1949,6 @@
       "overwriteInfo": "Un jour a une valeur ; une nouvelle valeur pour le même jour la remplace.",
       "stationNone": "Reprendre automatiquement les valeurs de la station MétéoSuisse la plus proche",
       "stationActive": "Station {{name}} ({{distance}} km), source : MétéoSuisse",
-      "stationChange": "Station",
       "stationTitle": "MétéoSuisse",
       "stationImport": "Reprendre les valeurs de MétéoSuisse",
       "stationInfo": "Les précipitations journalières d'une station sont reprises chaque jour, aussi rétroactivement pour cette année et l'année dernière. Les jours saisis à la main ne sont jamais écrasés.",

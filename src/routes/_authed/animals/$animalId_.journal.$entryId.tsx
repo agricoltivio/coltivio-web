@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
 import { animalJournalEntryQueryOptions } from "@/api/animalJournal.queries";
 import { PageContent } from "@/components/PageContent";
+import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -32,6 +33,8 @@ export const Route = createFileRoute(
 
 function AnimalJournalEntryPage() {
   const { t } = useTranslation();
+  // like the plot entry page: edit and delete only with write access
+  const { canWrite: canWriteAnimals } = useFeatureAccess("animals");
   const { animalId, entryId } = Route.useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -94,7 +97,7 @@ function AnimalJournalEntryPage() {
       showBackButton
       backTo={backToList}
       actions={
-        <>
+        canWriteAnimals && <>
           <Button
             variant="outline"
             onClick={() =>

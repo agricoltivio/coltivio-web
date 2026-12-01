@@ -1933,7 +1933,6 @@
     "exportIncludeImagesInfo": "Senza immagini il PDF è più piccolo e creato più velocemente.",
     "exportFailed": "L'esportazione non è riuscita.",
     "precipitation": {
-      "title": "Precipitazioni",
       "amount": "Quantità (mm)",
       "note": "Nota (facoltativa)",
       "date": "Data",
@@ -1943,7 +1942,6 @@
       "maxDay": "Giorno più piovoso",
       "sourceManual": "A mano",
       "sourceMeteoswiss": "MeteoSvizzera",
-      "source": "Fonte",
       "noValues": "Ancora nessun valore",
       "edit": "Modificare le precipitazioni",
       "add": "Registrare precipitazioni",
@@ -1951,7 +1949,6 @@
       "overwriteInfo": "Un giorno ha un valore; un nuovo valore per lo stesso giorno lo sostituisce.",
       "stationNone": "Riprendere automaticamente i valori dalla stazione MeteoSvizzera più vicina",
       "stationActive": "Stazione {{name}} ({{distance}} km), fonte: MeteoSvizzera",
-      "stationChange": "Stazione",
       "stationTitle": "MeteoSvizzera",
       "stationImport": "Riprendere i valori da MeteoSvizzera",
       "stationInfo": "Le precipitazioni giornaliere di una stazione vengono riprese ogni giorno, anche retroattivamente per quest'anno e l'anno scorso. I giorni inseriti a mano non vengono mai sovrascritti.",

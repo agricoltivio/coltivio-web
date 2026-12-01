@@ -1933,7 +1933,6 @@
     "exportIncludeImagesInfo": "Without images the PDF is smaller and created faster.",
     "exportFailed": "The export failed.",
     "precipitation": {
-      "title": "Precipitation",
       "amount": "Amount (mm)",
       "note": "Note (optional)",
       "date": "Date",
@@ -1943,7 +1942,6 @@
       "maxDay": "Wettest day",
       "sourceManual": "By hand",
       "sourceMeteoswiss": "MeteoSwiss",
-      "source": "Source",
       "noValues": "No values yet",
       "edit": "Edit precipitation",
       "add": "Record precipitation",
@@ -1951,7 +1949,6 @@
       "overwriteInfo": "A day has one value; a new value for the same day replaces it.",
       "stationNone": "Take values automatically from the nearest MeteoSwiss station",
       "stationActive": "Station {{name}} ({{distance}} km), source: MeteoSwiss",
-      "stationChange": "Station",
       "stationTitle": "MeteoSwiss",
       "stationImport": "Take values from MeteoSwiss",
       "stationInfo": "A station's daily precipitation is taken over every day, also back to the start of last year. Days entered by hand are never overwritten.",

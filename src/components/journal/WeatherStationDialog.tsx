@@ -50,6 +50,9 @@ export function WeatherStationDialog({
           </div>
         ) : locationMissing ? (
           <p className="text-sm">{t("journal.precipitation.stationLocationMissing")}</p>
+        ) : stationsQuery.isError ? (
+          // e.g. offline: without the stations nothing can be chosen
+          <p className="text-sm text-destructive">{t("common.error")}</p>
         ) : (
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
@@ -63,6 +66,10 @@ export function WeatherStationDialog({
                 }
               />
             </div>
+            {/* the switch falls back to the stored state, so say why */}
+            {setStationMutation.isError && (
+              <p className="text-sm text-destructive">{t("common.error")}</p>
+            )}
             {setStationMutation.isPending && (
               <div className="flex justify-center">
                 <Spinner />

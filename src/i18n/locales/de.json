@@ -1933,7 +1933,6 @@
     "exportIncludeImagesInfo": "Ohne Bilder ist das PDF kleiner und schneller erstellt.",
     "exportFailed": "Der Export ist fehlgeschlagen.",
     "precipitation": {
-      "title": "Niederschlag",
       "amount": "Menge (mm)",
       "note": "Notiz (optional)",
       "date": "Datum",
@@ -1943,7 +1942,6 @@
       "maxDay": "Nassester Tag",
       "sourceManual": "Von Hand",
       "sourceMeteoswiss": "MeteoSchweiz",
-      "source": "Quelle",
       "noValues": "Noch keine Werte",
       "edit": "Niederschlag bearbeiten",
       "add": "Niederschlag erfassen",
@@ -1951,7 +1949,6 @@
       "overwriteInfo": "Ein Tag hat einen Wert; ein neuer Wert für denselben Tag ersetzt ihn.",
       "stationNone": "Werte automatisch von der nächsten MeteoSchweiz-Station übernehmen",
       "stationActive": "Station {{name}} ({{distance}} km), Quelle: MeteoSchweiz",
-      "stationChange": "Station",
       "stationTitle": "MeteoSchweiz",
       "stationImport": "Werte von MeteoSchweiz übernehmen",
       "stationInfo": "Die täglichen Niederschlagsmengen einer Station werden jeden Tag übernommen, auch rückwirkend für dieses und letztes Jahr. Von Hand erfasste Tage werden nie überschrieben.",
