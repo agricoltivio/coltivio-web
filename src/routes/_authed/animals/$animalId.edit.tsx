@@ -121,6 +121,8 @@ function EditAnimal() {
       navigate({ to: "/animals/$animalId", params: { animalId } });
       queryClient.invalidateQueries({ queryKey: ["animals"] });
       queryClient.invalidateQueries({ queryKey: ["earTags"] });
+      // switching to external can take the animal out of its herd
+      queryClient.invalidateQueries({ queryKey: ["herds"] });
     },
   });
 
