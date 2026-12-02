@@ -183,7 +183,7 @@ export function AnimalForm({
         </Field>
       </FieldGroup>
       <FieldGroup className="mt-7">
-        <Field className="flex flex-row items-center gap-2">
+        <Field orientation="horizontal" className="gap-2">
           <Controller
             name="external"
             control={control}
