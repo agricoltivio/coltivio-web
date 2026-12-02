@@ -62,7 +62,7 @@ function buildParentOptions(
 }
 
 // Convert form data to API body
-function formDataToApiBody(data: AnimalFormData) {
+function formDataToApiBody(data: AnimalFormData, currentHerdId: string | null) {
   return {
     name: data.name,
     type: data.type,
@@ -84,6 +84,8 @@ function formDataToApiBody(data: AnimalFormData) {
     notes: data.notes.trim() || null,
     external: data.external,
     originFarm: data.external ? data.originFarm.trim() || null : null,
+    // An animal switched to external leaves its herd (today), external animals aren't in herds
+    ...(data.external && currentHerdId ? { herdId: null } : {}),
   };
 }
 
@@ -108,7 +110,7 @@ function EditAnimal() {
     mutationFn: async (data: AnimalFormData) => {
       const response = await apiClient.PATCH("/v1/animals/byId/{animalId}", {
         params: { path: { animalId } },
-        body: formDataToApiBody(data),
+        body: formDataToApiBody(data, animal.herdId),
       });
       if (response.error) {
         throw new Error("Failed to update animal");
