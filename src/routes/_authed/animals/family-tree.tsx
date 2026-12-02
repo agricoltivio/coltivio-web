@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useCallback } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { z } from "zod";
 import { useState } from "react";
 import dagre from "@dagrejs/dagre";
@@ -52,7 +51,6 @@ type FamilyTreeNode = {
   dateOfDeath: string | null;
   sex: "male" | "female";
   external: boolean;
-  registrationNumber: string | null;
 };
 
 type FamilyTreeEdge = {
@@ -135,7 +133,6 @@ function computeLayoutedElements(
 // Custom node component — defined outside the parent to keep nodeTypes stable
 function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
   const { t } = useTranslation();
-  const { canWrite: canWriteAnimals } = useFeatureAccess("animals");
   const { animal, isFocused, isConnected, hasFocus } = data;
   const isDead = !!animal.dateOfDeath;
   const referenceDate = animal.dateOfDeath
@@ -173,16 +170,10 @@ function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
         <Badge variant="secondary" className="px-1.5 py-0 text-xs">
           {animal.sex === "male" ? "♂" : "♀"}
         </Badge>
-        {animal.external ? (
+        {(animal.earTagNumber || animal.external) && (
           <span className="truncate text-xs text-muted-foreground">
-            {[t("animals.externalAnimal"), animal.registrationNumber].filter(Boolean).join(" · ")}
+            {[animal.earTagNumber, animal.external && t("animals.externalAnimal")].filter(Boolean).join(" · ")}
           </span>
-        ) : (
-          animal.earTagNumber && (
-            <span className="truncate text-xs text-muted-foreground">
-              {animal.earTagNumber}
-            </span>
-          )
         )}
       </div>
       {ageYears !== null && (
@@ -193,29 +184,16 @@ function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
       {isDead && (
         <div className="text-xs text-destructive/70">{t("animals.deceased")}</div>
       )}
-      {/* An animal of another farm only has its edit dialog, nothing to open without write access */}
-      {isFocused && (!animal.external || canWriteAnimals) && (
+      {isFocused && (
         <div className="mt-1 border-t pt-1">
-          {/* An animal of another farm has no page of its own */}
-          {animal.external ? (
-            <Link
-              to="/animals/external-animals"
-              search={{ animalId: animal.id }}
-              className="text-xs text-primary hover:underline"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {t("common.edit")} →
-            </Link>
-          ) : (
-            <Link
-              to="/animals/$animalId"
-              params={{ animalId: animal.id }}
-              className="text-xs text-primary hover:underline"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {t("animals.viewProfile")} →
-            </Link>
-          )}
+          <Link
+            to="/animals/$animalId"
+            params={{ animalId: animal.id }}
+            className="text-xs text-primary hover:underline"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {t("animals.viewProfile")} →
+          </Link>
         </div>
       )}
     </div>

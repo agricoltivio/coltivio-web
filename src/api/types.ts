@@ -8,10 +8,6 @@ export type AnimalType = Animal["type"];
 export type AnimalSex = Animal["sex"];
 export type DeathReason = NonNullable<Animal["deathReason"]>;
 
-// Animals of other farms, only referenced as mother, father or sire
-export type ExternalAnimal =
-  components["schemas"]["GetV1AnimalsExternalPositiveResponse"]["data"]["result"][number];
-
 export type AnimalDetail =
   components["schemas"]["GetV1AnimalsByIdAnimalIdPositiveResponse"]["data"];
 

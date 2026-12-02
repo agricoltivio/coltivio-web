@@ -231,6 +231,12 @@ function AnimalDetailPage() {
                 label={t("animals.type")}
                 value={t(`animals.types.${animal.type}`)}
               />
+              {animal.external && (
+                <DetailItem
+                  label={t("animals.externalAnimal")}
+                  value={animal.originFarm ? `${t("animals.originFarm")}: ${animal.originFarm}` : t("common.yes")}
+                />
+              )}
               <DetailItem
                 label={t("animals.sex")}
                 value={t(`animals.sexOptions.${animal.sex}`)}
@@ -249,28 +255,14 @@ function AnimalDetailPage() {
                 label={t("animals.mother")}
                 value={
                   animal.mother ? (
-                    animal.mother.external ? (
-                      // An animal of another farm has no page of its own, only its dialog for writers
-                      !canWriteAnimals ? (
-                        `${animal.mother.name} (${t("animals.externalAnimal")})`
-                      ) : (
-                      <Link
-                        className={inlineLink}
-                        to="/animals/external-animals"
-                        search={{ animalId: animal.mother.id }}
-                      >
-                        {animal.mother.name} ({t("animals.externalAnimal")})
-                      </Link>
-                      )
-                    ) : (
-                      <Link
-                        className={inlineLink}
-                        to="/animals/$animalId"
-                        params={{ animalId: animal.mother.id }}
-                      >
-                        {animal.mother.name}
-                      </Link>
-                    )
+                    <Link
+                      className={inlineLink}
+                      to="/animals/$animalId"
+                      params={{ animalId: animal.mother.id }}
+                    >
+                      {animal.mother.name}
+                      {animal.mother.external && ` (${t("animals.externalAnimal")})`}
+                    </Link>
                   ) : (
                     t("animals.noMother")
                   )
@@ -280,28 +272,14 @@ function AnimalDetailPage() {
                 label={t("animals.father")}
                 value={
                   animal.father ? (
-                    animal.father.external ? (
-                      // An animal of another farm has no page of its own, only its dialog for writers
-                      !canWriteAnimals ? (
-                        `${animal.father.name} (${t("animals.externalAnimal")})`
-                      ) : (
-                      <Link
-                        className={inlineLink}
-                        to="/animals/external-animals"
-                        search={{ animalId: animal.father.id }}
-                      >
-                        {animal.father.name} ({t("animals.externalAnimal")})
-                      </Link>
-                      )
-                    ) : (
-                      <Link
-                        to="/animals/$animalId"
-                        params={{ animalId: animal.father.id }}
-                        className={inlineLink}
-                      >
-                        {animal.father.name}
-                      </Link>
-                    )
+                    <Link
+                      to="/animals/$animalId"
+                      params={{ animalId: animal.father.id }}
+                      className={inlineLink}
+                    >
+                      {animal.father.name}
+                      {animal.father.external && ` (${t("animals.externalAnimal")})`}
+                    </Link>
                   ) : (
                     t("animals.noFather")
                   )

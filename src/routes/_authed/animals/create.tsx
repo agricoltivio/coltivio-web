@@ -4,9 +4,9 @@ import { z } from "zod";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
-import { animalsQueryOptions, externalAnimalsQueryOptions } from "@/api/animals.queries";
+import { animalsQueryOptions } from "@/api/animals.queries";
 import { availableEarTagsQueryOptions } from "@/api/earTags.queries";
-import { ANIMAL_TYPES, type Animal, type ExternalAnimal } from "@/api/types";
+import { ANIMAL_TYPES, type Animal } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { AnimalForm, type AnimalFormData } from "@/components/AnimalForm";
 
@@ -19,17 +19,16 @@ export const Route = createFileRoute("/_authed/animals/create")({
   }),
   loader: ({ context: { queryClient } }) => {
     return Promise.all([
-      queryClient.ensureQueryData(animalsQueryOptions()),
-      queryClient.ensureQueryData(externalAnimalsQueryOptions()),
+      queryClient.ensureQueryData(animalsQueryOptions(undefined, true)),
       queryClient.ensureQueryData(availableEarTagsQueryOptions()),
     ]);
   },
   component: CreateAnimal,
 });
 
-// Build parent options filtered by sex. Animals of other farms are marked as such.
+// Build parent options filtered by sex
 function buildParentOptions(
-  animals: (Animal | ExternalAnimal)[],
+  animals: Animal[],
   sex: "male" | "female",
   externalLabel: string,
 ): { value: string; label: string; description?: string }[] {
@@ -38,8 +37,9 @@ function buildParentOptions(
     .map((animal) => ({
       value: animal.id,
       label: animal.name,
+      // animals of other farms are marked
       description: animal.external
-        ? [externalLabel, animal.registrationNumber].filter(Boolean).join(" · ")
+        ? [animal.earTag?.number, externalLabel].filter(Boolean).join(" · ")
         : animal.earTag?.number,
     }));
 }
@@ -63,6 +63,8 @@ function formDataToApiBody(data: AnimalFormData) {
     // An emptied field clears the value
     color: data.color.trim() || null,
     notes: data.notes.trim() || null,
+    external: data.external,
+    originFarm: data.external ? data.originFarm.trim() || null : null,
   };
 }
 
@@ -86,8 +88,8 @@ function CreateAnimal() {
   }
 
   // Data already loaded by loader
-  const allAnimals = useQuery(animalsQueryOptions()).data!;
-  const externalAnimals = useQuery(externalAnimalsQueryOptions()).data!;
+  // animals of other farms too, they can be parents
+  const allAnimals = useQuery(animalsQueryOptions(undefined, true)).data!;
   const availableEarTags = useQuery(availableEarTagsQueryOptions()).data!;
 
   // Build combobox options
@@ -95,10 +97,8 @@ function CreateAnimal() {
     value: earTag.id,
     label: earTag.number,
   }));
-  const parentCandidates = [...allAnimals.result, ...externalAnimals.result];
-  const externalLabel = t("animals.externalAnimal");
-  const motherOptions = buildParentOptions(parentCandidates, "female", externalLabel);
-  const fatherOptions = buildParentOptions(parentCandidates, "male", externalLabel);
+  const motherOptions = buildParentOptions(allAnimals.result, "female", t("animals.externalAnimal"));
+  const fatherOptions = buildParentOptions(allAnimals.result, "male", t("animals.externalAnimal"));
 
   const createMutation = useMutation({
     mutationFn: async (data: AnimalFormData) => {

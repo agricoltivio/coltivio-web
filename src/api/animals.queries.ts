@@ -1,29 +1,18 @@
 import { queryOptions } from "@tanstack/react-query";
 import { apiClient } from "./client";
 
-export const animalsQueryOptions = (onlyLiving?: boolean) => {
+// includeExternal: animals of other farms too (e.g. as parents); the API leaves them out by default
+export const animalsQueryOptions = (onlyLiving?: boolean, includeExternal: boolean = false) => {
   return queryOptions({
-    queryKey: ["animals", onlyLiving],
+    queryKey: includeExternal ? ["animals", onlyLiving, "withExternal"] : ["animals", onlyLiving],
     queryFn: async () => {
       const response = await apiClient.GET("/v1/animals", {
-        params: { query: { onlyLiving: String(onlyLiving) } },
+        params: {
+          query: { onlyLiving: String(onlyLiving), includeExternal: includeExternal ? "true" : undefined },
+        },
       });
       if (response.error) {
         throw new Error("Failed to fetch animals");
-      }
-      return response.data.data;
-    },
-  });
-};
-
-// Animals of other farms, only referenced as mother, father or sire
-export const externalAnimalsQueryOptions = () => {
-  return queryOptions({
-    queryKey: ["animals", "external"],
-    queryFn: async () => {
-      const response = await apiClient.GET("/v1/animals/external");
-      if (response.error) {
-        throw new Error("Failed to fetch animals of other farms");
       }
       return response.data.data;
     },
