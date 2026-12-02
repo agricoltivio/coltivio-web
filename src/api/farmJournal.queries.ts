@@ -22,16 +22,6 @@ export async function uploadFarmJournalImage(entryId: string, file: File) {
   return registerRes.data.data;
 }
 
-export const farmJournalQueryOptions = () =>
-  queryOptions({
-    queryKey: ["farmJournal"],
-    queryFn: async () => {
-      const response = await apiClient.GET("/v1/farm/journal");
-      if (response.error) throw new Error("Failed to fetch farm journal");
-      return response.data.data.entries;
-    },
-  });
-
 export const farmJournalEntryQueryOptions = (entryId: string) =>
   queryOptions({
     queryKey: ["farmJournal", "entry", entryId],

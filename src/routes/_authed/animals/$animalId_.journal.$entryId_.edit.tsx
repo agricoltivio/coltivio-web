@@ -1,4 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { z } from "zod";
+import { animalQueryOptions } from "@/api/animals.queries";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
@@ -15,6 +17,8 @@ import {
 export const Route = createFileRoute(
   "/_authed/animals/$animalId_/journal/$entryId_/edit",
 )({
+  // from: "diary" when the entry was opened from the diary, passed back to the entry page
+  validateSearch: z.object({ from: z.enum(["diary"]).optional() }),
   loader: ({ context: { queryClient }, params: { entryId } }) => {
     queryClient.ensureQueryData(animalJournalEntryQueryOptions(entryId));
   },
@@ -27,6 +31,8 @@ function AnimalJournalEditPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  const { from } = Route.useSearch();
+  const animalName = useQuery(animalQueryOptions(animalId)).data?.name;
   const entryQuery = useQuery(animalJournalEntryQueryOptions(entryId));
   const entry = entryQuery.data;
 
@@ -48,12 +54,15 @@ function AnimalJournalEditPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["animalJournal", animalId] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       queryClient.invalidateQueries({
         queryKey: ["animalJournal", "entry", entryId],
       });
       navigate({
         to: "/animals/$animalId/journal/$entryId",
         params: { animalId, entryId },
+        search: { from },
       });
     },
   });
@@ -86,6 +95,7 @@ function AnimalJournalEditPage() {
           navigate({
             to: "/animals/$animalId/journal/$entryId",
             params: { animalId, entryId },
+            search: { from },
           })
         }
       >
@@ -99,11 +109,13 @@ function AnimalJournalEditPage() {
   return (
     <PageContent
       title={t("common.edit")}
+      description={animalName}
       showBackButton
       backTo={() =>
         navigate({
           to: "/animals/$animalId/journal/$entryId",
           params: { animalId, entryId },
+          search: { from },
         })
       }
     >
@@ -117,6 +129,7 @@ function AnimalJournalEditPage() {
           navigate({
             to: "/animals/$animalId/journal/$entryId",
             params: { animalId, entryId },
+            search: { from },
           })
         }
         isSubmitting={updateMutation.isPending}

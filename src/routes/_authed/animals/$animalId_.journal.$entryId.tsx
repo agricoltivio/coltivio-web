@@ -1,9 +1,12 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { z } from "zod";
+import { animalQueryOptions } from "@/api/animals.queries";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
 import { animalJournalEntryQueryOptions } from "@/api/animalJournal.queries";
 import { PageContent } from "@/components/PageContent";
+import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -20,6 +23,8 @@ import {
 export const Route = createFileRoute(
   "/_authed/animals/$animalId_/journal/$entryId",
 )({
+  // from: "diary" when opened from the diary: back returns there, the animal name links to the animal
+  validateSearch: z.object({ from: z.enum(["diary"]).optional() }),
   loader: ({ context: { queryClient }, params: { entryId } }) => {
     queryClient.ensureQueryData(animalJournalEntryQueryOptions(entryId));
   },
@@ -28,12 +33,22 @@ export const Route = createFileRoute(
 
 function AnimalJournalEntryPage() {
   const { t } = useTranslation();
+  // like the plot entry page: edit and delete only with write access
+  const { canWrite: canWriteAnimals } = useFeatureAccess("animals");
   const { animalId, entryId } = Route.useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  const { from } = Route.useSearch();
+  const fromDiary = from === "diary";
+  const animalName = useQuery(animalQueryOptions(animalId)).data?.name;
   const entryQuery = useQuery(animalJournalEntryQueryOptions(entryId));
   const entry = entryQuery.data;
+
+  function backToList() {
+    if (fromDiary) navigate({ to: "/journal" });
+    else navigate({ to: "/animals/$animalId/journal", params: { animalId } });
+  }
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
@@ -45,13 +60,15 @@ function AnimalJournalEntryPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["animalJournal", animalId] });
-      navigate({ to: "/animals/$animalId/journal", params: { animalId } });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
+      backToList();
     },
   });
 
   if (entryQuery.isLoading || !entry) {
     return (
-      <PageContent title={t("common.loading")} showBackButton backTo={() => navigate({ to: "/animals/$animalId/journal", params: { animalId } })}>
+      <PageContent title={t("common.loading")} showBackButton backTo={backToList}>
         <div className="py-8 text-center text-muted-foreground">{t("common.loading")}</div>
       </PageContent>
     );
@@ -60,19 +77,34 @@ function AnimalJournalEntryPage() {
   return (
     <PageContent
       title={entry.title}
-      description={new Date(entry.date).toLocaleDateString()}
-      showBackButton
-      backTo={() =>
-        navigate({ to: "/animals/$animalId/journal", params: { animalId } })
-      }
-      actions={
+      description={
         <>
+          {new Date(entry.date).toLocaleDateString()}
+          {animalName && (
+            <>
+              {" · "}
+              {fromDiary ? (
+                <Link to="/animals/$animalId" params={{ animalId }} className="text-primary hover:underline">
+                  {animalName}
+                </Link>
+              ) : (
+                animalName
+              )}
+            </>
+          )}
+        </>
+      }
+      showBackButton
+      backTo={backToList}
+      actions={
+        canWriteAnimals && <>
           <Button
             variant="outline"
             onClick={() =>
               navigate({
                 to: "/animals/$animalId/journal/$entryId/edit",
                 params: { animalId, entryId },
+                search: { from },
               })
             }
           >

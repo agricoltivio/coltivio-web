@@ -1,3 +1,4 @@
+import { requireFarmOwner } from "@/lib/requireFarmOwner";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -13,6 +14,7 @@ import {
 } from "@/components/JournalEntryForm";
 
 export const Route = createFileRoute("/_authed/journal/$entryId/edit")({
+  beforeLoad: ({ context: { queryClient } }) => requireFarmOwner(queryClient),
   loader: ({ context: { queryClient }, params: { entryId } }) => {
     queryClient.ensureQueryData(farmJournalEntryQueryOptions(entryId));
   },
@@ -50,6 +52,8 @@ function FarmJournalEditPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["farmJournal"] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       backToEntry();
     },
   });
