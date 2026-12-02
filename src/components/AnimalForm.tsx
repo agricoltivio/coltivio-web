@@ -12,6 +12,8 @@ import {
   type DeathReason,
 } from "@/api/types";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
+import { Info } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -48,6 +50,9 @@ export interface AnimalFormData {
   usage: AnimalUsage;
   color: string;
   notes: string;
+  // an animal of another farm, mainly for the family tree
+  external: boolean;
+  originFarm: string;
 }
 
 // description is an optional secondary line (e.g. the ear tag number)
@@ -106,6 +111,8 @@ export function AnimalForm({
             usage: animal.usage,
             color: animal.color ?? "",
             notes: animal.notes ?? "",
+            external: animal.external,
+            originFarm: animal.originFarm ?? "",
           }
         : {
             name: "",
@@ -121,11 +128,15 @@ export function AnimalForm({
             usage: "other" as AnimalUsage,
             color: "",
             notes: "",
+            external: false,
+            originFarm: "",
             ...initialValues,
           },
     });
 
   const dateOfDeath = watch("dateOfDeath");
+  // An animal of another farm: no TVD registration or usage, but where it comes from
+  const external = watch("external");
 
   // Clear death reason when date of death is cleared
   useEffect(() => {
@@ -170,6 +181,30 @@ export function AnimalForm({
             )}
           />
         </Field>
+      </FieldGroup>
+      <FieldGroup className="mt-7">
+        <Field orientation="horizontal" className="gap-2">
+          <Controller
+            name="external"
+            control={control}
+            render={({ field }) => (
+              <Switch id="external" checked={field.value} onCheckedChange={field.onChange} />
+            )}
+          />
+          <Label htmlFor="external">{t("animals.externalAnimal")}</Label>
+        </Field>
+        {external && (
+          <>
+            <div className="flex gap-2 rounded-md bg-primary/10 p-3 text-sm text-primary">
+              <Info className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{t("animals.externalAnimalInfo")}</span>
+            </div>
+            <Field>
+              <FieldLabel htmlFor="originFarm">{t("animals.originFarmOptional")}</FieldLabel>
+              <Input id="originFarm" type="text" {...register("originFarm")} />
+            </Field>
+          </>
+        )}
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
         <Field className="max-w-40">
@@ -237,7 +272,8 @@ export function AnimalForm({
           />
         </Field>
 
-        {/* Usage */}
+        {/* Usage, not for an animal of another farm */}
+        {!external && (
         <Field className="max-w-40">
           <FieldLabel htmlFor="usage">{t("animals.usage")} *</FieldLabel>
           <Controller
@@ -257,8 +293,11 @@ export function AnimalForm({
             )}
           />
         </Field>
+        )}
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
+        {/* TVD registration doesn't apply to an animal of another farm */}
+        {!external && (
         <Field className="flex flex-row items-center gap-2 pt-6">
           <Controller
             name="registered"
@@ -273,6 +312,7 @@ export function AnimalForm({
           />
           <Label htmlFor="registered">{t("animals.registered")}</Label>
         </Field>
+        )}
         <Field>
           <FieldLabel htmlFor="color">{t("animals.colorOptional")}</FieldLabel>
           <Input id="color" type="text" {...register("color")} />

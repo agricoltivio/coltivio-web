@@ -331,7 +331,8 @@ export function AnimalHeatsCard({ animal }: { animal: AnimalDetail }) {
   const { canWrite: canWriteAnimals } = useFeatureAccess("animals");
   const heatsQuery = useQuery(animalHeatsQueryOptions(animal.id));
   // All animals (dead sires included) to show the sire's name
-  const allAnimalsQuery = useQuery(animalsQueryOptions(false));
+  // animals of other farms too: an insemination bull can be the sire
+  const allAnimalsQuery = useQuery(animalsQueryOptions(false, true));
   const animalNameById = new Map((allAnimalsQuery.data?.result ?? []).map((candidate) => [candidate.id, candidate.name]));
   // undefined: dialog closed, null: new entry, otherwise the entry being edited
   const [editedHeat, setEditedHeat] = useState<AnimalHeat | null | undefined>(undefined);
@@ -417,7 +418,8 @@ export function HeatEntryDialog({
   const { confirmDelete, confirmDeleteDialog } = useConfirmDelete();
   const invalidate = useInvalidateBreeding();
   // All animals, so a sire that died since the mating can still be shown
-  const allAnimalsQuery = useQuery(animalsQueryOptions(false));
+  // animals of other farms too: an insemination bull can be the sire
+  const allAnimalsQuery = useQuery(animalsQueryOptions(false, true));
   const herdsQuery = useQuery(herdsQueryOptions());
   const gestationSettingsQuery = useQuery(gestationSettingsQueryOptions());
   const [pickedAnimalIds, setPickedAnimalIds] = useState<string[]>([]);
@@ -430,8 +432,9 @@ export function HeatEntryDialog({
   const picksAnimals = animal === null;
   const selectedAnimalIds = useMemo(() => (animal ? [animal.id] : pickedAnimalIds), [animal, pickedAnimalIds]);
   // Living females can get a heat; the picker allows one type, so the first animal's type is the type of all
+  // animals of other farms only as sire, like in the other animal selections
   const femaleCandidates = (allAnimalsQuery.data?.result ?? []).filter(
-    (candidate) => candidate.sex === "female" && candidate.dateOfDeath == null,
+    (candidate) => candidate.sex === "female" && candidate.dateOfDeath == null && !candidate.external,
   );
   const animalType =
     animal?.type ?? femaleCandidates.find((candidate) => candidate.id === pickedAnimalIds[0])?.type;
@@ -581,6 +584,7 @@ export function HeatEntryDialog({
                     <option key={candidate.id} value={candidate.id}>
                       {candidate.earTag?.number ? `${candidate.earTag.number} - ${candidate.name}` : candidate.name}
                       {candidate.dateOfDeath ? " †" : ""}
+                      {candidate.external ? ` (${t("animals.externalAnimal")})` : ""}
                     </option>
                   ))}
                 </select>
