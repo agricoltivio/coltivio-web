@@ -35,12 +35,14 @@ const animalSearchSchema = z.object({
   dodFrom: fallback(z.string(), "").default(""),
   dodTo: fallback(z.string(), "").default(""),
   deathReasons: fallback(z.array(z.enum(["died", "slaughtered"])), []).default([]),
+  // animals of other farms
+  showExternal: fallback(z.boolean(), false).default(false),
 });
 type AnimalSearch = z.infer<typeof animalSearchSchema>;
 
 export const Route = createFileRoute("/_authed/animals/")({
   loader: ({ context: { queryClient } }) => {
-    queryClient.ensureQueryData(animalsQueryOptions(false));
+    queryClient.ensureQueryData(animalsQueryOptions(false, true));
   },
   validateSearch: zodValidator(animalSearchSchema),
   component: Animals,
@@ -52,8 +54,9 @@ function Animals() {
   const { canWrite: canWriteAnimals } = useFeatureAccess("animals");
   const search = Route.useSearch();
   const listHref = useLocation({ select: (location) => location.href });
-  const animalsQuery = useQuery(animalsQueryOptions(false));
-  const { onlyLiving, dobFrom, dobTo, dodFrom, dodTo } = search;
+  // animals of other farms too, shown with their filter
+  const animalsQuery = useQuery(animalsQueryOptions(false, true));
+  const { onlyLiving, showExternal, dobFrom, dobTo, dodFrom, dodTo } = search;
   const typeFilter: AnimalType[] = search.types;
   const deathReasonFilter: DeathReason[] = search.deathReasons;
 
@@ -67,6 +70,7 @@ function Animals() {
     });
   }
   const setOnlyLiving = (value: boolean) => updateSearch({ onlyLiving: value });
+  const setShowExternal = (value: boolean) => updateSearch({ showExternal: value });
   const setTypeFilter = (value: AnimalType[]) => updateSearch({ types: value });
   const setDobFrom = (value: string) => updateSearch({ dobFrom: value });
   const setDobTo = (value: string) => updateSearch({ dobTo: value });
@@ -91,6 +95,7 @@ function Animals() {
       dodTo: "",
       deathReasons: [],
       onlyLiving: true,
+      showExternal: false,
     });
   }
 
@@ -179,7 +184,10 @@ function Animals() {
             className={inlineLink}
             onClick={(e) => e.stopPropagation()}
           >
-            {row.getValue("name")}
+            {row.original.name}
+            {row.original.external && (
+              <span className="ml-2 text-xs text-muted-foreground">{t("animals.externalAnimal")}</span>
+            )}
           </Link>
         ),
       },
@@ -223,10 +231,11 @@ function Animals() {
   );
 
   const allAnimals = animalsQuery.data?.result ?? [];
-  // Charts always show all living animals, unaffected by filters
-  const livingAnimals = allAnimals.filter((a) => !a.dateOfDeath);
+  // Charts always show all living farm animals, unaffected by filters
+  const livingAnimals = allAnimals.filter((a) => !a.dateOfDeath && !a.external);
   const data = allAnimals.filter((a) => {
     if (onlyLiving && a.dateOfDeath) return false;
+    if (!showExternal && a.external) return false;
     if (typeFilter.length > 0 && !typeFilter.includes(a.type)) return false;
     if (dobFrom && a.dateOfBirth && a.dateOfBirth < dobFrom) return false;
     if (dobTo && a.dateOfBirth && a.dateOfBirth > dobTo + "T23:59:59") return false;
@@ -243,7 +252,8 @@ function Animals() {
     (dodFrom ? 1 : 0) +
     (dodTo ? 1 : 0) +
     deathReasonFilter.length +
-    (!onlyLiving ? 1 : 0);
+    (!onlyLiving ? 1 : 0) +
+    (showExternal ? 1 : 0);
 
   // Map selected row indices back to animal IDs
   const selectedIds = Object.keys(rowSelection)
@@ -395,6 +405,16 @@ function Animals() {
                   />
                   <label htmlFor="show-dead" className="text-sm cursor-pointer">
                     {t("animals.showDeadAnimals")}
+                  </label>
+                  <input
+                    id="show-external"
+                    type="checkbox"
+                    checked={showExternal}
+                    onChange={() => setShowExternal(!showExternal)}
+                    className="ml-4 h-4 w-4"
+                  />
+                  <label htmlFor="show-external" className="text-sm cursor-pointer">
+                    {t("animals.showExternalAnimals")}
                   </label>
                 </div>
                 {activeFilterCount > 0 && (

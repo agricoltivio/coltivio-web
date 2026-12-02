@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authed/animals/$animalId/edit")({
   loader: ({ params, context: { queryClient } }) => {
     return Promise.all([
       queryClient.ensureQueryData(animalQueryOptions(params.animalId)),
-      queryClient.ensureQueryData(animalsQueryOptions()),
+      queryClient.ensureQueryData(animalsQueryOptions(undefined, true)),
       queryClient.ensureQueryData(availableEarTagsQueryOptions()),
     ]);
   },
@@ -47,18 +47,22 @@ function buildParentOptions(
   animals: Animal[],
   excludeId: string | undefined,
   sex: "male" | "female",
+  externalLabel: string,
 ): { value: string; label: string; description?: string }[] {
   return animals
     .filter((animal) => animal.id !== excludeId && animal.sex === sex)
     .map((animal) => ({
       value: animal.id,
       label: animal.name,
-      description: animal.earTag?.number,
+      // animals of other farms are marked
+      description: animal.external
+        ? [animal.earTag?.number, externalLabel].filter(Boolean).join(" · ")
+        : animal.earTag?.number,
     }));
 }
 
 // Convert form data to API body
-function formDataToApiBody(data: AnimalFormData) {
+function formDataToApiBody(data: AnimalFormData, currentHerdId: string | null) {
   return {
     name: data.name,
     type: data.type,
@@ -78,6 +82,10 @@ function formDataToApiBody(data: AnimalFormData) {
     // An emptied field clears the value
     color: data.color.trim() || null,
     notes: data.notes.trim() || null,
+    external: data.external,
+    originFarm: data.external ? data.originFarm.trim() || null : null,
+    // An animal switched to external leaves its herd (today), external animals aren't in herds
+    ...(data.external && currentHerdId ? { herdId: null } : {}),
   };
 }
 
@@ -89,23 +97,20 @@ function EditAnimal() {
 
   // Data already loaded by loader
   const animal = useQuery(animalQueryOptions(animalId)).data!;
-  const allAnimals = useQuery(animalsQueryOptions()).data!;
+  // animals of other farms too, they can be parents
+  const allAnimals = useQuery(animalsQueryOptions(undefined, true)).data!;
   const availableEarTags = useQuery(availableEarTagsQueryOptions()).data!;
 
   // Build combobox options
   const earTagOptions = buildEarTagOptions(availableEarTags.result, animal);
-  const motherOptions = buildParentOptions(
-    allAnimals.result,
-    animalId,
-    "female",
-  );
-  const fatherOptions = buildParentOptions(allAnimals.result, animalId, "male");
+  const motherOptions = buildParentOptions(allAnimals.result, animalId, "female", t("animals.externalAnimal"));
+  const fatherOptions = buildParentOptions(allAnimals.result, animalId, "male", t("animals.externalAnimal"));
 
   const updateMutation = useMutation({
     mutationFn: async (data: AnimalFormData) => {
       const response = await apiClient.PATCH("/v1/animals/byId/{animalId}", {
         params: { path: { animalId } },
-        body: formDataToApiBody(data),
+        body: formDataToApiBody(data, animal.herdId),
       });
       if (response.error) {
         throw new Error("Failed to update animal");
@@ -116,6 +121,8 @@ function EditAnimal() {
       navigate({ to: "/animals/$animalId", params: { animalId } });
       queryClient.invalidateQueries({ queryKey: ["animals"] });
       queryClient.invalidateQueries({ queryKey: ["earTags"] });
+      // switching to external can take the animal out of its herd
+      queryClient.invalidateQueries({ queryKey: ["herds"] });
     },
   });
 

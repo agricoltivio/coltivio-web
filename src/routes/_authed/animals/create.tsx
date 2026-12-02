@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authed/animals/create")({
   }),
   loader: ({ context: { queryClient } }) => {
     return Promise.all([
-      queryClient.ensureQueryData(animalsQueryOptions()),
+      queryClient.ensureQueryData(animalsQueryOptions(undefined, true)),
       queryClient.ensureQueryData(availableEarTagsQueryOptions()),
     ]);
   },
@@ -30,13 +30,17 @@ export const Route = createFileRoute("/_authed/animals/create")({
 function buildParentOptions(
   animals: Animal[],
   sex: "male" | "female",
+  externalLabel: string,
 ): { value: string; label: string; description?: string }[] {
   return animals
     .filter((animal) => animal.sex === sex)
     .map((animal) => ({
       value: animal.id,
       label: animal.name,
-      description: animal.earTag?.number,
+      // animals of other farms are marked
+      description: animal.external
+        ? [animal.earTag?.number, externalLabel].filter(Boolean).join(" · ")
+        : animal.earTag?.number,
     }));
 }
 
@@ -59,6 +63,8 @@ function formDataToApiBody(data: AnimalFormData) {
     // An emptied field clears the value
     color: data.color.trim() || null,
     notes: data.notes.trim() || null,
+    external: data.external,
+    originFarm: data.external ? data.originFarm.trim() || null : null,
   };
 }
 
@@ -82,7 +88,8 @@ function CreateAnimal() {
   }
 
   // Data already loaded by loader
-  const allAnimals = useQuery(animalsQueryOptions()).data!;
+  // animals of other farms too, they can be parents
+  const allAnimals = useQuery(animalsQueryOptions(undefined, true)).data!;
   const availableEarTags = useQuery(availableEarTagsQueryOptions()).data!;
 
   // Build combobox options
@@ -90,8 +97,8 @@ function CreateAnimal() {
     value: earTag.id,
     label: earTag.number,
   }));
-  const motherOptions = buildParentOptions(allAnimals.result, "female");
-  const fatherOptions = buildParentOptions(allAnimals.result, "male");
+  const motherOptions = buildParentOptions(allAnimals.result, "female", t("animals.externalAnimal"));
+  const fatherOptions = buildParentOptions(allAnimals.result, "male", t("animals.externalAnimal"));
 
   const createMutation = useMutation({
     mutationFn: async (data: AnimalFormData) => {

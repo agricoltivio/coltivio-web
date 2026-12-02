@@ -231,6 +231,12 @@ function AnimalDetailPage() {
                 label={t("animals.type")}
                 value={t(`animals.types.${animal.type}`)}
               />
+              {animal.external && (
+                <DetailItem
+                  label={t("animals.externalAnimal")}
+                  value={animal.originFarm ? `${t("animals.originFarm")}: ${animal.originFarm}` : t("common.yes")}
+                />
+              )}
               <DetailItem
                 label={t("animals.sex")}
                 value={t(`animals.sexOptions.${animal.sex}`)}
@@ -255,6 +261,7 @@ function AnimalDetailPage() {
                       params={{ animalId: animal.mother.id }}
                     >
                       {animal.mother.name}
+                      {animal.mother.external && ` (${t("animals.externalAnimal")})`}
                     </Link>
                   ) : (
                     t("animals.noMother")
@@ -271,6 +278,7 @@ function AnimalDetailPage() {
                       className={inlineLink}
                     >
                       {animal.father.name}
+                      {animal.father.external && ` (${t("animals.externalAnimal")})`}
                     </Link>
                   ) : (
                     t("animals.noFather")
