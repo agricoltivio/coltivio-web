@@ -1412,6 +1412,10 @@
       "methods": {
         "spray": "Spraying",
         "spread": "Spreading",
+        "drag_hose": "Trailing hose",
+        "trailing_shoe": "Trailing shoe",
+        "splash_plate": "Broadcast spreader (splash plate)",
+        "injection": "Slot injection",
         "other": "Other"
       },
       "deleteConfirm": "Are you sure you want to delete this fertilizer application?",
