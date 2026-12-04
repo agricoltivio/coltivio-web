@@ -12,6 +12,7 @@ import {
   FERTILIZER_METHODS,
   type FertilizerMethod,
   fertilizerMethodsFor,
+  methodFitsFertilizer,
 } from "@/lib/fertilizerMethods";
 import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { PageContent } from "@/components/PageContent";
@@ -241,7 +242,12 @@ function FertilizerApplicationDetail() {
             <Select
               value={watchedFertilizerId}
               onValueChange={(v) => {
-                if (v) setValue("fertilizerId", v, { shouldDirty: true });
+                if (!v) return;
+                setValue("fertilizerId", v, { shouldDirty: true });
+                const type = fertilizers.find((f) => f.id === v)?.type;
+                if (watchedMethod && !methodFitsFertilizer(type, watchedMethod)) {
+                  setValue("method", "", { shouldDirty: true });
+                }
               }}
               disabled={!canWrite}
             >
@@ -334,7 +340,7 @@ function FertilizerApplicationDetail() {
               <SelectContent>
                 {fertilizerMethodsFor(
                   selectedFertilizer?.type ?? app.fertilizer.type,
-                  [app.method, watchedMethod],
+                  watchedMethod,
                 ).map((method) => (
                   <SelectItem key={method} value={method}>
                     {t(`fieldCalendar.fertilizerApplications.methods.${method}`)}

@@ -1412,7 +1412,7 @@
       "methods": {
         "spray": "Spritzen",
         "spread": "Streuen",
-        "drag_hose": "Schleppschlauch",
+        "trailing_hose": "Schleppschlauch",
         "trailing_shoe": "Schleppschuh",
         "splash_plate": "Prallteller (Breitverteiler)",
         "injection": "Schlitzverfahren (Injektion)",

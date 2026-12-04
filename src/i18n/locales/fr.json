@@ -1412,7 +1412,7 @@
       "methods": {
         "spray": "Pulvérisation",
         "spread": "Épandage",
-        "drag_hose": "Pendillards (tuyaux souples)",
+        "trailing_hose": "Pendillards (tuyaux souples)",
         "trailing_shoe": "Tuyaux semi-rigides à socs",
         "splash_plate": "Déflecteur",
         "injection": "Enfouissement en sillons",

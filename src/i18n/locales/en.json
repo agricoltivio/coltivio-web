@@ -1412,7 +1412,7 @@
       "methods": {
         "spray": "Spraying",
         "spread": "Spreading",
-        "drag_hose": "Trailing hose",
+        "trailing_hose": "Trailing hose",
         "trailing_shoe": "Trailing shoe",
         "splash_plate": "Broadcast spreader (splash plate)",
         "injection": "Slot injection",
