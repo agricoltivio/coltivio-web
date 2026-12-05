@@ -1412,6 +1412,10 @@
       "methods": {
         "spray": "Pulvérisation",
         "spread": "Épandage",
+        "trailing_hose": "Pendillards (tuyaux souples)",
+        "trailing_shoe": "Tuyaux semi-rigides à socs",
+        "splash_plate": "Déflecteur",
+        "injection": "Enfouissement en sillons",
         "other": "Autre"
       },
       "deleteConfirm": "Veux-tu vraiment supprimer cette fertilisation ?",

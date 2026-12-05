@@ -5545,7 +5545,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     numberOfUnits: number;
                     fertilizerId: string;
@@ -8256,7 +8256,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     numberOfUnits: number;
                     fertilizerId: string;
@@ -8306,7 +8306,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     numberOfUnits: number;
                     fertilizerId: string;
@@ -8345,7 +8345,7 @@ export interface components {
             /** @enum {string} */
             unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string} */
-            method?: "spray" | "spread" | "other";
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection";
             amountPerUnit: number;
             fertilizerId: string;
             additionalNotes?: string;
@@ -8379,7 +8379,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 numberOfUnits: number;
                 fertilizerId: string;
@@ -8429,7 +8429,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 numberOfUnits: number;
                 fertilizerId: string;
@@ -8466,7 +8466,7 @@ export interface components {
             /** @enum {string} */
             unit?: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string|null} */
-            method?: "spray" | "spread" | "other" | null;
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
             amountPerUnit?: number;
             numberOfUnits?: number;
             fertilizerId?: string;
@@ -8503,7 +8503,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     fertilizer: {
                         id: string;
@@ -8529,7 +8529,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 fertilizer: {
                     id: string;
@@ -8550,7 +8550,7 @@ export interface components {
             /** @enum {string} */
             unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string} */
-            method?: "spray" | "spread" | "other";
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection";
             amountPerUnit: number;
         };
         GetV1FertilizerApplicationsPresetsByIdPresetIdPositiveResponse: {
@@ -8562,7 +8562,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 fertilizer: {
                     id: string;
@@ -8586,7 +8586,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 fertilizer: {
                     id: string;
@@ -8607,7 +8607,7 @@ export interface components {
             /** @enum {string} */
             unit?: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string|null} */
-            method?: "spray" | "spread" | "other" | null;
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
             amountPerUnit?: number;
         };
         DeleteV1FertilizerApplicationsPresetsByIdPresetIdPositiveResponse: {

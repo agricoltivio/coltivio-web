@@ -1412,6 +1412,10 @@
       "methods": {
         "spray": "Irrorazione",
         "spread": "Spandimento",
+        "trailing_hose": "Tubi flessibili a strascico",
+        "trailing_shoe": "Tubi semirigidi con assolcatori",
+        "splash_plate": "Deflettore",
+        "injection": "Interramento in solchi",
         "other": "Altro"
       },
       "deleteConfirm": "Vuoi davvero eliminare questa concimazione?",

@@ -27,6 +27,11 @@ import { Button } from "@/components/ui/button";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
 import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
 import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
+import {
+  type FertilizerMethod,
+  fertilizerMethodsFor,
+  methodFitsFertilizer,
+} from "@/lib/fertilizerMethods";
 import { PlotDivideSection, sumDivided } from "@/components/PlotDivideSection";
 import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
 import {
@@ -50,7 +55,6 @@ import { useConfirmDelete } from "@/components/useConfirmDelete";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 type FertilizerApplicationUnit = FertilizerApplication["unit"];
-type FertilizerMethod = NonNullable<FertilizerApplication["method"]>;
 
 const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "load",
@@ -59,8 +63,6 @@ const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "amount_per_hectare",
   "other",
 ];
-
-const FERTILIZER_METHODS: FertilizerMethod[] = ["spray", "spread", "other"];
 
 const ALL_STEPS = [
   "fertilizer",
@@ -155,7 +157,16 @@ function CreateFertilizerApplication() {
     },
   });
 
-  const fertilizerForm = useForm<FertilizerModalFormData>({
+  // A user change of the fertilizer clears a slurry method that doesn't fit it
+  function selectFertilizer(fertilizerId: string, type: FertilizerType | undefined) {
+    setValue("fertilizerId", fertilizerId, { shouldDirty: true });
+    const method = getValues("method");
+    if (method && !methodFitsFertilizer(type, method)) {
+      setValue("method", "", { shouldDirty: true });
+    }
+  }
+
+  const fertilizerForm =useForm<FertilizerModalFormData>({
     defaultValues: { name: "", type: "mineral", unit: "kg", description: "" },
   });
 
@@ -274,7 +285,7 @@ function CreateFertilizerApplication() {
         return { ...old, result: [...old.result, newFertilizer] };
       });
       queryClient.invalidateQueries({ queryKey: ["fertilizers"] });
-      setValue("fertilizerId", newFertilizer.id, { shouldDirty: true });
+      selectFertilizer(newFertilizer.id, newFertilizer.type);
       setCreateFertilizerOpen(false);
       fertilizerForm.reset();
     },
@@ -437,7 +448,7 @@ function CreateFertilizerApplication() {
                   <Select
                     value={watchedFertilizerId}
                     onValueChange={(v) => {
-                      if (v) setValue("fertilizerId", v, { shouldDirty: true });
+                      if (v) selectFertilizer(v, fertilizers.find((f) => f.id === v)?.type);
                     }}
                   >
                     <SelectTrigger className="w-full">
@@ -558,7 +569,7 @@ function CreateFertilizerApplication() {
                     />
                   </SelectTrigger>
                   <SelectContent>
-                    {FERTILIZER_METHODS.map((method) => (
+                    {fertilizerMethodsFor(selectedFertilizer?.type, watchedMethod).map((method) => (
                       <SelectItem key={method} value={method}>
                         {t(`fieldCalendar.fertilizerApplications.methods.${method}`)}
                       </SelectItem>

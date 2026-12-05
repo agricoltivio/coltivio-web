@@ -8,6 +8,12 @@ import { apiClient } from "@/api/client";
 import { fertilizerApplicationQueryOptions } from "@/api/fertilizerApplications.queries";
 import { fertilizersQueryOptions } from "@/api/fertilizers.queries";
 import type { FertilizerApplication } from "@/api/types";
+import {
+  FERTILIZER_METHODS,
+  type FertilizerMethod,
+  fertilizerMethodsFor,
+  methodFitsFertilizer,
+} from "@/lib/fertilizerMethods";
 import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
@@ -35,7 +41,6 @@ import {
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 type FertilizerApplicationUnit = FertilizerApplication["unit"];
-type FertilizerMethod = NonNullable<FertilizerApplication["method"]>;
 
 const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "load",
@@ -44,8 +49,6 @@ const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "amount_per_hectare",
   "other",
 ];
-
-const FERTILIZER_METHODS: FertilizerMethod[] = ["spray", "spread", "other"];
 
 export const Route = createFileRoute(
   "/_authed/field-calendar/fertilizer-applications_/$fertilizerApplicationId",
@@ -239,7 +242,12 @@ function FertilizerApplicationDetail() {
             <Select
               value={watchedFertilizerId}
               onValueChange={(v) => {
-                if (v) setValue("fertilizerId", v, { shouldDirty: true });
+                if (!v) return;
+                setValue("fertilizerId", v, { shouldDirty: true });
+                const type = fertilizers.find((f) => f.id === v)?.type;
+                if (watchedMethod && !methodFitsFertilizer(type, watchedMethod)) {
+                  setValue("method", "", { shouldDirty: true });
+                }
               }}
               disabled={!canWrite}
             >
@@ -330,7 +338,10 @@ function FertilizerApplicationDetail() {
                 />
               </SelectTrigger>
               <SelectContent>
-                {FERTILIZER_METHODS.map((method) => (
+                {fertilizerMethodsFor(
+                  selectedFertilizer?.type ?? app.fertilizer.type,
+                  watchedMethod,
+                ).map((method) => (
                   <SelectItem key={method} value={method}>
                     {t(`fieldCalendar.fertilizerApplications.methods.${method}`)}
                   </SelectItem>

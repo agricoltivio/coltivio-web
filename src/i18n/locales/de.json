@@ -1412,6 +1412,10 @@
       "methods": {
         "spray": "Spritzen",
         "spread": "Streuen",
+        "trailing_hose": "Schleppschlauch",
+        "trailing_shoe": "Schleppschuh",
+        "splash_plate": "Prallteller (Breitverteiler)",
+        "injection": "Schlitzverfahren (Injektion)",
         "other": "Sonstiges"
       },
       "deleteConfirm": "Möchtest du diese Düngung wirklich löschen?",
