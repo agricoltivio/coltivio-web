@@ -1227,7 +1227,8 @@
       "drawFailed": "La surface n'a pas pu être calculée. Déplace un peu les points et réessaie.",
       "unappliedDrawing": "Le dessin n'est pas encore appliqué. Applique-le ou annule-le d'abord.",
       "drawSelfCrossing": "Les bords du dessin ne doivent pas se croiser.",
-      "usageFromCropRotation": "Dérivé de la rotation des cultures actuelle"
+      "usageFromCropRotation": "Dérivé de la rotation des cultures actuelle",
+      "usageCreatesRotation": "Crée une rotation des cultures pour cette année avec la culture correspondante."
     },
     "cropRotations": {
       "title": "Rotation des cultures",

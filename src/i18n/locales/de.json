@@ -1227,7 +1227,8 @@
       "drawFailed": "Die Fläche konnte nicht berechnet werden. Verschiebe die Punkte etwas und versuche es nochmals.",
       "unappliedDrawing": "Die Zeichnung ist noch nicht übernommen. Übernimm sie oder brich sie ab.",
       "drawSelfCrossing": "Die Kanten der Zeichnung dürfen sich nicht kreuzen.",
-      "usageFromCropRotation": "Abgeleitet von der aktuellen Fruchtfolge"
+      "usageFromCropRotation": "Abgeleitet von der aktuellen Fruchtfolge",
+      "usageCreatesRotation": "Legt für dieses Jahr eine Fruchtfolge mit der passenden Kultur an."
     },
     "cropRotations": {
       "title": "Fruchtfolge",

@@ -6075,6 +6075,7 @@ export interface components {
             plotIds: string[];
             name: string;
             localId?: string;
+            primaryPlotId?: string;
             usage?: number;
             additionalUsages?: string;
             /**
@@ -6089,6 +6090,7 @@ export interface components {
             plotIds: string[];
             name: string;
             localId?: string;
+            primaryPlotId?: string;
             usage?: number;
             additionalUsages?: string;
             /**

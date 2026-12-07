@@ -1227,7 +1227,8 @@
       "drawFailed": "The area couldn't be calculated. Move the points a little and try again.",
       "unappliedDrawing": "The drawing hasn't been applied yet. Apply or cancel it first.",
       "drawSelfCrossing": "The edges of the drawing must not cross.",
-      "usageFromCropRotation": "Derived from the current crop rotation"
+      "usageFromCropRotation": "Derived from the current crop rotation",
+      "usageCreatesRotation": "Adds a crop rotation for this year with the matching crop."
     },
     "cropRotations": {
       "title": "Crop rotations",

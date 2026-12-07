@@ -1227,7 +1227,8 @@
       "drawFailed": "Non è stato possibile calcolare la superficie. Sposta un po' i punti e riprova.",
       "unappliedDrawing": "Il disegno non è ancora stato applicato. Applicalo o annullalo prima.",
       "drawSelfCrossing": "I bordi del disegno non devono incrociarsi.",
-      "usageFromCropRotation": "Derivato dalla rotazione colturale attuale"
+      "usageFromCropRotation": "Derivato dalla rotazione colturale attuale",
+      "usageCreatesRotation": "Crea una rotazione colturale per quest'anno con la coltura corrispondente."
     },
     "cropRotations": {
       "title": "Rotazione colturale",
