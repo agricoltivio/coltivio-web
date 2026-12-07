@@ -1226,7 +1226,8 @@
       "drawOnlyWholePlots": "Le dessin ne touche que des champs déjà sélectionnés en entier. Désélectionne-les d'abord pour dessiner une surface partielle.",
       "drawFailed": "La surface n'a pas pu être calculée. Déplace un peu les points et réessaie.",
       "unappliedDrawing": "Le dessin n'est pas encore appliqué. Applique-le ou annule-le d'abord.",
-      "drawSelfCrossing": "Les bords du dessin ne doivent pas se croiser."
+      "drawSelfCrossing": "Les bords du dessin ne doivent pas se croiser.",
+      "usageFromCropRotation": "Dérivé de la rotation des cultures actuelle"
     },
     "cropRotations": {
       "title": "Rotation des cultures",
@@ -1256,7 +1257,10 @@
       "recurrence": "Récurrence",
       "addEndDate": "Ajouter une date de fin",
       "plan": "Planifier",
-      "saveAll": "Tout enregistrer"
+      "saveAll": "Tout enregistrer",
+      "usage": "Code d'utilisation",
+      "usageHintCropDefault": "Laisser vide pour le code par défaut de la culture : {{usage}}",
+      "usageHintNoCropDefault": "La culture n'a pas de code d'utilisation par défaut."
     },
     "cropRotationDrafts": {
       "title": "Brouillons de rotation",
@@ -1488,7 +1492,9 @@
       "vegetable": "Légume",
       "fruit": "Fruit",
       "other": "Autre"
-    }
+    },
+    "usage": "Code d'utilisation (par défaut)",
+    "usageHint": "S'applique aux parcelles avec cette culture dans la rotation, sauf si la rotation a son propre code d'utilisation."
   },
   "cropFamilies": {
     "title": "Familles de cultures",

@@ -262,7 +262,6 @@ function CreateHarvest() {
             : undefined,
           familyId: data.familyId || undefined,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
         },
       });
       if (response.error) throw new Error("Failed to create crop");

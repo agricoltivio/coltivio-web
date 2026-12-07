@@ -5014,6 +5014,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -5022,7 +5023,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -5082,6 +5083,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -5090,7 +5092,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -5263,6 +5265,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -5271,7 +5274,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -5332,6 +5335,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -5340,7 +5344,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -5395,6 +5399,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -5403,7 +5408,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -5618,7 +5623,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -5678,7 +5683,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -5776,6 +5781,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -5784,7 +5790,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -6037,6 +6043,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -6045,7 +6052,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -6105,7 +6112,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -6128,7 +6135,7 @@ export interface components {
                 category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                 familyId: string | null;
                 variety: string | null;
-                usageCodes: number[];
+                usage: number | null;
                 waitingTimeInYears: number | null;
                 additionalNotes: string | null;
                 family: {
@@ -6145,8 +6152,7 @@ export interface components {
             /** @enum {string} */
             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
             variety?: string;
-            /** @default [] */
-            usageCodes: number[];
+            usage?: number;
             waitingTimeInYears?: number;
             familyId?: string;
             additionalNotes?: string;
@@ -6160,7 +6166,7 @@ export interface components {
                 category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                 familyId: string | null;
                 variety: string | null;
-                usageCodes: number[];
+                usage: number | null;
                 waitingTimeInYears: number | null;
                 additionalNotes: string | null;
                 family: {
@@ -6184,7 +6190,7 @@ export interface components {
                 category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                 familyId: string | null;
                 variety: string | null;
-                usageCodes: number[];
+                usage: number | null;
                 waitingTimeInYears: number | null;
                 additionalNotes: string | null;
                 family: {
@@ -6201,8 +6207,7 @@ export interface components {
             /** @enum {string} */
             category?: "grass" | "grain" | "vegetable" | "fruit" | "other";
             variety?: string;
-            /** @default [] */
-            usageCodes: number[];
+            usage?: number | null;
             waitingTimeInYears?: number | null;
             familyId?: string | null;
             additionalNotes?: string;
@@ -7039,6 +7044,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -7047,7 +7053,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -7095,6 +7101,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage: number | null;
                 crop: {
                     id: string;
                     farmId: string;
@@ -7103,7 +7110,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -7134,6 +7141,7 @@ export interface components {
              * @description YYYY-MM-DDTHH:mm:ss.sssZ
              */
             toDate: string;
+            usage?: number;
             recurrence?: {
                 /** @default 1 */
                 interval: number;
@@ -7166,6 +7174,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -7174,7 +7183,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -7209,6 +7218,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage?: number;
                     recurrence?: {
                         /** @default 1 */
                         interval: number;
@@ -7243,6 +7253,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -7251,7 +7262,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -7286,6 +7297,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage?: number;
                 recurrence?: {
                     /** @default 1 */
                     interval: number;
@@ -7319,6 +7331,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -7327,7 +7340,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -7361,6 +7374,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage?: number;
                 recurrence?: {
                     /** @default 1 */
                     interval: number;
@@ -7396,6 +7410,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -7404,7 +7419,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -7449,6 +7464,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage: number | null;
                 crop: {
                     id: string;
                     farmId: string;
@@ -7457,7 +7473,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -7503,6 +7519,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage: number | null;
                 crop: {
                     id: string;
                     farmId: string;
@@ -7511,7 +7528,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -7541,6 +7558,7 @@ export interface components {
              * @description YYYY-MM-DDTHH:mm:ss.sssZ
              */
             toDate?: string;
+            usage?: number | null;
             recurrence?: {
                 /** @default 1 */
                 interval: number;
@@ -7615,6 +7633,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -7623,7 +7642,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -7674,6 +7693,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     recurrenceUntil?: string;
+                    usage?: number;
                 }[];
             }[];
         };
@@ -7715,6 +7735,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -7723,7 +7744,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -7785,6 +7806,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -7793,7 +7815,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -7844,6 +7866,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     recurrenceUntil?: string;
+                    usage?: number;
                 }[];
             }[];
         };
@@ -7872,6 +7895,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -7880,7 +7904,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -7928,7 +7952,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -7980,7 +8004,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -8056,7 +8080,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -8108,7 +8132,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -8712,7 +8736,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -8740,7 +8764,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -8776,7 +8800,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -8802,7 +8826,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -8855,7 +8879,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -8918,7 +8942,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -9002,7 +9026,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -9065,7 +9089,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -9162,7 +9186,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -9200,7 +9224,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -9244,7 +9268,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -9280,7 +9304,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };

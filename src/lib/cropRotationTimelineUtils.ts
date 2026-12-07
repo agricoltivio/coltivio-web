@@ -27,6 +27,8 @@ export type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
+  // usage code override, undefined = the crop's default
+  usage?: number;
   isNew: boolean;
 };
 

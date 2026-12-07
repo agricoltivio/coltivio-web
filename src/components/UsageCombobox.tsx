@@ -19,7 +19,12 @@ export const USAGE_CODES = [
 
 // Inline searchable usage code picker — avoids portal/focus-trap conflicts inside Dialog.
 // Uses onMouseDown to select before onBlur fires, keeping the dropdown open while scrolling.
-export function UsageCombobox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+export function UsageCombobox({ value, onChange, label, hint }: {
+  value: string;
+  onChange: (v: string) => void;
+  label?: string;
+  hint?: string;
+}) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -44,7 +49,7 @@ export function UsageCombobox({ value, onChange }: { value: string; onChange: (v
 
   return (
     <div className="space-y-1.5">
-      <Label>{t("fieldCalendar.plots.usage")}</Label>
+      <Label>{label ?? t("fieldCalendar.plots.usage")}</Label>
       <div className="relative">
         {selected && !open ? (
           <div className="flex items-center gap-2 border rounded-md px-3 py-2 text-sm bg-background cursor-pointer" onClick={() => setOpen(true)}>
@@ -86,6 +91,25 @@ export function UsageCombobox({ value, onChange }: { value: string; onChange: (v
           </div>
         )}
       </div>
+      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
+  );
+}
+
+// Usage code override of a crop rotation: empty uses the crop's default usage code, shown as the hint.
+export function RotationUsageCombobox({ value, onChange, cropDefaultUsage }: {
+  value: string;
+  onChange: (v: string) => void;
+  cropDefaultUsage: number | null | undefined;
+}) {
+  const { t } = useTranslation();
+  const hint =
+    cropDefaultUsage != null
+      ? t("fieldCalendar.cropRotations.usageHintCropDefault", {
+          usage: `${t(`fieldCalendar.plots.usageCodes.${cropDefaultUsage}`, { defaultValue: String(cropDefaultUsage) })} (${cropDefaultUsage})`,
+        })
+      : t("fieldCalendar.cropRotations.usageHintNoCropDefault");
+  return (
+    <UsageCombobox value={value} onChange={onChange} label={t("fieldCalendar.cropRotations.usage")} hint={hint} />
   );
 }
