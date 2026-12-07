@@ -104,6 +104,7 @@ function EditDraftPlots() {
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
         usage: r.usage ?? undefined,
+        sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
         recurrence: r.recurrence
@@ -152,6 +153,7 @@ function EditDraftPlots() {
               rotations: (allRotations[plotId] ?? []).map((r) => ({
                 cropId: r.cropId,
                 ...(r.usage !== undefined && { usage: r.usage }),
+                ...(r.sowingDate && { sowingDate: toLocalDateString(r.sowingDate) }),
                 fromDate: toLocalDateString(r.fromDate),
                 toDate: toLocalDateString(r.toDate),
                 ...(r.recurrence && {

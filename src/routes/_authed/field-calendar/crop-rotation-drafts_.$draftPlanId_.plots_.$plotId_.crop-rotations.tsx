@@ -58,6 +58,8 @@ type RotationEntry = {
   recurrence?: RecurrenceRule;
   // usage code override, undefined = the crop's default
   usage?: number;
+  // kept so saving (which replaces the rotations) doesn't drop it
+  sowingDate?: Date;
   isNew: boolean;
 };
 
@@ -237,6 +239,7 @@ function PlanDraftCropRotations() {
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
         usage: r.usage ?? undefined,
+        sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
         recurrence: r.recurrence
@@ -347,6 +350,7 @@ function PlanDraftCropRotations() {
         rotations: rotations.map((r) => ({
           cropId: r.cropId,
           ...(r.usage !== undefined && { usage: r.usage }),
+          ...(r.sowingDate && { sowingDate: toLocalDateString(r.sowingDate) }),
           fromDate: toLocalDateString(r.fromDate),
           toDate: toLocalDateString(r.toDate),
           ...(r.recurrence && {
