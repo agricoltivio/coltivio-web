@@ -165,6 +165,7 @@ function PlanCropRotations() {
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
         usage: r.usage ?? undefined,
+        sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
         recurrence: r.recurrence
@@ -274,31 +275,35 @@ function PlanCropRotations() {
     }
   }
 
-  // Batch-replace all rotations for this plot. The server treats this as the full
-  // intended state (creates, updates, and deletes happen server-side by comparison).
+  // Replace all rotations of this plot with the edited list: the plan endpoint deletes the plot's
+  // rotations and creates them anew (batch/byPlot only adds and rejects the existing ones as overlaps)
   const saveMutation = useMutation({
     mutationFn: async () => {
-      const response = await apiClient.POST("/v1/cropRotations/batch/byPlot", {
+      const response = await apiClient.PATCH("/v1/cropRotations/plan", {
         body: {
-          plotId,
-          crops: rotations.map((r) => ({
-            cropId: r.cropId,
-            ...(r.usage !== undefined && { usage: r.usage }),
-            fromDate: toLocalDateString(r.fromDate),
-            toDate: toLocalDateString(r.toDate),
-            ...(r.recurrence && {
-              recurrence: {
-                interval: r.recurrence.interval,
-                ...(r.recurrence.until && {
-                  until: toLocalDateString(r.recurrence.until),
+          plots: [
+            {
+              plotId,
+              rotations: rotations.map((r) => ({
+                cropId: r.cropId,
+                ...(r.usage !== undefined && { usage: r.usage }),
+                ...(r.sowingDate && { sowingDate: toLocalDateString(r.sowingDate) }),
+                fromDate: toLocalDateString(r.fromDate),
+                toDate: toLocalDateString(r.toDate),
+                ...(r.recurrence && {
+                  recurrence: {
+                    interval: r.recurrence.interval,
+                    ...(r.recurrence.until && {
+                      until: toLocalDateString(r.recurrence.until),
+                    }),
+                  },
                 }),
-              },
-            }),
-          })),
+              })),
+            },
+          ],
         },
       });
       if (response.error) throw new Error("Failed to save crop rotations");
-      return response.data.data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cropRotations"] });
@@ -564,6 +569,9 @@ function PlanCropRotations() {
           <p className="text-sm text-destructive flex-1">
             {t("fieldCalendar.cropRotations.resolveConflicts")}
           </p>
+        )}
+        {saveMutation.isError && (
+          <p className="text-sm text-destructive flex-1">{t("common.saveFailed")}</p>
         )}
         <div className="ml-auto flex gap-2">
           <Button
