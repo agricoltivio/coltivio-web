@@ -1226,7 +1226,9 @@
       "drawOnlyWholePlots": "Die Zeichnung liegt nur auf Schlägen, die schon ganz ausgewählt sind. Hebe deren Auswahl zuerst auf, um eine Teilfläche zu zeichnen.",
       "drawFailed": "Die Fläche konnte nicht berechnet werden. Verschiebe die Punkte etwas und versuche es nochmals.",
       "unappliedDrawing": "Die Zeichnung ist noch nicht übernommen. Übernimm sie oder brich sie ab.",
-      "drawSelfCrossing": "Die Kanten der Zeichnung dürfen sich nicht kreuzen."
+      "drawSelfCrossing": "Die Kanten der Zeichnung dürfen sich nicht kreuzen.",
+      "usageFromCropRotation": "Abgeleitet von der aktuellen Fruchtfolge",
+      "usageCreatesRotation": "Legt für dieses Jahr eine Fruchtfolge mit der passenden Kultur an."
     },
     "cropRotations": {
       "title": "Fruchtfolge",
@@ -1256,7 +1258,10 @@
       "recurrence": "Wiederholung",
       "addEndDate": "Enddatum hinzufügen",
       "plan": "Planen",
-      "saveAll": "Alle speichern"
+      "saveAll": "Alle speichern",
+      "usage": "Nutzungscode",
+      "usageHintCropDefault": "Leer lassen für den Standard der Kultur: {{usage}}",
+      "usageHintNoCropDefault": "Die Kultur hat keinen Standard-Nutzungscode."
     },
     "cropRotationDrafts": {
       "title": "Fruchtfolge-Entwürfe",
@@ -1488,7 +1493,9 @@
       "vegetable": "Gemüse",
       "fruit": "Obst",
       "other": "Sonstiges"
-    }
+    },
+    "usage": "Nutzungscode (Standard)",
+    "usageHint": "Gilt für Schläge mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
   },
   "cropFamilies": {
     "title": "Kulturfamilien",

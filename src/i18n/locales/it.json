@@ -1226,7 +1226,9 @@
       "drawOnlyWholePlots": "Il disegno tocca solo campi già selezionati per intero. Deselezionali prima per disegnare una superficie parziale.",
       "drawFailed": "Non è stato possibile calcolare la superficie. Sposta un po' i punti e riprova.",
       "unappliedDrawing": "Il disegno non è ancora stato applicato. Applicalo o annullalo prima.",
-      "drawSelfCrossing": "I bordi del disegno non devono incrociarsi."
+      "drawSelfCrossing": "I bordi del disegno non devono incrociarsi.",
+      "usageFromCropRotation": "Derivato dalla rotazione colturale attuale",
+      "usageCreatesRotation": "Crea una rotazione colturale per quest'anno con la coltura corrispondente."
     },
     "cropRotations": {
       "title": "Rotazione colturale",
@@ -1256,7 +1258,10 @@
       "recurrence": "Ricorrenza",
       "addEndDate": "Aggiungi data di fine",
       "plan": "Pianifica",
-      "saveAll": "Salva tutto"
+      "saveAll": "Salva tutto",
+      "usage": "Codice di utilizzo",
+      "usageHintCropDefault": "Lasciare vuoto per il codice predefinito della coltura: {{usage}}",
+      "usageHintNoCropDefault": "La coltura non ha un codice di utilizzo predefinito."
     },
     "cropRotationDrafts": {
       "title": "Bozze di rotazione",
@@ -1488,7 +1493,9 @@
       "vegetable": "Verdura",
       "fruit": "Frutto",
       "other": "Altro"
-    }
+    },
+    "usage": "Codice di utilizzo (predefinito)",
+    "usageHint": "Vale per i campi con questa coltura nella rotazione, se la rotazione non ha un proprio codice di utilizzo."
   },
   "cropFamilies": {
     "title": "Famiglie di colture",

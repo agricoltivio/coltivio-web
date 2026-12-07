@@ -97,9 +97,14 @@ function PlotDetail() {
           <span className="font-medium">{(plot.size / 100).toFixed(2)} a</span>
         </div>
         {plot.usage !== null && (
-          <div className="flex justify-between text-sm">
+          <div className="flex justify-between gap-4 text-sm">
             <span className="text-muted-foreground">{t("fieldCalendar.plots.usage")}</span>
-            <span className="font-medium">{plot.usage}</span>
+            <span className="text-right">
+              <span className="font-medium">
+                {t(`fieldCalendar.plots.usageCodes.${plot.usage}`, { defaultValue: String(plot.usage) })} ({plot.usage})
+              </span>
+              <span className="block text-xs text-muted-foreground">{t("fieldCalendar.plots.usageFromCropRotation")}</span>
+            </span>
           </div>
         )}
         {plot.cuttingDate && (

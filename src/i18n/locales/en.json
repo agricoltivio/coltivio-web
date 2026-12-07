@@ -1226,7 +1226,9 @@
       "drawOnlyWholePlots": "The drawing only touches plots that are already selected as a whole. Deselect them first to draw a partial area.",
       "drawFailed": "The area couldn't be calculated. Move the points a little and try again.",
       "unappliedDrawing": "The drawing hasn't been applied yet. Apply or cancel it first.",
-      "drawSelfCrossing": "The edges of the drawing must not cross."
+      "drawSelfCrossing": "The edges of the drawing must not cross.",
+      "usageFromCropRotation": "Derived from the current crop rotation",
+      "usageCreatesRotation": "Adds a crop rotation for this year with the matching crop."
     },
     "cropRotations": {
       "title": "Crop rotations",
@@ -1256,7 +1258,10 @@
       "recurrence": "Recurrence",
       "addEndDate": "Add end date",
       "plan": "Plan",
-      "saveAll": "Save all"
+      "saveAll": "Save all",
+      "usage": "Usage code",
+      "usageHintCropDefault": "Leave empty for the crop's default: {{usage}}",
+      "usageHintNoCropDefault": "The crop has no default usage code."
     },
     "cropRotationDrafts": {
       "title": "Crop rotation drafts",
@@ -1488,7 +1493,9 @@
       "vegetable": "Vegetable",
       "fruit": "Fruit",
       "other": "Other"
-    }
+    },
+    "usage": "Usage code (default)",
+    "usageHint": "Applies to plots growing this crop in the crop rotation, unless the rotation has its own usage code."
   },
   "cropFamilies": {
     "title": "Crop families",

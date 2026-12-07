@@ -27,6 +27,10 @@ export type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
+  // usage code override, undefined = the crop's default
+  usage?: number;
+  // kept so saving a plot's rotations (which replaces them) doesn't drop it
+  sowingDate?: Date;
   isNew: boolean;
 };
 

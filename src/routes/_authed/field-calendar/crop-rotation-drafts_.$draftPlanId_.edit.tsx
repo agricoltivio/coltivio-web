@@ -43,6 +43,7 @@ import {
   type ZoomLevel,
 } from "@/lib/cropRotationTimelineUtils";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
+import { RotationUsageCombobox } from "@/components/UsageCombobox";
 
 // --- Constants ---
 
@@ -102,6 +103,8 @@ function EditDraftPlots() {
       initial[draftPlot.plotId] = draftPlot.rotations.map((r) => ({
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
+        usage: r.usage ?? undefined,
+        sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
         recurrence: r.recurrence
@@ -149,6 +152,8 @@ function EditDraftPlots() {
               plotId,
               rotations: (allRotations[plotId] ?? []).map((r) => ({
                 cropId: r.cropId,
+                ...(r.usage !== undefined && { usage: r.usage }),
+                ...(r.sowingDate && { sowingDate: toLocalDateString(r.sowingDate) }),
                 fromDate: toLocalDateString(r.fromDate),
                 toDate: toLocalDateString(r.toDate),
                 ...(r.recurrence && {
@@ -268,7 +273,7 @@ function PlotRotationSection({
   const conflicts = useMemo(() => detectConflicts(rotations, crops, TIMELINE_END), [rotations, crops]);
   const waitingTimeViolations = useMemo(() => detectWaitingTimeViolations(rotations, crops, TIMELINE_END), [rotations, crops]);
 
-  function handleDialogSave(data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule }) {
+  function handleDialogSave(data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage?: number }) {
     if (editingEntry) {
       onRotationsChange(rotations.map((r) => (r.entryId === editingEntry.entryId ? { ...r, ...data } : r)));
     } else {
@@ -383,7 +388,7 @@ function RotationDialog({
   open: boolean;
   entry: RotationEntry | null;
   crops: Crop[];
-  onSave: (data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule }) => void;
+  onSave: (data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage?: number }) => void;
   onDelete: (entryId: string) => void;
   onClose: () => void;
 }) {
@@ -391,6 +396,8 @@ function RotationDialog({
   const queryClient = useQueryClient();
 
   const [cropId, setCropId] = useState("");
+  // "" = use the crop's default usage code
+  const [usage, setUsage] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [hasRecurrence, setHasRecurrence] = useState(false);
@@ -416,7 +423,6 @@ function RotationDialog({
           waitingTimeInYears: data.waitingTimeInYears ? Number(data.waitingTimeInYears) : undefined,
           familyId: data.familyId || undefined,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
         },
       });
       if (response.error) throw new Error("Failed to create crop");
@@ -438,6 +444,7 @@ function RotationDialog({
     if (!open) return;
     if (entry) {
       setCropId(entry.cropId);
+      setUsage(entry.usage != null ? String(entry.usage) : "");
       setFromDate(entry.fromDate.toISOString().split("T")[0]);
       setToDate(entry.toDate.toISOString().split("T")[0]);
       if (entry.recurrence) {
@@ -454,6 +461,7 @@ function RotationDialog({
     } else {
       const today = toLocalDateString(new Date());
       setCropId("");
+      setUsage("");
       setFromDate(today);
       setToDate(today);
       setHasRecurrence(false);
@@ -480,6 +488,7 @@ function RotationDialog({
     const intervalNum = Math.max(1, parseInt(recurrenceInterval) || 1);
     onSave({
       cropId,
+      usage: usage ? Number(usage) : undefined,
       fromDate: new Date(fromDate),
       toDate: new Date(toDate),
       recurrence: hasRecurrence
@@ -518,6 +527,12 @@ function RotationDialog({
               </Button>
             </div>
           </div>
+
+          <RotationUsageCombobox
+            value={usage}
+            onChange={setUsage}
+            cropDefaultUsage={crops.find((crop) => crop.id === cropId)?.usage}
+          />
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
