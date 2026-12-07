@@ -1495,7 +1495,7 @@
       "other": "Autre"
     },
     "usage": "Code d'utilisation (par défaut)",
-    "usageHint": "S'applique aux parcelles avec cette culture dans la rotation, sauf si la rotation a son propre code d'utilisation."
+    "usageHint": "S'applique aux champs avec cette culture dans la rotation, sauf si la rotation a son propre code d'utilisation."
   },
   "cropFamilies": {
     "title": "Familles de cultures",

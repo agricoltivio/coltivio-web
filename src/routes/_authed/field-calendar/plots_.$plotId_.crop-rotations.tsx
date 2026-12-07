@@ -801,12 +801,12 @@ function RotationDialog({
             </div>
           </div>
 
-          {/* Date range */}
           <RotationUsageCombobox
             value={usage}
             onChange={setUsage}
             cropDefaultUsage={crops.find((crop) => crop.id === cropId)?.usage}
           />
+          {/* Date range */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label>{t("fieldCalendar.cropRotations.fromDate")}</Label>

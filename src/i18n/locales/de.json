@@ -1495,7 +1495,7 @@
       "other": "Sonstiges"
     },
     "usage": "Nutzungscode (Standard)",
-    "usageHint": "Gilt für Parzellen mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
+    "usageHint": "Gilt für Schläge mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
   },
   "cropFamilies": {
     "title": "Kulturfamilien",
