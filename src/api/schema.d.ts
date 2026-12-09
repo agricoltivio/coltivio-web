@@ -3108,6 +3108,38 @@ export interface paths {
         patch: operations["PatchV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentId"];
         trace?: never;
     };
+    "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1SponsorshipsByIdSponsorshipIdPaidPeriods"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods/byId/{paidPeriodId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/wiki": {
         parameters: {
             query?: never;
@@ -10198,6 +10230,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     sponsorshipProgram: {
                         id: string;
@@ -10206,6 +10243,38 @@ export interface components {
                         description: string | null;
                         yearlyCost: number;
                     };
+                    /** @description Sponsorship years marked as paid by hand */
+                    paidPeriods: {
+                        id: string;
+                        farmId: string;
+                        sponsorshipId: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string;
+                        notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        createdAt: string;
+                    }[];
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodStart: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodEnd: string | null;
+                    /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                    currentPeriodPaidAmount: number;
+                    paidCurrentPeriod: boolean;
+                    /** @description Deprecated: same value as paidCurrentPeriod */
+                    paidThisYear: boolean;
                 }[];
                 count: number;
             };
@@ -12889,6 +12958,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
                 sponsorships: {
                     id: string;
@@ -13070,6 +13144,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     sponsorshipProgram: {
                         id: string;
@@ -13078,6 +13157,38 @@ export interface components {
                         description: string | null;
                         yearlyCost: number;
                     };
+                    /** @description Sponsorship years marked as paid by hand */
+                    paidPeriods: {
+                        id: string;
+                        farmId: string;
+                        sponsorshipId: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string;
+                        notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        createdAt: string;
+                    }[];
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodStart: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodEnd: string | null;
+                    /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                    currentPeriodPaidAmount: number;
+                    paidCurrentPeriod: boolean;
+                    /** @description Deprecated: same value as paidCurrentPeriod */
+                    paidThisYear: boolean;
                 }[];
                 count: number;
             };
@@ -13275,6 +13386,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     paidInFull: boolean;
                 }[];
@@ -13349,6 +13465,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
             };
         };
@@ -13587,6 +13708,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
             };
         };
@@ -13766,6 +13892,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PostV1OrdersByIdOrderIdPaymentsRequestBody: {
@@ -13798,6 +13929,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1OrdersByIdOrderIdPaymentsByIdPaymentIdPositiveResponse: {
@@ -13817,6 +13953,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1OrdersByIdOrderIdPaymentsByIdPaymentIdRequestBody: {
@@ -13970,6 +14111,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     sponsorshipProgram: {
                         id: string;
@@ -13978,6 +14124,37 @@ export interface components {
                         description: string | null;
                         yearlyCost: number;
                     };
+                    /** @description Sponsorship years marked as paid by hand */
+                    paidPeriods: {
+                        id: string;
+                        farmId: string;
+                        sponsorshipId: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string;
+                        notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        createdAt: string;
+                    }[];
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodStart: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodEnd: string | null;
+                    /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                    currentPeriodPaidAmount: number;
+                    paidCurrentPeriod: boolean;
+                    /** @description Deprecated: same value as paidCurrentPeriod */
                     paidThisYear: boolean;
                 }[];
                 count: number;
@@ -14105,6 +14282,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
                 sponsorshipProgram: {
                     id: string;
@@ -14113,6 +14295,38 @@ export interface components {
                     description: string | null;
                     yearlyCost: number;
                 };
+                /** @description Sponsorship years marked as paid by hand */
+                paidPeriods: {
+                    id: string;
+                    farmId: string;
+                    sponsorshipId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string;
+                    notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                }[];
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                currentPeriodStart: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                currentPeriodEnd: string | null;
+                /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                currentPeriodPaidAmount: number;
+                paidCurrentPeriod: boolean;
+                /** @description Deprecated: same value as paidCurrentPeriod */
+                paidThisYear: boolean;
             };
         };
         PatchV1SponsorshipsByIdSponsorshipIdPositiveResponse: {
@@ -14175,6 +14389,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PostV1SponsorshipsByIdSponsorshipIdPaymentsRequestBody: {
@@ -14189,6 +14408,11 @@ export interface components {
             /** @enum {string} */
             method: "cash" | "bank_transfer" | "twint" | "card" | "other";
             notes?: string;
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            periodStart?: string;
         };
         GetV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdPositiveResponse: {
             data: {
@@ -14207,6 +14431,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdPositiveResponse: {
@@ -14226,6 +14455,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdRequestBody: {
@@ -14240,8 +14474,42 @@ export interface components {
             /** @enum {string} */
             method?: "cash" | "bank_transfer" | "twint" | "card" | "other";
             notes?: string;
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            periodStart?: string;
         };
         DeleteV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                sponsorshipId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string;
+                notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+            };
+        };
+        PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            periodStart: string;
+            notes?: string;
+        };
+        DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodIdPositiveResponse: {
             data: Record<string, never>;
         };
         /** @enum {string} */
@@ -30344,6 +30612,77 @@ export interface operations {
                 };
             };
             /** @description PATCH /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1SponsorshipsByIdSponsorshipIdPaidPeriods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Parameter */
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Parameter */
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
+                /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Parameter */
+                paidPeriodId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Negative response */
             400: {
                 headers: {
                     [name: string]: unknown;

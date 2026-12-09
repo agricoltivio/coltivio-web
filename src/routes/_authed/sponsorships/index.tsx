@@ -9,6 +9,7 @@ import { DataTable } from "@/components/DataTable";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useFeatureAccess } from "@/lib/useFeatureAccess";
+import { formatPeriod } from "@/lib/sponsorshipPeriods";
 import { type ColumnDef } from "@tanstack/react-table";
 
 export const Route = createFileRoute("/_authed/sponsorships/")({
@@ -68,13 +69,20 @@ function Sponsorships() {
         },
       },
       {
-        id: "paidThisYear",
-        header: t("sponsorships.paidThisYear"),
-        cell: ({ row }) => (
-          <Badge variant={row.original.paidThisYear ? "default" : "destructive"}>
-            {row.original.paidThisYear ? t("common.yes") : t("common.no")}
-          </Badge>
-        ),
+        id: "paidCurrentPeriod",
+        header: t("sponsorships.paidCurrentPeriod"),
+        cell: ({ row }) => {
+          const { currentPeriodStart, currentPeriodEnd, paidCurrentPeriod } = row.original;
+          if (!currentPeriodStart || !currentPeriodEnd) return "-";
+          return (
+            <Badge
+              variant={paidCurrentPeriod ? "default" : "destructive"}
+              title={formatPeriod({ start: currentPeriodStart, end: currentPeriodEnd })}
+            >
+              {paidCurrentPeriod ? t("common.yes") : t("common.no")}
+            </Badge>
+          );
+        },
         enableSorting: false,
       },
       {
