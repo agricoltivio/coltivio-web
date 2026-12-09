@@ -21,16 +21,22 @@ export interface ScopedPaymentFormData {
   currency: string;
   method: PaymentMethod;
   notes: string | null;
+  periodStart: string | null;
 }
 
 export interface ScopedPaymentFormProps {
   payment?: ScopedPayment;
+  // Sponsorship payments only: the sponsorship years to choose from, the first matching default is preselected
+  periodOptions?: Array<{ value: string; label: string }>;
+  defaultPeriodStart?: string;
   onSubmit: (data: ScopedPaymentFormData) => void;
   isSubmitting?: boolean;
 }
 
 export function ScopedPaymentForm({
   payment,
+  periodOptions,
+  defaultPeriodStart,
   onSubmit,
   isSubmitting = false,
 }: ScopedPaymentFormProps) {
@@ -44,6 +50,7 @@ export function ScopedPaymentForm({
           currency: payment.currency,
           method: payment.method,
           notes: payment.notes,
+          periodStart: payment.periodStart?.slice(0, 10) ?? defaultPeriodStart ?? null,
         }
       : {
           date: toLocalDateString(new Date()),
@@ -51,6 +58,7 @@ export function ScopedPaymentForm({
           currency: "CHF",
           method: "bank_transfer",
           notes: null,
+          periodStart: defaultPeriodStart ?? null,
         },
   });
 
@@ -104,6 +112,32 @@ export function ScopedPaymentForm({
           />
         </Field>
       </FieldGroup>
+
+      {periodOptions && periodOptions.length > 0 && (
+        <FieldGroup className="mt-7">
+          <Field className="max-w-md">
+            <FieldLabel htmlFor="periodStart">{t("payments.forPeriod")}</FieldLabel>
+            <Controller
+              name="periodStart"
+              control={control}
+              render={({ field }) => (
+                <Select value={field.value ?? undefined} onValueChange={field.onChange}>
+                  <SelectTrigger id="periodStart" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {periodOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          </Field>
+        </FieldGroup>
+      )}
 
       <FieldGroup className="mt-7">
         <Field>
