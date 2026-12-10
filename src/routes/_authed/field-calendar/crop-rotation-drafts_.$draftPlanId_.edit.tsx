@@ -103,7 +103,7 @@ function EditDraftPlots() {
       initial[draftPlot.plotId] = draftPlot.rotations.map((r) => ({
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
-        usage: r.usage ?? undefined,
+        usage: r.usage,
         sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
@@ -273,7 +273,7 @@ function PlotRotationSection({
   const conflicts = useMemo(() => detectConflicts(rotations, crops, TIMELINE_END), [rotations, crops]);
   const waitingTimeViolations = useMemo(() => detectWaitingTimeViolations(rotations, crops, TIMELINE_END), [rotations, crops]);
 
-  function handleDialogSave(data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage?: number }) {
+  function handleDialogSave(data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage: number | null }) {
     if (editingEntry) {
       onRotationsChange(rotations.map((r) => (r.entryId === editingEntry.entryId ? { ...r, ...data } : r)));
     } else {
@@ -388,7 +388,7 @@ function RotationDialog({
   open: boolean;
   entry: RotationEntry | null;
   crops: Crop[];
-  onSave: (data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage?: number }) => void;
+  onSave: (data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage: number | null }) => void;
   onDelete: (entryId: string) => void;
   onClose: () => void;
 }) {
@@ -495,7 +495,7 @@ function RotationDialog({
     const intervalNum = Math.max(1, parseInt(recurrenceInterval) || 1);
     onSave({
       cropId,
-      usage: usage ? Number(usage) : undefined,
+      usage: usage ? Number(usage) : null,
       fromDate: new Date(fromDate),
       toDate: new Date(toDate),
       recurrence: hasRecurrence

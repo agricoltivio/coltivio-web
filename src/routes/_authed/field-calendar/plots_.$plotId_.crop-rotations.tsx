@@ -164,7 +164,7 @@ function PlanCropRotations() {
       rotationsQuery.data.result.map((r) => ({
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
-        usage: r.usage ?? undefined,
+        usage: r.usage,
         sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
@@ -329,7 +329,7 @@ function PlanCropRotations() {
     fromDate: Date;
     toDate: Date;
     recurrence?: RecurrenceRule;
-    usage?: number;
+    usage: number | null;
   }) {
     if (editingEntry) {
       setHasUserChanges(true);
@@ -631,7 +631,7 @@ function RotationDialog({
     fromDate: Date;
     toDate: Date;
     recurrence?: RecurrenceRule;
-    usage?: number;
+    usage: number | null;
   }) => void;
   onDelete: (entryId: string) => void;
   onClose: () => void;
@@ -753,7 +753,7 @@ function RotationDialog({
     const intervalNum = Math.max(1, parseInt(recurrenceInterval) || 1);
     onSave({
       cropId,
-      usage: usage ? Number(usage) : undefined,
+      usage: usage ? Number(usage) : null,
       fromDate: new Date(fromDate),
       toDate: new Date(toDate),
       recurrence: hasRecurrence

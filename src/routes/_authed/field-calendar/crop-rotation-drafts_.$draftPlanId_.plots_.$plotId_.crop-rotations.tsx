@@ -56,8 +56,9 @@ type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
-  // usage code, preselected from the crop's default
-  usage?: number;
+  // usage code, preselected from the crop's default. null = none, sent as null so the API doesn't fill in the
+  // crop's default (it does for an omitted field, for older app versions)
+  usage?: number | null;
   // kept so saving (which replaces the rotations) doesn't drop it
   sowingDate?: Date;
   isNew: boolean;
@@ -238,7 +239,7 @@ function PlanDraftCropRotations() {
       (draftPlot?.rotations ?? []).map((r) => ({
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
-        usage: r.usage ?? undefined,
+        usage: r.usage,
         sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
@@ -374,7 +375,7 @@ function PlanDraftCropRotations() {
             sowingDate: r.sowingDate ?? undefined,
             recurrenceInterval: r.recurrence?.interval,
             recurrenceUntil: r.recurrence?.until ?? undefined,
-            usage: r.usage ?? undefined,
+            usage: r.usage,
           })),
         }));
 
@@ -414,7 +415,7 @@ function PlanDraftCropRotations() {
     fromDate: Date;
     toDate: Date;
     recurrence?: RecurrenceRule;
-    usage?: number;
+    usage: number | null;
   }) {
     if (editingEntry) {
       setHasUserChanges(true);
@@ -694,7 +695,7 @@ function RotationDialog({
     fromDate: Date;
     toDate: Date;
     recurrence?: RecurrenceRule;
-    usage?: number;
+    usage: number | null;
   }) => void;
   onDelete: (entryId: string) => void;
   onClose: () => void;
@@ -815,7 +816,7 @@ function RotationDialog({
     const intervalNum = Math.max(1, parseInt(recurrenceInterval) || 1);
     onSave({
       cropId,
-      usage: usage ? Number(usage) : undefined,
+      usage: usage ? Number(usage) : null,
       fromDate: new Date(fromDate),
       toDate: new Date(toDate),
       recurrence: hasRecurrence

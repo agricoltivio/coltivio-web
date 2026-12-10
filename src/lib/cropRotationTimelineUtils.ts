@@ -27,8 +27,8 @@ export type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
-  // usage code override, undefined = the crop's default
-  usage?: number;
+  // usage code, null = none (sent as null, an omitted field gets the crop's default from the API)
+  usage?: number | null;
   // kept so saving a plot's rotations (which replaces them) doesn't drop it
   sowingDate?: Date;
   isNew: boolean;
