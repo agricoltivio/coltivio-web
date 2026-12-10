@@ -567,8 +567,8 @@ function RotationDialog({
         return { ...old, result: [...old.result, newCrop] };
       });
       queryClient.invalidateQueries({ queryKey: ["crops"] });
+      // the inline crop form has no usage code, keep the one picked in the dialog
       setCropId(newCrop.id);
-      setUsage(newCrop.usage != null ? String(newCrop.usage) : "");
       setCreateCropOpen(false);
       cropForm.reset();
     },
