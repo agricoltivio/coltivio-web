@@ -48,7 +48,7 @@ import {
   type ZoomLevel,
 } from "@/lib/cropRotationTimelineUtils";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
-import { RotationUsageCombobox } from "@/components/UsageCombobox";
+import { UsageCombobox } from "@/components/UsageCombobox";
 
 type PlanTimelineBar = {
   entryId: string;
@@ -640,8 +640,14 @@ function RotationDialog({
   const queryClient = useQueryClient();
 
   const [cropId, setCropId] = useState("");
-  // "" = use the crop's default usage code
+  // usage code as select value, "" = none. Picking a crop preselects its default, the rotation always stores its
+  // own code so a later change of the crop's default doesn't change it
   const [usage, setUsage] = useState("");
+  function selectCrop(selectedCropId: string) {
+    setCropId(selectedCropId);
+    const selectedCrop = crops.find((crop) => crop.id === selectedCropId);
+    setUsage(selectedCrop?.usage != null ? String(selectedCrop.usage) : "");
+  }
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [hasRecurrence, setHasRecurrence] = useState(false);
@@ -688,6 +694,7 @@ function RotationDialog({
       });
       queryClient.invalidateQueries({ queryKey: ["crops"] });
       setCropId(newCrop.id);
+      setUsage(newCrop.usage != null ? String(newCrop.usage) : "");
       setCreateCropOpen(false);
       cropForm.reset();
     },
@@ -775,7 +782,7 @@ function RotationDialog({
             <Label>{t("fieldCalendar.cropRotations.crop")}</Label>
             <div className="flex gap-1">
             <div className="flex-1 min-w-0">
-            <Select value={cropId} onValueChange={(v) => { if (v) setCropId(v); }}>
+            <Select value={cropId} onValueChange={(v) => { if (v) selectCrop(v); }}>
               <SelectTrigger className="w-full">
                 <SelectValue
                   placeholder={t("fieldCalendar.cropRotations.selectCrop")}
@@ -801,11 +808,7 @@ function RotationDialog({
             </div>
           </div>
 
-          <RotationUsageCombobox
-            value={usage}
-            onChange={setUsage}
-            cropDefaultUsage={crops.find((crop) => crop.id === cropId)?.usage}
-          />
+          <UsageCombobox value={usage} onChange={setUsage} label={t("fieldCalendar.cropRotations.usage")} />
           {/* Date range */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">

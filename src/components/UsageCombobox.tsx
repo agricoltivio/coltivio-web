@@ -96,23 +96,3 @@ export function UsageCombobox({ value, onChange, label, hint }: {
   );
 }
 
-// Usage code override of a crop rotation: empty uses the crop's default usage code, shown as the hint.
-// cropDefaultUsage: undefined while no crop is selected (no hint), null for a crop without a default.
-export function RotationUsageCombobox({ value, onChange, cropDefaultUsage }: {
-  value: string;
-  onChange: (v: string) => void;
-  cropDefaultUsage: number | null | undefined;
-}) {
-  const { t } = useTranslation();
-  let hint: string | undefined;
-  if (cropDefaultUsage === null) {
-    hint = t("fieldCalendar.cropRotations.usageHintNoCropDefault");
-  } else if (cropDefaultUsage !== undefined) {
-    hint = t("fieldCalendar.cropRotations.usageHintCropDefault", {
-      usage: `${t(`fieldCalendar.plots.usageCodes.${cropDefaultUsage}`, { defaultValue: String(cropDefaultUsage) })} (${cropDefaultUsage})`,
-    });
-  }
-  return (
-    <UsageCombobox value={value} onChange={onChange} label={t("fieldCalendar.cropRotations.usage")} hint={hint} />
-  );
-}

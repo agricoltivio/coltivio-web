@@ -1259,9 +1259,7 @@
       "addEndDate": "Enddatum hinzufügen",
       "plan": "Planen",
       "saveAll": "Alle speichern",
-      "usage": "Nutzungscode",
-      "usageHintCropDefault": "Leer lassen für den Standard der Kultur: {{usage}}",
-      "usageHintNoCropDefault": "Die Kultur hat keinen Standard-Nutzungscode."
+      "usage": "Nutzungscode"
     },
     "cropRotationDrafts": {
       "title": "Fruchtfolge-Entwürfe",
@@ -1495,7 +1493,7 @@
       "other": "Sonstiges"
     },
     "usage": "Nutzungscode (Standard)",
-    "usageHint": "Gilt für Schläge mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
+    "usageHint": "Wird bei neuen Fruchtfolgen mit dieser Kultur vorausgewählt."
   },
   "cropFamilies": {
     "title": "Kulturfamilien",

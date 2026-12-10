@@ -1259,9 +1259,7 @@
       "addEndDate": "Ajouter une date de fin",
       "plan": "Planifier",
       "saveAll": "Tout enregistrer",
-      "usage": "Code d'utilisation",
-      "usageHintCropDefault": "Laisser vide pour le code par défaut de la culture : {{usage}}",
-      "usageHintNoCropDefault": "La culture n'a pas de code d'utilisation par défaut."
+      "usage": "Code d'utilisation"
     },
     "cropRotationDrafts": {
       "title": "Brouillons de rotation",
@@ -1495,7 +1493,7 @@
       "other": "Autre"
     },
     "usage": "Code d'utilisation (par défaut)",
-    "usageHint": "S'applique aux champs avec cette culture dans la rotation, sauf si la rotation a son propre code d'utilisation."
+    "usageHint": "Présélectionné pour les nouvelles rotations avec cette culture."
   },
   "cropFamilies": {
     "title": "Familles de cultures",

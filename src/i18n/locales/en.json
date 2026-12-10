@@ -1259,9 +1259,7 @@
       "addEndDate": "Add end date",
       "plan": "Plan",
       "saveAll": "Save all",
-      "usage": "Usage code",
-      "usageHintCropDefault": "Leave empty for the crop's default: {{usage}}",
-      "usageHintNoCropDefault": "The crop has no default usage code."
+      "usage": "Usage code"
     },
     "cropRotationDrafts": {
       "title": "Crop rotation drafts",
@@ -1495,7 +1493,7 @@
       "other": "Other"
     },
     "usage": "Usage code (default)",
-    "usageHint": "Applies to plots growing this crop in the crop rotation, unless the rotation has its own usage code."
+    "usageHint": "Preselected for new crop rotations with this crop."
   },
   "cropFamilies": {
     "title": "Crop families",

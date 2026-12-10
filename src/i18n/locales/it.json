@@ -1259,9 +1259,7 @@
       "addEndDate": "Aggiungi data di fine",
       "plan": "Pianifica",
       "saveAll": "Salva tutto",
-      "usage": "Codice di utilizzo",
-      "usageHintCropDefault": "Lasciare vuoto per il codice predefinito della coltura: {{usage}}",
-      "usageHintNoCropDefault": "La coltura non ha un codice di utilizzo predefinito."
+      "usage": "Codice di utilizzo"
     },
     "cropRotationDrafts": {
       "title": "Bozze di rotazione",
@@ -1495,7 +1493,7 @@
       "other": "Altro"
     },
     "usage": "Codice di utilizzo (predefinito)",
-    "usageHint": "Vale per i campi con questa coltura nella rotazione, se la rotazione non ha un proprio codice di utilizzo."
+    "usageHint": "Preselezionato per le nuove rotazioni con questa coltura."
   },
   "cropFamilies": {
     "title": "Famiglie di colture",
