@@ -1,4 +1,4 @@
-import { addYears, format, parseISO } from "date-fns";
+import { addYears, format, isValid, parseISO } from "date-fns";
 import { useTranslation } from "react-i18next";
 
 // Keeps the dates of a crop rotation dialog in order (values are "YYYY-MM-DD" strings): moving the start past the end
@@ -39,8 +39,10 @@ export function useRotationDateOrder({
   }
 
   const intervalYears = Math.max(1, parseInt(recurrenceInterval) || 1);
-  const nextRepeatStart =
-    hasRecurrence && fromDate ? format(addYears(parseISO(fromDate), intervalYears), "yyyy-MM-dd") : null;
+  // Runs during render: a date out of range (huge interval, five digit year typed in the date input) is no next
+  // repeat instead of a RangeError from format
+  const nextRepeatDate = hasRecurrence && fromDate ? addYears(parseISO(fromDate), intervalYears) : null;
+  const nextRepeatStart = nextRepeatDate && isValid(nextRepeatDate) ? format(nextRepeatDate, "yyyy-MM-dd") : null;
 
   const dateOrderError =
     fromDate && toDate && toDate < fromDate
