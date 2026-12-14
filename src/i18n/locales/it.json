@@ -1254,7 +1254,7 @@
       "repeatUntil": "Fino al",
       "endBeforeStart": "La data di fine è precedente alla data di inizio.",
       "untilBeforeEnd": "La fine della ripetizione è precedente alla data di fine.",
-      "repeatLongerThanInterval": "La rotazione colturale dura quanto il suo intervallo di ripetizione o più, le sue ripetizioni si sovrapporrebbero. Accorciala o scegli un intervallo più lungo.",
+      "repeatOverlaps": "Le ripetizioni si sovrappongono.",
       "planFor": "Pianificazione: {{name}}",
       "addRotation": "Aggiungi rotazione",
       "editRotation": "Modifica rotazione",

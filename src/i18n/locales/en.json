@@ -1254,7 +1254,7 @@
       "repeatUntil": "Until",
       "endBeforeStart": "The end date is before the start date.",
       "untilBeforeEnd": "The repeat end is before the end date.",
-      "repeatLongerThanInterval": "The crop rotation lasts as long as its repeat interval or longer, so its repetitions would overlap. Shorten it or choose a longer interval.",
+      "repeatOverlaps": "The repetitions overlap.",
       "planFor": "Plan: {{name}}",
       "addRotation": "Add rotation",
       "editRotation": "Edit rotation",

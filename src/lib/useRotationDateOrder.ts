@@ -48,7 +48,7 @@ export function useRotationDateOrder({
       : hasRecurrence && hasUntil && untilDate && toDate && untilDate < toDate
         ? t("fieldCalendar.cropRotations.untilBeforeEnd")
         : nextRepeatStart && toDate && nextRepeatStart <= toDate
-          ? t("fieldCalendar.cropRotations.repeatLongerThanInterval")
+          ? t("fieldCalendar.cropRotations.repeatOverlaps")
           : null;
 
   return { changeFromDate, changeToDate, dateOrderError };
