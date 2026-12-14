@@ -33,12 +33,13 @@ export function WikiAttachments({
   );
 
   return (
-    <section className="mt-8 space-y-3">
+    // Same width as the journal images, so thumbnails and file rows don't stretch over wide screens
+    <section className="mt-8 max-w-2xl space-y-3">
       <h2 className="text-sm font-medium text-muted-foreground">
         {t("wiki.attachments")}
       </h2>
       {images.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {images.map((attachment) => (
             <button
               key={attachment.id}
@@ -73,7 +74,7 @@ export function WikiAttachments({
               >
                 <FileText className="size-5 shrink-0 text-primary" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm">
+                  <span className="block truncate text-sm" title={attachment.fileName}>
                     {attachment.fileName}
                   </span>
                   <span className="block text-xs text-muted-foreground">

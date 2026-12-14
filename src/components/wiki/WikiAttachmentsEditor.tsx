@@ -109,7 +109,7 @@ export function WikiAttachmentsEditor({
                 rel="noopener noreferrer"
                 className="min-w-0 flex-1 hover:underline"
               >
-                <span className="block truncate text-sm">
+                <span className="block truncate text-sm" title={attachment.fileName}>
                   {attachment.fileName}
                 </span>
                 <span className="block text-xs text-muted-foreground">

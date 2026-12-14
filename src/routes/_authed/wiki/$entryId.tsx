@@ -105,12 +105,12 @@ function WikiDetail() {
         // Images in the text open enlarged on click, like the attachments
         <div
           className="[&_img]:cursor-zoom-in"
-          onClick={(event) => {
+          // Captured before the read-only editor sees the click: it would select the image (blue resize handles)
+          onClickCapture={(event) => {
             if (event.target instanceof HTMLImageElement) {
-              setOpenInlineImage({
-                src: event.target.src,
-                alt: event.target.alt,
-              });
+              event.preventDefault();
+              event.stopPropagation();
+              setOpenInlineImage({ src: event.target.src, alt: event.target.alt });
             }
           }}
         >
@@ -138,7 +138,7 @@ function WikiDetail() {
       {/* The owner farm manages the attachments of its public entry here (text changes go through change
           requests); new ones show up for others once a moderator approved them */}
       {entry.visibility === "public" && entry.farmId === activeFarmId ? (
-        <section className="mt-8 space-y-2">
+        <section className="mt-8 max-w-2xl space-y-2">
           <WikiAttachmentsEditor
             entryId={entry.id}
             attachments={entry.attachments}

@@ -62,7 +62,7 @@ function PendingAttachments() {
                 <div className="min-w-0 flex-1">
                   <button
                     type="button"
-                    className="font-medium hover:underline"
+                    className="text-left font-medium hover:underline"
                     onClick={() => navigate({ to: "/wiki/$entryId", params: { entryId: item.entryId } })}
                   >
                     {entryTitle}
