@@ -161,7 +161,8 @@ export function SeedForm({
       <div className="space-y-4 rounded-lg border bg-muted/20 p-4">
         <div className="space-y-1">
           <h3 className="text-sm font-medium">
-            {t("seeds.defaultValuesOptional")}
+            {t("seeds.defaultValues")}{" "}
+            <span className="font-normal text-muted-foreground">({t("common.optional")})</span>
           </h3>
           <p className="text-xs text-muted-foreground">
             {t("seeds.defaultValuesDescription")}
@@ -199,8 +200,8 @@ export function SeedForm({
             </Select>
           </div>
           <div className="space-y-1">
-            <Label htmlFor="seed-defaultAmountOptional">
-              {t("seeds.defaultAmountOptional")}
+            <Label htmlFor="seed-defaultAmountOptional" optional>
+              {t("seeds.defaultAmount")}
             </Label>
             <Input
               id="seed-defaultAmountOptional"
@@ -215,7 +216,7 @@ export function SeedForm({
       </div>
 
       <div className="space-y-1">
-        <Label htmlFor="description">{t("seeds.descriptionOptional")}</Label>
+        <Label htmlFor="description" optional>{t("seeds.description")}</Label>
         <Textarea id="description" {...register("description")} />
       </div>
 

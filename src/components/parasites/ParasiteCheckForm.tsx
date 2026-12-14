@@ -319,8 +319,8 @@ export function ParasiteCheckForm({
       )}
 
       <Field className="max-w-lg">
-        <FieldLabel htmlFor="name">
-          {t("parasiteChecks.nameOptional")}
+        <FieldLabel htmlFor="name" optional>
+          {t("parasiteChecks.name")}
         </FieldLabel>
         <Input
           id="name"
@@ -334,7 +334,7 @@ export function ParasiteCheckForm({
 
       <FieldGroup className="flex-row items-end">
         <Field className="max-w-48">
-          <FieldLabel htmlFor="date">{t("common.date")} *</FieldLabel>
+          <FieldLabel htmlFor="date">{t("common.date")}</FieldLabel>
           <Input
             id="date"
             type="date"
@@ -351,8 +351,8 @@ export function ParasiteCheckForm({
         </Field>
         {canBeRecheck && (
           <Field className="max-w-72">
-            <FieldLabel htmlFor="previousCheckId">
-              {t("parasiteChecks.previousCheckOptional")}
+            <FieldLabel htmlFor="previousCheckId" optional>
+              {t("parasiteChecks.previousCheck")}
             </FieldLabel>
             <select
               id="previousCheckId"
@@ -387,7 +387,7 @@ export function ParasiteCheckForm({
         </p>
       ) : (
         <Field>
-          <FieldLabel>{t("parasiteChecks.animals")} *</FieldLabel>
+          <FieldLabel>{t("parasiteChecks.animals")}</FieldLabel>
           <SelectAnimalsField
             animals={animals}
             herds={herds}
@@ -476,8 +476,8 @@ export function ParasiteCheckForm({
               )}
             </div>
             <Field className="max-w-64">
-              <FieldLabel htmlFor="labName">
-                {t("parasiteChecks.labNameOptional")}
+              <FieldLabel htmlFor="labName" optional>
+                {t("parasiteChecks.labName")}
               </FieldLabel>
               <Input
                 id="labName"
@@ -550,8 +550,8 @@ export function ParasiteCheckForm({
 
       <FieldGroup>
         <Field className="max-w-lg">
-          <FieldLabel htmlFor="treatmentId">
-            {t("parasiteChecks.treatmentOptional")}
+          <FieldLabel htmlFor="treatmentId" optional>
+            {t("parasiteChecks.treatment")}
           </FieldLabel>
           <select
             id="treatmentId"
@@ -571,7 +571,7 @@ export function ParasiteCheckForm({
           </select>
         </Field>
         <Field className="max-w-lg">
-          <FieldLabel htmlFor="notes">{t("parasiteChecks.notes")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("parasiteChecks.notes")}</FieldLabel>
           <Textarea
             id="notes"
             rows={3}

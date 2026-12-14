@@ -62,12 +62,12 @@ function CreateCropFamilyPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("cropFamilies.name")} *</Label>
+          <Label htmlFor="name">{t("cropFamilies.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="waitingTimeInYears">
+          <Label htmlFor="waitingTimeInYears" optional>
             {t("cropFamilies.waitingTimeInYears")}
           </Label>
           <Input
@@ -79,7 +79,7 @@ function CreateCropFamilyPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="additionalNotes">
+          <Label htmlFor="additionalNotes" optional>
             {t("cropFamilies.additionalNotes")}
           </Label>
           <Textarea id="additionalNotes" {...register("additionalNotes")} />

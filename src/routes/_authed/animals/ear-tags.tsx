@@ -461,7 +461,7 @@ function CreateRangeDialog({
               {/* Text in front of the numbers, e.g. "CH" or "CH 120." */}
               <FieldGroup className="col-span-2">
                 <Field>
-                  <FieldLabel htmlFor="prefix">{t("earTags.prefix")}</FieldLabel>
+                  <FieldLabel htmlFor="prefix" optional>{t("earTags.prefix")}</FieldLabel>
                   <Input
                     id="prefix"
                     value={prefix}
@@ -473,7 +473,7 @@ function CreateRangeDialog({
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="fromNumber">
-                    {t("earTags.firstNumber")} *
+                    {t("earTags.firstNumber")}
                   </FieldLabel>
                   <Input
                     id="fromNumber"
@@ -494,7 +494,7 @@ function CreateRangeDialog({
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="amount">
-                    {t("earTags.amount")} *
+                    {t("earTags.amount")}
                   </FieldLabel>
                   <Input
                     id="amount"
@@ -703,7 +703,7 @@ function DeleteRangeDialog({
               <div className="grid grid-cols-2 gap-4 py-4">
                 <FieldGroup className="col-span-2">
                   <Field>
-                    <FieldLabel htmlFor="deletePrefix">{t("earTags.prefix")}</FieldLabel>
+                    <FieldLabel htmlFor="deletePrefix" optional>{t("earTags.prefix")}</FieldLabel>
                     <Input
                       id="deletePrefix"
                       value={prefix}
@@ -714,7 +714,7 @@ function DeleteRangeDialog({
                 </FieldGroup>
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="deleteFromNumber">{t("earTags.firstNumber")} *</FieldLabel>
+                    <FieldLabel htmlFor="deleteFromNumber">{t("earTags.firstNumber")}</FieldLabel>
                     <Input
                       id="deleteFromNumber"
                       value={fromNumber}
@@ -728,7 +728,7 @@ function DeleteRangeDialog({
                 </FieldGroup>
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="deleteAmount">{t("earTags.amount")} *</FieldLabel>
+                    <FieldLabel htmlFor="deleteAmount">{t("earTags.amount")}</FieldLabel>
                     <Input
                       id="deleteAmount"
                       type="number"
@@ -838,7 +838,7 @@ function EditEarTagDialog({
           </DialogHeader>
           <FieldGroup className="py-4">
             <Field>
-              <FieldLabel htmlFor="editEarTagNumber">{t("earTags.number")} *</FieldLabel>
+              <FieldLabel htmlFor="editEarTagNumber">{t("earTags.number")}</FieldLabel>
               <Input
                 id="editEarTagNumber"
                 value={number}

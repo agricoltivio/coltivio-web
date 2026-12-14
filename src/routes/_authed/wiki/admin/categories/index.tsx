@@ -67,7 +67,7 @@ function WikiCategories() {
       <div className="border rounded-lg p-4 mb-6 max-w-lg space-y-4">
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="cat-slug">{t("wiki.categorySlug")} *</FieldLabel>
+            <FieldLabel htmlFor="cat-slug">{t("wiki.categorySlug")}</FieldLabel>
             <Input
               id="cat-slug"
               value={slug}

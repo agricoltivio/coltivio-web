@@ -276,8 +276,8 @@ function SowingDetail() {
 
         <fieldset disabled={!canWrite} className="space-y-4">
           <div className="space-y-1">
-            <Label htmlFor="sowing-edit-seedOptional">
-              {t("fieldCalendar.sowings.seedOptional")}
+            <Label htmlFor="sowing-edit-seedOptional" optional>
+              {t("fieldCalendar.sowings.seed")}
             </Label>
             <Select
               value={watchedSeedId || NO_SEED}
@@ -412,7 +412,7 @@ function SowingDetail() {
           )}
 
           <div className="space-y-1">
-            <Label htmlFor="sowing-edit-notes">
+            <Label htmlFor="sowing-edit-notes" optional>
               {t("fieldCalendar.tillages.notes")}
             </Label>
             <Textarea

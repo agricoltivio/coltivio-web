@@ -207,7 +207,7 @@ function CreateHerdDialog({
           <div className="py-4 space-y-6">
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="herdName">{t("herds.name")} *</FieldLabel>
+                <FieldLabel htmlFor="herdName">{t("herds.name")}</FieldLabel>
                 <Input
                   id="herdName"
                   value={name}

@@ -513,7 +513,7 @@ function CreateHarvest() {
               </div>
 
               <div className="space-y-1">
-                <Label>{t("fieldCalendar.harvests.conservationMethod")}</Label>
+                <Label optional>{t("fieldCalendar.harvests.conservationMethod")}</Label>
                 <Select
                   value={watchedConservation}
                   onValueChange={(v) =>
@@ -663,7 +663,7 @@ function CreateHarvest() {
             </dl>
 
             <div className="space-y-1">
-              <Label>{t("fieldCalendar.tillages.notes")}</Label>
+              <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
               <Textarea {...register("additionalNotes")} rows={3} />
             </div>
           </div>
@@ -758,11 +758,11 @@ function CreateHarvest() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">
-              <Label>{t("crops.name")} *</Label>
+              <Label>{t("crops.name")}</Label>
               <Input {...cropForm.register("name", { required: true })} />
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.category")} *</Label>
+              <Label>{t("crops.category")}</Label>
               <Select
                 value={cropForm.watch("category")}
                 onValueChange={(v) =>
@@ -782,11 +782,11 @@ function CreateHarvest() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.variety")}</Label>
+              <Label optional>{t("crops.variety")}</Label>
               <Input {...cropForm.register("variety")} />
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.family")}</Label>
+              <Label optional>{t("crops.family")}</Label>
               <Select
                 value={cropForm.watch("familyId") || "__none__"}
                 onValueChange={(v) =>
@@ -809,7 +809,7 @@ function CreateHarvest() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.waitingTimeInYears")}</Label>
+              <Label optional>{t("crops.waitingTimeInYears")}</Label>
               <Input
                 type="number"
                 min="0"
@@ -817,7 +817,7 @@ function CreateHarvest() {
               />
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.additionalNotes")}</Label>
+              <Label optional>{t("crops.additionalNotes")}</Label>
               <Textarea {...cropForm.register("additionalNotes")} />
             </div>
           </div>

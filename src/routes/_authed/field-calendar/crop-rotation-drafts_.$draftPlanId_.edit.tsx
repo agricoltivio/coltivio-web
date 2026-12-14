@@ -582,7 +582,7 @@ function RotationDialog({
                 ) : (
                   <div className="flex items-end gap-2">
                     <div className="space-y-1.5 flex-1">
-                      <Label className="text-xs">{t("fieldCalendar.cropRotations.repeatUntil")}</Label>
+                      <Label className="text-xs" optional>{t("fieldCalendar.cropRotations.repeatUntil")}</Label>
                       <Input type="date" value={untilDate} min={toDate} onChange={(e) => setUntilDate(e.target.value)} />
                     </div>
                     <Button
@@ -620,11 +620,11 @@ function RotationDialog({
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label>{t("crops.name")} *</Label>
+              <Label>{t("crops.name")}</Label>
               <Input {...cropForm.register("name", { required: true })} />
             </div>
             <div className="space-y-1.5">
-              <Label>{t("crops.category")} *</Label>
+              <Label>{t("crops.category")}</Label>
               <Select
                 value={cropForm.watch("category")}
                 onValueChange={(v) => cropForm.setValue("category", v as CropCategory)}
@@ -638,11 +638,11 @@ function RotationDialog({
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>{t("crops.variety")}</Label>
+              <Label optional>{t("crops.variety")}</Label>
               <Input {...cropForm.register("variety")} />
             </div>
             <div className="space-y-1.5">
-              <Label>{t("crops.family")}</Label>
+              <Label optional>{t("crops.family")}</Label>
               <Select
                 value={cropForm.watch("familyId") || "__none__"}
                 onValueChange={(v) => cropForm.setValue("familyId", v === "__none__" ? "" : v)}
@@ -657,11 +657,11 @@ function RotationDialog({
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>{t("crops.waitingTimeInYears")}</Label>
+              <Label optional>{t("crops.waitingTimeInYears")}</Label>
               <Input type="number" min="0" {...cropForm.register("waitingTimeInYears")} />
             </div>
             <div className="space-y-1.5">
-              <Label>{t("crops.additionalNotes")}</Label>
+              <Label optional>{t("crops.additionalNotes")}</Label>
               <Textarea {...cropForm.register("additionalNotes")} />
             </div>
           </div>

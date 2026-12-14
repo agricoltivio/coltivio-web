@@ -1,5 +1,6 @@
 {
   "common": {
+    "optional": "facultatif",
     "discard": "Abandonner",
     "discardChangesTitle": "Abandonner les modifications ?",
     "discardChangesMessage": "Tes modifications ne sont pas encore enregistrées et seront perdues.",
@@ -56,8 +57,7 @@
     "wizardStepOf": "Étape {{current}} sur {{total}}",
     "saveFailed": "Ça n'a pas fonctionné. Réessaie.",
     "required": "Obligatoire",
-    "registrationNumber": "Numéro d'homologation",
-    "registrationNumberOptional": "Numéro d'homologation (facultatif)"
+    "registrationNumber": "Numéro d'homologation"
   },
   "nav": {
     "groups": {
@@ -154,7 +154,6 @@
     "externalAnimalInfo": "Les animaux externes servent surtout à l'arbre généalogique, p. ex. un taureau reproducteur ou la mère d'un animal acheté. Ils n'apparaissent pas dans les traitements, les troupeaux et les autres sélections d'animaux et ne font pas partie du cheptel.",
     "showExternalAnimals": "Afficher les animaux externes",
     "originFarm": "Exploitation d'origine",
-    "originFarmOptional": "Exploitation d'origine (facultative)",
     "fatherEarTagNumber": "N° boucle père",
     "children": "Descendants",
     "showDeceased": "Afficher les décédés",
@@ -268,8 +267,6 @@
     "importPreviewError": "Impossible de charger l'aperçu. Vérifie le fichier et réessaie.",
     "importCommitError": "L'importation a échoué. Réessaie.",
     "importStatus": "Statut",
-    "colorOptional": "Couleur (facultatif)",
-    "notesOptional": "Notes (facultatif)",
     "removeOffspringConfirm": "{{child}} ne sera plus enregistré comme descendant de {{parent}}. L'animal lui-même est conservé.",
     "addOffspringFailed": "Les descendants n'ont pas pu être ajoutés."
   },
@@ -683,7 +680,6 @@
     "repeatNone": "Aucune",
     "weekdays": "Jours de la semaine",
     "weekdaysRequired": "Sélectionne au moins un jour de la semaine.",
-    "untilOptional": "Répéter jusqu'au",
     "endBeforeStart": "La date ne peut pas précéder la date de début.",
     "changesApplyFrom": "Changements valables dès le",
     "changesSummary": "{{added}} ajoutés, {{removed}} retirés. À partir de quelle date ?",
@@ -699,7 +695,8 @@
     },
     "errors": {
       "outdoor_schedule_overlap": "Le planning chevauche un autre planning de ce troupeau."
-    }
+    },
+    "until": "Répéter jusqu'au"
   },
   "turnoutJournal": {
     "title": "Journal de pâturage",
@@ -1325,7 +1322,6 @@
         "seeds": "graines",
         "plants": "plants"
       },
-      "seedOptional": "Semence (facultatif)",
       "cropFromSeed": "La culture est reprise de la semence.",
       "amountInvalid": "La quantité doit être supérieure à 0"
     },
@@ -1547,14 +1543,13 @@
     "quantityKindPermanent": "Ne peut pas être modifié par la suite.",
     "quantityKindLockedHint": "Le mode de mesure ne peut pas être modifié afin que les quantités restent additionnables. Crée une nouvelle semence.",
     "defaultValuesDescription": "Pré-remplies lors de la saisie d'un nouveau semis avec cette semence et modifiables à ce moment-là.",
-    "defaultAmountOptional": "Quantité par défaut (facultatif)",
     "defaultUnit": "Unité par défaut",
     "defaultRate": "Densité de semis par défaut",
     "description": "Description",
     "selectCrop": "Choisir une culture",
-    "descriptionOptional": "Description (facultatif)",
-    "defaultValuesOptional": "Valeurs par défaut (facultatif)",
-    "deleteFailed": "La semence n'a pas pu être supprimée. Elle est peut-être encore utilisée."
+    "deleteFailed": "La semence n'a pas pu être supprimée. Elle est peut-être encore utilisée.",
+    "defaultValues": "Valeurs par défaut",
+    "defaultAmount": "Quantité par défaut"
   },
   "wiki": {
     "title": "Wiki",
@@ -2073,7 +2068,6 @@
       "fecal_egg_count": "Coprologie"
     },
     "recheckLockedInfo": "La méthode et les animaux sont repris du contrôle initial. Les animaux morts sont exclus.",
-    "previousCheckOptional": "Recontrôle de (facultatif)",
     "nAnimals": "{{count}} animaux",
     "famachaScores": "Scores FAMACHA",
     "famachaScoresInfo": "1 = rouge (sain) à 5 = blanc (fortement anémié). Toucher à nouveau pour effacer.",
@@ -2083,7 +2077,6 @@
       "individual": "Échantillons individuels"
     },
     "labName": "Laboratoire",
-    "labNameOptional": "Laboratoire (facultatif)",
     "sampleLabel": "Désignation (facultatif)",
     "individualInfo": "Un résultat par animal. Tous les animaux ne doivent pas être saisis.",
     "parasiteTypes": {
@@ -2107,7 +2100,6 @@
     },
     "addParasite": "Ajouter un parasite",
     "pooledSample": "Échantillon groupé ({{count}} animaux)",
-    "treatmentOptional": "Traitement (facultatif)",
     "createFollowUpTask": "Créer une tâche de recontrôle",
     "recheckOf": "Recontrôle du {{date}}",
     "treatment": "Traitement",
@@ -2138,7 +2130,6 @@
     "parasiteType": "Parasite",
     "duplicateParasiteType": "Chaque parasite ne peut apparaître qu'une fois par échantillon",
     "name": "Nom",
-    "nameOptional": "Nom (facultatif)",
     "mixedAnimalTypes": "Un contrôle ne peut contenir que des animaux d'une seule espèce.",
     "averagePerCheck": "Ø par contrôle",
     "averageGradePerCheck": "Ø degré par contrôle",
@@ -2164,7 +2155,8 @@
     "max": "max",
     "nAnimals_one": "{{count}} animal",
     "nSamples_one": "{{count}} échantillon",
-    "nSamples": "{{count}} échantillons"
+    "nSamples": "{{count}} échantillons",
+    "previousCheck": "Recontrôle de"
   },
   "animalPicker": {
     "title": "Sélectionner des animaux",
@@ -2216,9 +2208,6 @@
     },
     "amount": "Quantité",
     "conceptionFailed": "Non fécondée",
-    "sireOptional": "Père (facultatif)",
-    "sireExternalOptional": "Autre père (facultatif)",
-    "notesOptional": "Notes (facultatif)",
     "saveFailed": "L'enregistrement a échoué",
     "settingsTitle": "Réglages",
     "gestationDaysInvalid": "La durée de gestation doit être comprise entre 1 et 500 jours.",

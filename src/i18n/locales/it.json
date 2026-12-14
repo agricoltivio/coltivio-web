@@ -1,5 +1,6 @@
 {
   "common": {
+    "optional": "facoltativo",
     "discard": "Scarta",
     "discardChangesTitle": "Scartare le modifiche?",
     "discardChangesMessage": "Le tue modifiche non sono ancora salvate e andranno perse.",
@@ -56,8 +57,7 @@
     "wizardStepOf": "Passo {{current}} di {{total}}",
     "saveFailed": "Non ha funzionato. Riprova.",
     "required": "Obbligatorio",
-    "registrationNumber": "Numero di omologazione",
-    "registrationNumberOptional": "Numero di omologazione (facoltativo)"
+    "registrationNumber": "Numero di omologazione"
   },
   "nav": {
     "groups": {
@@ -154,7 +154,6 @@
     "externalAnimalInfo": "Gli animali esterni servono soprattutto per l'albero genealogico, ad es. un toro da monta o la madre di un animale acquistato. Non compaiono nei trattamenti, nelle mandrie e nelle altre selezioni di animali e non fanno parte dell'effettivo.",
     "showExternalAnimals": "Mostra animali esterni",
     "originFarm": "Azienda di provenienza",
-    "originFarmOptional": "Azienda di provenienza (facoltativo)",
     "fatherEarTagNumber": "N° marchio padre",
     "children": "Discendenti",
     "showDeceased": "Mostra deceduti",
@@ -268,8 +267,6 @@
     "importPreviewError": "Impossibile caricare l'anteprima. Controlla il file e riprova.",
     "importCommitError": "Importazione fallita. Riprova.",
     "importStatus": "Stato",
-    "colorOptional": "Colore (facoltativo)",
-    "notesOptional": "Note (facoltativo)",
     "removeOffspringConfirm": "{{child}} non sarà più registrato come discendente di {{parent}}. L'animale stesso viene mantenuto.",
     "addOffspringFailed": "Non è stato possibile aggiungere i discendenti."
   },
@@ -683,7 +680,6 @@
     "repeatNone": "Nessuna",
     "weekdays": "Giorni della settimana",
     "weekdaysRequired": "Seleziona almeno un giorno della settimana.",
-    "untilOptional": "Ripeti fino al",
     "endBeforeStart": "La data non può precedere la data di inizio.",
     "changesApplyFrom": "Modifiche valide dal",
     "changesSummary": "{{added}} aggiunti, {{removed}} rimossi. Da quale data vale?",
@@ -699,7 +695,8 @@
     },
     "errors": {
       "outdoor_schedule_overlap": "Il piano si sovrappone a un altro piano di questa mandria."
-    }
+    },
+    "until": "Ripeti fino al"
   },
   "turnoutJournal": {
     "title": "Giornale di pascolo",
@@ -1325,7 +1322,6 @@
         "seeds": "semi",
         "plants": "piante"
       },
-      "seedOptional": "Semente (facoltativo)",
       "cropFromSeed": "La coltura è presa dalla semente.",
       "amountInvalid": "La quantità deve essere maggiore di 0"
     },
@@ -1547,14 +1543,13 @@
     "quantityKindPermanent": "Non può essere modificato in seguito.",
     "quantityKindLockedHint": "Il modo di misurazione non può essere modificato affinché le quantità restino sommabili. Crea una nuova semente.",
     "defaultValuesDescription": "Precompilati quando si registra una nuova semina con questa semente e modificabili in quel momento.",
-    "defaultAmountOptional": "Quantità predefinita (facoltativo)",
     "defaultUnit": "Unità predefinita",
     "defaultRate": "Densità di semina predefinita",
     "description": "Descrizione",
     "selectCrop": "Seleziona coltura",
-    "descriptionOptional": "Descrizione (facoltativo)",
-    "defaultValuesOptional": "Valori predefiniti (facoltativo)",
-    "deleteFailed": "La semente non può essere eliminata. Potrebbe essere ancora in uso."
+    "deleteFailed": "La semente non può essere eliminata. Potrebbe essere ancora in uso.",
+    "defaultValues": "Valori predefiniti",
+    "defaultAmount": "Quantità predefinita"
   },
   "wiki": {
     "title": "Wiki",
@@ -2073,7 +2068,6 @@
       "fecal_egg_count": "Esame coprologico"
     },
     "recheckLockedInfo": "Metodo e animali sono ripresi dal controllo iniziale. Gli animali morti sono esclusi.",
-    "previousCheckOptional": "Ricontrollo di (facoltativo)",
     "nAnimals": "{{count}} animali",
     "famachaScores": "Punteggi FAMACHA",
     "famachaScoresInfo": "1 = rosso (sano) fino a 5 = bianco (gravemente anemico). Tocca di nuovo per cancellare.",
@@ -2083,7 +2077,6 @@
       "individual": "Campioni individuali"
     },
     "labName": "Laboratorio",
-    "labNameOptional": "Laboratorio (facoltativo)",
     "sampleLabel": "Denominazione (facoltativo)",
     "individualInfo": "Un risultato per animale. Non tutti gli animali devono essere registrati.",
     "parasiteTypes": {
@@ -2107,7 +2100,6 @@
     },
     "addParasite": "Aggiungi parassita",
     "pooledSample": "Campione collettivo ({{count}} animali)",
-    "treatmentOptional": "Trattamento (facoltativo)",
     "createFollowUpTask": "Crea compito per ricontrollo",
     "recheckOf": "Ricontrollo del {{date}}",
     "treatment": "Trattamento",
@@ -2138,7 +2130,6 @@
     "parasiteType": "Parassita",
     "duplicateParasiteType": "Ogni parassita può comparire solo una volta per campione",
     "name": "Nome",
-    "nameOptional": "Nome (facoltativo)",
     "mixedAnimalTypes": "Un controllo può contenere solo animali di una specie.",
     "averagePerCheck": "Ø per controllo",
     "averageGradePerCheck": "Ø grado per controllo",
@@ -2164,7 +2155,8 @@
     "max": "max",
     "nAnimals_one": "{{count}} animale",
     "nSamples_one": "{{count}} campione",
-    "nSamples": "{{count}} campioni"
+    "nSamples": "{{count}} campioni",
+    "previousCheck": "Ricontrollo di"
   },
   "animalPicker": {
     "title": "Seleziona animali",
@@ -2216,9 +2208,6 @@
     },
     "amount": "Quantità",
     "conceptionFailed": "Non rimasta gravida",
-    "sireOptional": "Padre (facoltativo)",
-    "sireExternalOptional": "Altro padre (facoltativo)",
-    "notesOptional": "Note (facoltativo)",
     "saveFailed": "Salvataggio non riuscito",
     "settingsTitle": "Impostazioni",
     "gestationDaysInvalid": "La durata della gravidanza deve essere tra 1 e 500 giorni.",

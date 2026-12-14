@@ -286,7 +286,7 @@ export function MeadowFormDialog({
             <div className="font-medium">{(area / 100).toFixed(2)} a</div>
           </div>
           <div className="space-y-1.5">
-            <Label>{t("fieldCalendar.plots.additionalNotes")}</Label>
+            <Label optional>{t("fieldCalendar.plots.additionalNotes")}</Label>
             <Input value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
           {(createMutation.isError || updateMutation.isError) && (

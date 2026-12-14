@@ -2355,14 +2355,14 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
         <DialogHeader><DialogTitle>{t("fieldCalendar.plots.create.dialog.title")}</DialogTitle></DialogHeader>
         <div className="min-w-0 space-y-4 py-2">
           <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.create.dialog.name")}</Label><Input value={name} onChange={(e) => setName(e.target.value)} autoFocus /></div>
-          <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
+          <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
           <UsageCombobox value={usage} onChange={setUsage} hint={t("fieldCalendar.plots.usageCreatesRotation")} />
           <div className="space-y-1.5">
-            <Label>{t("fieldCalendar.plots.cuttingDate")}</Label>
+            <Label optional>{t("fieldCalendar.plots.cuttingDate")}</Label>
             <Input type="date" value={cuttingDate} onChange={(e) => setCuttingDate(e.target.value)} />
           </div>
           <div><div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.size")}</div><div className="font-medium">{(area / 100).toFixed(2)} a</div></div>
-          <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.additionalNotes")}</Label><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
+          <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.additionalNotes")}</Label><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
           {createMutation.error && (
             <p className="text-sm text-destructive">{plotSaveErrorMessage(createMutation.error, t)}</p>
           )}
@@ -2418,12 +2418,12 @@ function EditMetadataDialog({ open, plot, onClose, onSuccess }: {
         <DialogHeader><DialogTitle>{t("fieldCalendar.plots.edit.dialog.title")}</DialogTitle></DialogHeader>
         <div className="min-w-0 space-y-4 py-2">
           <div className="space-y-1.5"><Label>{t("common.name")}</Label><Input value={name} onChange={(e) => setName(e.target.value)} autoFocus /></div>
-          <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
+          <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
           <div className="space-y-1.5">
-            <Label>{t("fieldCalendar.plots.cuttingDate")}</Label>
+            <Label optional>{t("fieldCalendar.plots.cuttingDate")}</Label>
             <Input type="date" value={cuttingDate} onChange={(e) => setCuttingDate(e.target.value)} />
           </div>
-          <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.additionalNotes")}</Label><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
+          <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.additionalNotes")}</Label><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>{t("common.cancel")}</Button>

@@ -269,7 +269,7 @@ function ImportAnimals() {
           <div className="max-w-md space-y-6">
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="animalType">{t("animals.type")} *</FieldLabel>
+              <FieldLabel htmlFor="animalType">{t("animals.type")}</FieldLabel>
               <Select
                 value={animalType ?? ""}
                 onValueChange={(value) =>
@@ -292,7 +292,7 @@ function ImportAnimals() {
 
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="file">{t("animals.importFile")} *</FieldLabel>
+              <FieldLabel htmlFor="file">{t("animals.importFile")}</FieldLabel>
               <Input
                 ref={fileInputRef}
                 id="file"
@@ -726,7 +726,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-earTag">{t("animals.earTag")}</FieldLabel>
+          <FieldLabel htmlFor="edit-earTag" optional>{t("animals.earTag")}</FieldLabel>
           {/* Read-only: ear tag conflicts are resolved by the server on upload, an edited number would not be re-checked. */}
           <Input id="edit-earTag" value={row.editedEarTagNumber ?? ""} disabled />
         </Field>
@@ -734,7 +734,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-name">{t("animals.name")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-name">{t("animals.name")}</FieldLabel>
           <Input
             id="edit-name"
             value={name}
@@ -745,7 +745,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-sex">{t("animals.sex")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-sex">{t("animals.sex")}</FieldLabel>
           <Select value={sex} onValueChange={(v) => setSex(v as "male" | "female")}>
             <SelectTrigger id="edit-sex">
               <SelectValue placeholder="–" />
@@ -763,7 +763,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-dob">{t("animals.dateOfBirth")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-dob">{t("animals.dateOfBirth")}</FieldLabel>
           <Input
             id="edit-dob"
             type="date"
@@ -775,7 +775,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-usage">{t("animals.usage")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-usage">{t("animals.usage")}</FieldLabel>
           <Select value={usage} onValueChange={(v) => setUsage(v as "milk" | "other")}>
             <SelectTrigger id="edit-usage">
               <SelectValue placeholder="–" />
@@ -790,7 +790,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-dateOfDeath">{t("animals.dateOfDeath")}</FieldLabel>
+          <FieldLabel htmlFor="edit-dateOfDeath" optional>{t("animals.dateOfDeath")}</FieldLabel>
           <Input
             id="edit-dateOfDeath"
             type="date"
@@ -802,7 +802,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-deathReason">{t("animals.deathReason")}</FieldLabel>
+          <FieldLabel htmlFor="edit-deathReason" optional>{t("animals.deathReason")}</FieldLabel>
           <Select value={deathReason} onValueChange={(v) => setDeathReason(v as "died" | "slaughtered")}>
             <SelectTrigger id="edit-deathReason">
               <SelectValue />
@@ -817,7 +817,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-motherEarTag">{t("animals.motherEarTagNumber")}</FieldLabel>
+          <FieldLabel htmlFor="edit-motherEarTag" optional>{t("animals.motherEarTagNumber")}</FieldLabel>
           <Input
             id="edit-motherEarTag"
             value={motherEarTagNumber}
@@ -828,7 +828,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-fatherEarTag">{t("animals.fatherEarTagNumber")}</FieldLabel>
+          <FieldLabel htmlFor="edit-fatherEarTag" optional>{t("animals.fatherEarTagNumber")}</FieldLabel>
           <Input
             id="edit-fatherEarTag"
             value={fatherEarTagNumber}

@@ -120,7 +120,7 @@ export function PrecipitationDialog({
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="precipitation-note">{t("journal.precipitation.note")}</Label>
+            <Label htmlFor="precipitation-note" optional>{t("journal.precipitation.note")}</Label>
             <Input id="precipitation-note" value={note} onChange={(event) => setNote(event.target.value)} />
           </div>
           {amount.trim() !== "" && !amountValid && (

@@ -374,7 +374,7 @@ export function TreatmentForm({
       {/* Animals multi-select */}
       <FieldGroup>
         <Field>
-          <FieldLabel>{t("treatments.animals")} *</FieldLabel>
+          <FieldLabel>{t("treatments.animals")}</FieldLabel>
           <Controller
             name="animalIds"
             control={control}
@@ -397,7 +397,7 @@ export function TreatmentForm({
       {/* Date range */}
       <FieldGroup className="flex-row items-end mt-7">
         <Field className="max-w-48">
-          <FieldLabel htmlFor="startDate">{t("treatments.startDate")} *</FieldLabel>
+          <FieldLabel htmlFor="startDate">{t("treatments.startDate")}</FieldLabel>
           <Input
             id="startDate"
             type="date"
@@ -405,7 +405,7 @@ export function TreatmentForm({
           />
         </Field>
         <Field className="max-w-48">
-          <FieldLabel htmlFor="endDate">{t("treatments.endDate")} *</FieldLabel>
+          <FieldLabel htmlFor="endDate">{t("treatments.endDate")}</FieldLabel>
           <Input
             id="endDate"
             type="date"
@@ -417,7 +417,7 @@ export function TreatmentForm({
       {/* Name */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="name">{t("treatments.name")} *</FieldLabel>
+          <FieldLabel htmlFor="name">{t("treatments.name")}</FieldLabel>
           <Input
             id="name"
             type="text"
@@ -429,7 +429,7 @@ export function TreatmentForm({
       {/* Drug */}
       <FieldGroup className="mt-7 flex-row items-end gap-2">
         <Field className="flex-1">
-          <FieldLabel htmlFor="drugId">{t("treatments.drug")}</FieldLabel>
+          <FieldLabel htmlFor="drugId" optional>{t("treatments.drug")}</FieldLabel>
           <Controller
             name="drugId"
             control={control}
@@ -493,11 +493,11 @@ export function TreatmentForm({
         <>
           <FieldGroup className="flex-row items-end mt-7">
             <Field>
-              <FieldLabel htmlFor="drugDoseValue">{t("treatments.drugDoseValue")}</FieldLabel>
+              <FieldLabel htmlFor="drugDoseValue" optional>{t("treatments.drugDoseValue")}</FieldLabel>
               <Input id="drugDoseValue" type="number" step="any" {...register("drugDoseValue")} />
             </Field>
             <Field>
-              <FieldLabel htmlFor="drugDoseUnit">{t("treatments.drugDoseUnit")}</FieldLabel>
+              <FieldLabel htmlFor="drugDoseUnit" optional>{t("treatments.drugDoseUnit")}</FieldLabel>
               <select id="drugDoseUnit" className="w-full border rounded px-3 py-2 text-sm" {...register("drugDoseUnit")}>
                 <option value="">-</option>
                 {(["tablet", "capsule", "patch", "dose", "mg", "mcg", "g", "ml", "drop"] as const).map((u) => (
@@ -506,7 +506,7 @@ export function TreatmentForm({
               </select>
             </Field>
             <Field>
-              <FieldLabel htmlFor="drugDosePerUnit">{t("treatments.drugDosePerUnit")}</FieldLabel>
+              <FieldLabel htmlFor="drugDosePerUnit" optional>{t("treatments.drugDosePerUnit")}</FieldLabel>
               <select id="drugDosePerUnit" className="w-full border rounded px-3 py-2 text-sm" {...register("drugDosePerUnit")}>
                 <option value="">-</option>
                 {(["kg", "animal", "day", "total_amount"] as const).map((u) => (
@@ -579,13 +579,13 @@ export function TreatmentForm({
           )}
           <FieldGroup className="mt-7">
             <Field>
-              <FieldLabel htmlFor="drugReceivedFrom">{t("treatments.drugReceivedFrom")}</FieldLabel>
+              <FieldLabel htmlFor="drugReceivedFrom" optional>{t("treatments.drugReceivedFrom")}</FieldLabel>
               <Input id="drugReceivedFrom" type="text" {...register("drugReceivedFrom")} />
             </Field>
           </FieldGroup>
           <FieldGroup className="flex-row items-end mt-7">
             <Field>
-              <FieldLabel htmlFor="milkUsableDate">
+              <FieldLabel htmlFor="milkUsableDate" optional>
                 {t("treatments.milkUsableDate")}
               </FieldLabel>
               <Input
@@ -595,7 +595,7 @@ export function TreatmentForm({
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="meatUsableDate">
+              <FieldLabel htmlFor="meatUsableDate" optional>
                 {t("treatments.meatUsableDate")}
               </FieldLabel>
               <Input
@@ -605,7 +605,7 @@ export function TreatmentForm({
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="organsUsableDate">
+              <FieldLabel htmlFor="organsUsableDate" optional>
                 {t("treatments.organsUsableDate")}
               </FieldLabel>
               <Input
@@ -667,7 +667,7 @@ export function TreatmentForm({
       {/* Notes */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="notes">{t("treatments.notes")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("treatments.notes")}</FieldLabel>
           <Textarea id="notes" rows={3} {...register("notes")} />
         </Field>
       </FieldGroup>

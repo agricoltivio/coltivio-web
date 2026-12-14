@@ -112,21 +112,21 @@ function InvoiceSettingsCreatePage() {
           <form onSubmit={handleSubmit((data) => createMutation.mutate(data))}>
             <FieldGroup>
               <Field>
-                <FieldLabel>{t("common.name")} *</FieldLabel>
+                <FieldLabel>{t("common.name")}</FieldLabel>
                 <Input
                   {...register("name", { required: true })}
                   data-invalid={!!errors.name}
                 />
               </Field>
               <Field>
-                <FieldLabel>{t("orders.senderName")} *</FieldLabel>
+                <FieldLabel>{t("orders.senderName")}</FieldLabel>
                 <Input
                   {...register("senderName", { required: true })}
                   data-invalid={!!errors.senderName}
                 />
               </Field>
               <Field>
-                <FieldLabel>{t("contacts.street")} *</FieldLabel>
+                <FieldLabel>{t("contacts.street")}</FieldLabel>
                 <Input
                   {...register("street", { required: true })}
                   data-invalid={!!errors.street}
@@ -134,14 +134,14 @@ function InvoiceSettingsCreatePage() {
               </Field>
               <div className="grid grid-cols-2 gap-4">
                 <Field>
-                  <FieldLabel>{t("contacts.zip")} *</FieldLabel>
+                  <FieldLabel>{t("contacts.zip")}</FieldLabel>
                   <Input
                     {...register("zip", { required: true })}
                     data-invalid={!!errors.zip}
                   />
                 </Field>
                 <Field>
-                  <FieldLabel>{t("contacts.city")} *</FieldLabel>
+                  <FieldLabel>{t("contacts.city")}</FieldLabel>
                   <Input
                     {...register("city", { required: true })}
                     data-invalid={!!errors.city}
@@ -149,27 +149,27 @@ function InvoiceSettingsCreatePage() {
                 </Field>
               </div>
               <Field>
-                <FieldLabel>{t("contacts.phone")}</FieldLabel>
+                <FieldLabel optional>{t("contacts.phone")}</FieldLabel>
                 <Input {...register("phone")} />
               </Field>
               <Field>
-                <FieldLabel>{t("contacts.email")}</FieldLabel>
+                <FieldLabel optional>{t("contacts.email")}</FieldLabel>
                 <Input {...register("email")} type="email" />
               </Field>
               <Field>
-                <FieldLabel>{t("contacts.website")}</FieldLabel>
+                <FieldLabel optional>{t("contacts.website")}</FieldLabel>
                 <Input {...register("website")} />
               </Field>
               <Field>
-                <FieldLabel>{t("orders.iban")}</FieldLabel>
+                <FieldLabel optional>{t("orders.iban")}</FieldLabel>
                 <Input {...register("iban")} />
               </Field>
               <Field>
-                <FieldLabel>{t("orders.bankName")}</FieldLabel>
+                <FieldLabel optional>{t("orders.bankName")}</FieldLabel>
                 <Input {...register("bankName")} />
               </Field>
               <Field>
-                <FieldLabel>{t("orders.paymentTermsDays")} *</FieldLabel>
+                <FieldLabel>{t("orders.paymentTermsDays")}</FieldLabel>
                 <Input
                   {...register("paymentTermsDays", {
                     required: true,
@@ -181,11 +181,11 @@ function InvoiceSettingsCreatePage() {
                 />
               </Field>
               <Field>
-                <FieldLabel>{t("orders.introText")}</FieldLabel>
+                <FieldLabel optional>{t("orders.introText")}</FieldLabel>
                 <Textarea {...register("introText")} rows={3} />
               </Field>
               <Field>
-                <FieldLabel>{t("orders.closingText")}</FieldLabel>
+                <FieldLabel optional>{t("orders.closingText")}</FieldLabel>
                 <Textarea {...register("closingText")} rows={3} />
               </Field>
             </FieldGroup>

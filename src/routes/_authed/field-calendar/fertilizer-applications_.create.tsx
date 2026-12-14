@@ -711,7 +711,7 @@ function CreateFertilizerApplication() {
             </dl>
 
             <div className="space-y-1">
-              <Label>{t("fieldCalendar.tillages.notes")}</Label>
+              <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
               <Textarea {...register("additionalNotes")} rows={3} />
             </div>
           </div>
@@ -806,11 +806,11 @@ function CreateFertilizerApplication() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">
-              <Label>{t("fertilizers.name")} *</Label>
+              <Label>{t("fertilizers.name")}</Label>
               <Input {...fertilizerForm.register("name", { required: true })} />
             </div>
             <div className="space-y-1">
-              <Label>{t("fertilizers.type")} *</Label>
+              <Label>{t("fertilizers.type")}</Label>
               <Select
                 value={fertilizerForm.watch("type")}
                 onValueChange={(v) =>
@@ -830,7 +830,7 @@ function CreateFertilizerApplication() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("fertilizers.unit")} *</Label>
+              <Label>{t("fertilizers.unit")}</Label>
               <Select
                 value={fertilizerForm.watch("unit")}
                 onValueChange={(v) =>
@@ -850,7 +850,7 @@ function CreateFertilizerApplication() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("fertilizers.description")}</Label>
+              <Label optional>{t("fertilizers.description")}</Label>
               <Textarea {...fertilizerForm.register("description")} />
             </div>
           </div>

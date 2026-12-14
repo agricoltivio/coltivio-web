@@ -151,7 +151,7 @@ export function OverrideFormDialog({
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="overrideType">
-                    {t("herds.scheduleType")} *
+                    {t("herds.scheduleType")}
                   </FieldLabel>
                   <Select
                     value={overrideType}
@@ -185,7 +185,7 @@ export function OverrideFormDialog({
               {overrideType !== "stable" && (
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="overrideMeadow">
+                    <FieldLabel htmlFor="overrideMeadow" optional>
                       {t("herds.meadow")}
                     </FieldLabel>
                     <Select
@@ -216,7 +216,7 @@ export function OverrideFormDialog({
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="overrideStartDate">
-                    {t("herds.startDate")} *
+                    {t("herds.startDate")}
                   </FieldLabel>
                   <Input
                     id="overrideStartDate"
@@ -236,7 +236,7 @@ export function OverrideFormDialog({
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="overrideEndDate">
-                    {t("herds.endDate")} *
+                    {t("herds.endDate")}
                   </FieldLabel>
                   <Input
                     id="overrideEndDate"
@@ -256,7 +256,7 @@ export function OverrideFormDialog({
             </div>
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="overrideNotes">{t("herds.notes")}</FieldLabel>
+                <FieldLabel htmlFor="overrideNotes" optional>{t("herds.notes")}</FieldLabel>
                 <Input
                   id="overrideNotes"
                   value={notes}
