@@ -18,6 +18,9 @@ import { wikiEntryByIdQueryOptions } from "@/api/wiki.queries";
 import { PageContent } from "@/components/PageContent";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { WikiAttachments } from "@/components/wiki/WikiAttachments";
+import { WikiAttachmentsEditor } from "@/components/wiki/WikiAttachmentsEditor";
+import { useActiveFarm } from "@/context/ActiveFarmContext";
 
 export const Route = createFileRoute("/_authed/wiki/$entryId")({
   validateSearch: z.object({ returnTo: z.string().optional() }),
@@ -34,6 +37,7 @@ function WikiDetail() {
   const navigate = useNavigate();
   const entryQuery = useQuery(wikiEntryByIdQueryOptions(entryId));
   const entry = entryQuery.data;
+  const { activeFarmId } = useActiveFarm();
 
   if (!entry) return null;
 
@@ -99,6 +103,22 @@ function WikiDetail() {
             imagePlugin(),
           ]}
         />
+      )}
+
+      {/* The owner farm manages the attachments of its public entry here (text changes go through change
+          requests); new ones show up for others once a moderator approved them */}
+      {entry.visibility === "public" && entry.farmId === activeFarmId ? (
+        <section className="mt-8 space-y-2">
+          <WikiAttachmentsEditor
+            entryId={entry.id}
+            attachments={entry.attachments}
+            // The editor refreshes the entry query after each change
+            onChange={() => {}}
+          />
+          <p className="text-xs text-muted-foreground">{t("wiki.attachmentsNeedReview")}</p>
+        </section>
+      ) : (
+        <WikiAttachments attachments={entry.attachments} />
       )}
     </PageContent>
   );

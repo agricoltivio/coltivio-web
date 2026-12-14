@@ -143,6 +143,7 @@ import { Route as AuthedAnimalsAnimalIdEditRouteImport } from './routes/_authed/
 import { Route as AuthedWikiAdminReviewQueueIndexRouteImport } from './routes/_authed/wiki/admin/review-queue/index'
 import { Route as AuthedWikiAdminEntriesIndexRouteImport } from './routes/_authed/wiki/admin/entries/index'
 import { Route as AuthedWikiAdminCategoriesIndexRouteImport } from './routes/_authed/wiki/admin/categories/index'
+import { Route as AuthedWikiAdminAttachmentsIndexRouteImport } from './routes/_authed/wiki/admin/attachments/index'
 import { Route as AuthedSponsorshipsProgramsProgramIdIndexRouteImport } from './routes/_authed/sponsorships/programs/$programId.index'
 import { Route as AuthedAnimalsAnimalIdJournalIndexRouteImport } from './routes/_authed/animals/$animalId_.journal.index'
 import { Route as AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRouteImport } from './routes/_authed/wiki/my-entries/change-request-drafts/$changeRequestId'
@@ -923,6 +924,12 @@ const AuthedWikiAdminCategoriesIndexRoute =
     path: '/wiki/admin/categories/',
     getParentRoute: () => AuthedRouteRoute,
   } as any)
+const AuthedWikiAdminAttachmentsIndexRoute =
+  AuthedWikiAdminAttachmentsIndexRouteImport.update({
+    id: '/wiki/admin/attachments/',
+    path: '/wiki/admin/attachments/',
+    getParentRoute: () => AuthedRouteRoute,
+  } as any)
 const AuthedSponsorshipsProgramsProgramIdIndexRoute =
   AuthedSponsorshipsProgramsProgramIdIndexRouteImport.update({
     id: '/programs/$programId/',
@@ -1252,6 +1259,7 @@ export interface FileRoutesByFullPath {
   '/wiki/my-entries/change-request-drafts/$changeRequestId': typeof AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRoute
   '/animals/$animalId/journal/': typeof AuthedAnimalsAnimalIdJournalIndexRoute
   '/sponsorships/programs/$programId/': typeof AuthedSponsorshipsProgramsProgramIdIndexRoute
+  '/wiki/admin/attachments/': typeof AuthedWikiAdminAttachmentsIndexRoute
   '/wiki/admin/categories/': typeof AuthedWikiAdminCategoriesIndexRoute
   '/wiki/admin/entries/': typeof AuthedWikiAdminEntriesIndexRoute
   '/wiki/admin/review-queue/': typeof AuthedWikiAdminReviewQueueIndexRoute
@@ -1406,6 +1414,7 @@ export interface FileRoutesByTo {
   '/wiki/my-entries/change-request-drafts/$changeRequestId': typeof AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRoute
   '/animals/$animalId/journal': typeof AuthedAnimalsAnimalIdJournalIndexRoute
   '/sponsorships/programs/$programId': typeof AuthedSponsorshipsProgramsProgramIdIndexRoute
+  '/wiki/admin/attachments': typeof AuthedWikiAdminAttachmentsIndexRoute
   '/wiki/admin/categories': typeof AuthedWikiAdminCategoriesIndexRoute
   '/wiki/admin/entries': typeof AuthedWikiAdminEntriesIndexRoute
   '/wiki/admin/review-queue': typeof AuthedWikiAdminReviewQueueIndexRoute
@@ -1572,6 +1581,7 @@ export interface FileRoutesById {
   '/_authed/wiki/my-entries/change-request-drafts/$changeRequestId': typeof AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRoute
   '/_authed/animals/$animalId_/journal/': typeof AuthedAnimalsAnimalIdJournalIndexRoute
   '/_authed/sponsorships/programs/$programId/': typeof AuthedSponsorshipsProgramsProgramIdIndexRoute
+  '/_authed/wiki/admin/attachments/': typeof AuthedWikiAdminAttachmentsIndexRoute
   '/_authed/wiki/admin/categories/': typeof AuthedWikiAdminCategoriesIndexRoute
   '/_authed/wiki/admin/entries/': typeof AuthedWikiAdminEntriesIndexRoute
   '/_authed/wiki/admin/review-queue/': typeof AuthedWikiAdminReviewQueueIndexRoute
@@ -1738,6 +1748,7 @@ export interface FileRouteTypes {
     | '/wiki/my-entries/change-request-drafts/$changeRequestId'
     | '/animals/$animalId/journal/'
     | '/sponsorships/programs/$programId/'
+    | '/wiki/admin/attachments/'
     | '/wiki/admin/categories/'
     | '/wiki/admin/entries/'
     | '/wiki/admin/review-queue/'
@@ -1892,6 +1903,7 @@ export interface FileRouteTypes {
     | '/wiki/my-entries/change-request-drafts/$changeRequestId'
     | '/animals/$animalId/journal'
     | '/sponsorships/programs/$programId'
+    | '/wiki/admin/attachments'
     | '/wiki/admin/categories'
     | '/wiki/admin/entries'
     | '/wiki/admin/review-queue'
@@ -2057,6 +2069,7 @@ export interface FileRouteTypes {
     | '/_authed/wiki/my-entries/change-request-drafts/$changeRequestId'
     | '/_authed/animals/$animalId_/journal/'
     | '/_authed/sponsorships/programs/$programId/'
+    | '/_authed/wiki/admin/attachments/'
     | '/_authed/wiki/admin/categories/'
     | '/_authed/wiki/admin/entries/'
     | '/_authed/wiki/admin/review-queue/'
@@ -3027,6 +3040,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedWikiAdminCategoriesIndexRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
+    '/_authed/wiki/admin/attachments/': {
+      id: '/_authed/wiki/admin/attachments/'
+      path: '/wiki/admin/attachments'
+      fullPath: '/wiki/admin/attachments/'
+      preLoaderRoute: typeof AuthedWikiAdminAttachmentsIndexRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
     '/_authed/sponsorships/programs/$programId/': {
       id: '/_authed/sponsorships/programs/$programId/'
       path: '/programs/$programId'
@@ -3557,6 +3577,7 @@ interface AuthedRouteRouteChildren {
   AuthedWikiMyEntriesEntryIdChangeRequestRoute: typeof AuthedWikiMyEntriesEntryIdChangeRequestRoute
   AuthedWikiMyEntriesEntryIdEditRoute: typeof AuthedWikiMyEntriesEntryIdEditRoute
   AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRoute: typeof AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRoute
+  AuthedWikiAdminAttachmentsIndexRoute: typeof AuthedWikiAdminAttachmentsIndexRoute
   AuthedWikiAdminCategoriesIndexRoute: typeof AuthedWikiAdminCategoriesIndexRoute
   AuthedWikiAdminEntriesIndexRoute: typeof AuthedWikiAdminEntriesIndexRoute
   AuthedWikiAdminReviewQueueIndexRoute: typeof AuthedWikiAdminReviewQueueIndexRoute
@@ -3697,6 +3718,7 @@ const AuthedRouteRouteChildren: AuthedRouteRouteChildren = {
   AuthedWikiMyEntriesEntryIdEditRoute: AuthedWikiMyEntriesEntryIdEditRoute,
   AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRoute:
     AuthedWikiMyEntriesChangeRequestDraftsChangeRequestIdRoute,
+  AuthedWikiAdminAttachmentsIndexRoute: AuthedWikiAdminAttachmentsIndexRoute,
   AuthedWikiAdminCategoriesIndexRoute: AuthedWikiAdminCategoriesIndexRoute,
   AuthedWikiAdminEntriesIndexRoute: AuthedWikiAdminEntriesIndexRoute,
   AuthedWikiAdminReviewQueueIndexRoute: AuthedWikiAdminReviewQueueIndexRoute,

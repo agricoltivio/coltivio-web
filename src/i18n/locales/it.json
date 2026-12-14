@@ -1623,7 +1623,21 @@
     "comments": "Commenti",
     "addComment": "Invia",
     "noComments": "Nessun commento",
-    "commentBody": "Scrivi un commento…"
+    "commentBody": "Scrivi un commento…",
+    "attachments": "Allegati",
+    "addAttachment": "Aggiungi allegato",
+    "attachmentHint": "Immagini o PDF, max. 10 MB",
+    "attachmentPending": "In attesa di approvazione",
+    "attachmentTooLarge": "Il file è troppo grande (max. 10 MB).",
+    "attachmentInvalid": "Si possono allegare solo immagini (JPEG, PNG, WebP, HEIC) e PDF fino a 10 MB.",
+    "attachmentTooMany": "Una voce può avere al massimo 20 allegati.",
+    "attachmentUploadFailed": "Non è stato possibile caricare l'allegato.",
+    "attachmentDeleteFailed": "Non è stato possibile eliminare l'allegato.",
+    "attachmentsNeedReview": "I nuovi allegati sono visibili agli altri dopo la verifica.",
+    "pendingAttachments": "Verifica allegati",
+    "noPendingAttachments": "Nessun allegato in attesa di approvazione.",
+    "approveAttachment": "Approva",
+    "rejectAttachment": "Rifiuta"
   },
   "cropProtectionProducts": {
     "title": "Prodotti fitosanitari",
