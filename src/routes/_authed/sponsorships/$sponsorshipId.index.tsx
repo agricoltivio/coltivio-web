@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { inlineLink } from "@/lib/ui";
+import { formatPeriod, periodContaining } from "@/lib/sponsorshipPeriods";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { sponsorshipQueryOptions } from "@/api/sponsorships.queries";
@@ -69,6 +70,28 @@ function SponsorshipDetailPage() {
     },
   });
 
+  const markPaidMutation = useMutation({
+    mutationFn: async (periodStart: string) => {
+      const response = await apiClient.POST(
+        "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods",
+        { params: { path: { sponsorshipId } }, body: { periodStart } },
+      );
+      if (response.error) throw new Error("Failed to mark period as paid");
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["sponsorships"] }),
+  });
+
+  const unmarkPaidMutation = useMutation({
+    mutationFn: async (paidPeriodId: string) => {
+      const response = await apiClient.DELETE(
+        "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods/byId/{paidPeriodId}",
+        { params: { path: { sponsorshipId, paidPeriodId } } },
+      );
+      if (response.error) throw new Error("Failed to unmark period");
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["sponsorships"] }),
+  });
+
   function formatDate(dateString: string) {
     return new Date(dateString).toLocaleDateString();
   }
@@ -101,12 +124,20 @@ function SponsorshipDetailPage() {
   const sponsorship = sponsorshipQuery.data;
   const contactName = `${sponsorship.contact.firstName} ${sponsorship.contact.lastName}`;
 
-  const currentYear = new Date().getFullYear();
-  const paidThisYear = sponsorship.payments
-    .filter((p) => new Date(p.date).getFullYear() === currentYear)
-    .reduce((sum, p) => sum + p.amount, 0);
   const yearlyCost = sponsorship.sponsorshipProgram.yearlyCost;
-  const isPaidThisYear = paidThisYear >= yearlyCost;
+  const currentPeriod =
+    sponsorship.currentPeriodStart && sponsorship.currentPeriodEnd
+      ? { start: sponsorship.currentPeriodStart.slice(0, 10), end: sponsorship.currentPeriodEnd.slice(0, 10) }
+      : null;
+  const currentPeriodMark = currentPeriod
+    ? sponsorship.paidPeriods.find((paidPeriod) => paidPeriod.periodStart.slice(0, 10) === currentPeriod.start)
+    : undefined;
+
+  // Period a payment counts for: its stored period, otherwise the one its date falls in
+  function paymentPeriodLabel(payment: { date: string; periodStart: string | null }) {
+    const period = periodContaining(sponsorship, payment.periodStart ?? payment.date);
+    return period ? formatPeriod(period) : "-";
+  }
 
   return (
     <PageContent title={t("sponsorships.sponsorshipDetails")} showBackButton backTo={() => navigate({ to: returnTo ?? "/sponsorships" })}>
@@ -195,16 +226,51 @@ function SponsorshipDetailPage() {
                 value={`${sponsorship.sponsorshipProgram.name} (${yearlyCost} CHF / ${t("sponsorships.year")})`}
               />
               <DetailItem
-                label={t("sponsorships.paidThisYear")}
+                label={
+                  currentPeriod
+                    ? `${t("sponsorships.paidCurrentPeriod")} ${formatPeriod(currentPeriod)}`
+                    : t("sponsorships.paidCurrentPeriod")
+                }
                 value={
-                  <span className="flex items-center gap-2">
-                    <Badge variant={isPaidThisYear ? "default" : "destructive"}>
-                      {isPaidThisYear ? t("common.yes") : t("common.no")}
-                    </Badge>
-                    <span className="text-muted-foreground">
-                      {paidThisYear} / {yearlyCost} CHF
+                  currentPeriod ? (
+                    <span className="flex flex-wrap items-center gap-2">
+                      <Badge variant={sponsorship.paidCurrentPeriod ? "default" : "destructive"}>
+                        {sponsorship.paidCurrentPeriod ? t("common.yes") : t("common.no")}
+                      </Badge>
+                      <span className="text-muted-foreground">
+                        {sponsorship.currentPeriodPaidAmount} / {yearlyCost} CHF
+                      </span>
+                      {currentPeriodMark && (
+                        <span className="text-muted-foreground">
+                          ({t("sponsorships.markedPaidManually")})
+                        </span>
+                      )}
+                      {canWriteSponsorships &&
+                        (currentPeriodMark ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={unmarkPaidMutation.isPending}
+                            onClick={() => unmarkPaidMutation.mutate(currentPeriodMark.id)}
+                          >
+                            {t("sponsorships.unmarkPeriodPaid")}
+                          </Button>
+                        ) : (
+                          !sponsorship.paidCurrentPeriod && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              disabled={markPaidMutation.isPending}
+                              onClick={() => markPaidMutation.mutate(currentPeriod.start)}
+                            >
+                              {t("sponsorships.markPeriodPaid")}
+                            </Button>
+                          )
+                        ))}
                     </span>
-                  </span>
+                  ) : (
+                    <span className="text-muted-foreground">{t("sponsorships.noCurrentPeriod")}</span>
+                  )
                 }
               />
               <DetailItem
@@ -255,6 +321,7 @@ function SponsorshipDetailPage() {
                   <TableRow>
                     <TableHead>{t("payments.date")}</TableHead>
                     <TableHead>{t("payments.amount")}</TableHead>
+                    <TableHead>{t("payments.period")}</TableHead>
                     <TableHead>{t("payments.method")}</TableHead>
                     <TableHead>{t("payments.notes")}</TableHead>
                   </TableRow>
@@ -274,6 +341,9 @@ function SponsorshipDetailPage() {
                       <TableCell>{formatDate(payment.date)}</TableCell>
                       <TableCell>
                         {payment.amount} {payment.currency}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {paymentPeriodLabel(payment)}
                       </TableCell>
                       <TableCell className="text-muted-foreground">
                         {t(`payments.methods.${payment.method}`)}

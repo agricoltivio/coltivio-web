@@ -447,7 +447,14 @@
     "preferredCommunication": "Bevorzugte Kommunikation",
     "program": "Modell",
     "year": "Jahr",
-    "paidThisYear": "Bezahlt (dieses Jahr)",
+    "paidCurrentPeriod": "Bezahlt (laufende Periode)",
+    "previousPeriod": "Vorherige Periode",
+    "currentPeriod": "Laufende Periode",
+    "nextPeriod": "Nächste Periode",
+    "markPeriodPaid": "Als bezahlt markieren",
+    "unmarkPeriodPaid": "Markierung entfernen",
+    "markedPaidManually": "manuell als bezahlt markiert",
+    "noCurrentPeriod": "Keine laufende Periode",
     "active": "Aktiv",
     "ended": "Beendet",
     "showEnded": "Beendete anzeigen",
@@ -475,7 +482,10 @@
       "twint": "Twint",
       "card": "Karte",
       "other": "Andere"
-    }
+    },
+    "forPeriod": "Für Periode",
+    "forPeriodStarting": "Für Periode ab",
+    "period": "Periode"
   },
   "products": {
     "title": "Produkte",

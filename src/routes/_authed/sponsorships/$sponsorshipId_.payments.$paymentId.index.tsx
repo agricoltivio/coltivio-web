@@ -159,6 +159,12 @@ function SponsorshipPaymentDetailPage() {
               label={t("payments.amount")}
               value={formatCurrency(payment.amount, payment.currency)}
             />
+            {payment.periodStart && (
+              <DetailItem
+                label={t("payments.forPeriodStarting")}
+                value={formatDate(payment.periodStart)}
+              />
+            )}
             <DetailItem
               label={t("payments.method")}
               value={t(`payments.methods.${payment.method}`)}
