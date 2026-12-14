@@ -6,7 +6,11 @@ import { ApiError } from "@/api/apiError";
 import { deleteWikiAttachment, uploadWikiAttachment } from "@/api/wiki.queries";
 import { processImageFile } from "@/lib/processImage";
 import { Button } from "@/components/ui/button";
-import { formatFileSize, isImageAttachment, type WikiAttachment } from "./WikiAttachments";
+import {
+  formatFileSize,
+  isImageAttachment,
+  type WikiAttachment,
+} from "./WikiAttachments";
 
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const MAX_ATTACHMENTS = 20;
@@ -29,8 +33,10 @@ export function WikiAttachmentsEditor({
   const [error, setError] = useState<string | null>(null);
 
   function errorMessage(caught: unknown, fallbackKey: string) {
-    if (caught instanceof ApiError && caught.code === "invalid_attachment") return t("wiki.attachmentInvalid");
-    if (caught instanceof ApiError && caught.code === "too_many_attachments") return t("wiki.attachmentTooMany");
+    if (caught instanceof ApiError && caught.code === "invalid_attachment")
+      return t("wiki.attachmentInvalid");
+    if (caught instanceof ApiError && caught.code === "too_many_attachments")
+      return t("wiki.attachmentTooMany");
     return t(fallbackKey);
   }
 
@@ -40,8 +46,13 @@ export function WikiAttachmentsEditor({
     setIsUploading(true);
     let current = attachments;
     try {
-      for (const file of Array.from(files).slice(0, MAX_ATTACHMENTS - current.length)) {
-        const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+      for (const file of Array.from(files).slice(
+        0,
+        MAX_ATTACHMENTS - current.length,
+      )) {
+        const isPdf =
+          file.type === "application/pdf" ||
+          file.name.toLowerCase().endsWith(".pdf");
         // Images are converted (HEIC) and downscaled like the journal images, PDFs go as they are
         const upload = isPdf ? file : await processImageFile(file);
         if (upload.size > MAX_ATTACHMENT_BYTES) {
@@ -79,9 +90,16 @@ export function WikiAttachmentsEditor({
       {attachments.length > 0 && (
         <ul className="space-y-2">
           {attachments.map((attachment) => (
-            <li key={attachment.id} className="flex items-center gap-3 rounded-md border p-2">
+            <li
+              key={attachment.id}
+              className="flex items-center gap-3 rounded-md border p-2"
+            >
               {isImageAttachment(attachment) ? (
-                <img src={attachment.url} alt="" className="size-10 shrink-0 rounded object-cover" />
+                <img
+                  src={attachment.url}
+                  alt=""
+                  className="size-10 shrink-0 rounded object-cover"
+                />
               ) : (
                 <FileText className="size-10 shrink-0 p-2 text-primary" />
               )}
@@ -91,10 +109,13 @@ export function WikiAttachmentsEditor({
                 rel="noopener noreferrer"
                 className="min-w-0 flex-1 hover:underline"
               >
-                <span className="block truncate text-sm">{attachment.fileName}</span>
+                <span className="block truncate text-sm">
+                  {attachment.fileName}
+                </span>
                 <span className="block text-xs text-muted-foreground">
                   {formatFileSize(attachment.sizeBytes)}
-                  {attachment.status === "pending" && ` · ${t("wiki.attachmentPending")}`}
+                  {attachment.status === "pending" &&
+                    ` · ${t("wiki.attachmentPending")}`}
                 </span>
               </a>
               <Button
@@ -126,10 +147,16 @@ export function WikiAttachmentsEditor({
           disabled={isUploading || attachments.length >= MAX_ATTACHMENTS}
           onClick={() => fileInputRef.current?.click()}
         >
-          {isUploading ? <Loader2 className="size-4 animate-spin" /> : <Paperclip className="size-4" />}
+          {isUploading ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Paperclip className="size-4" />
+          )}
           {t("wiki.addAttachment")}
         </Button>
-        <span className="text-xs text-muted-foreground">{t("wiki.attachmentHint")}</span>
+        <span className="text-xs text-muted-foreground">
+          {t("wiki.attachmentHint")}
+        </span>
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
     </div>

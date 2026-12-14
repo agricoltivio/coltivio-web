@@ -93,7 +93,9 @@ export function WikiEntryForm({
   // Use the existing entry ID or pre-generate one so images and attachments can be uploaded before save.
   // In state, so every render (and so every upload) uses the same id as the saved entry.
   const [entryId] = useState(() => entry?.id ?? crypto.randomUUID());
-  const [attachments, setAttachments] = useState<WikiAttachment[]>(entry?.attachments ?? []);
+  const [attachments, setAttachments] = useState<WikiAttachment[]>(
+    entry?.attachments ?? [],
+  );
 
   const {
     register,
@@ -366,7 +368,11 @@ export function WikiEntryForm({
       </div>
 
       {/* Shared by all languages, saved right away */}
-      <WikiAttachmentsEditor entryId={entryId} attachments={attachments} onChange={setAttachments} />
+      <WikiAttachmentsEditor
+        entryId={entryId}
+        attachments={attachments}
+        onChange={setAttachments}
+      />
 
       <div className="flex justify-end gap-3 pt-2">
         <Button type="submit" disabled={isSubmitting}>

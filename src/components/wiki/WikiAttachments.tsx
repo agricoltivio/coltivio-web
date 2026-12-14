@@ -2,13 +2,14 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FileText, ExternalLink } from "lucide-react";
 import type { paths } from "@/api/schema";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { ImageLightbox } from "./ImageLightbox";
 
 export type WikiAttachment =
   paths["/v1/wiki/byId/{entryId}"]["get"]["responses"]["200"]["content"]["application/json"]["data"]["attachments"][number];
 
 export function formatFileSize(sizeBytes: number): string {
-  if (sizeBytes < 1024 * 1024) return `${Math.max(1, Math.round(sizeBytes / 1024))} KB`;
+  if (sizeBytes < 1024 * 1024)
+    return `${Math.max(1, Math.round(sizeBytes / 1024))} KB`;
   return `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
@@ -18,16 +19,24 @@ export function isImageAttachment(attachment: WikiAttachment): boolean {
 
 // Attachments below a wiki entry's text: images as thumbnails with a larger view on click, PDFs as a list opened
 // in a new tab. Pending ones (added to a public entry, only the owner farm sees them) are marked.
-export function WikiAttachments({ attachments }: { attachments: WikiAttachment[] }) {
+export function WikiAttachments({
+  attachments,
+}: {
+  attachments: WikiAttachment[];
+}) {
   const { t } = useTranslation();
   const [openImage, setOpenImage] = useState<WikiAttachment | null>(null);
   if (attachments.length === 0) return null;
   const images = attachments.filter(isImageAttachment);
-  const documents = attachments.filter((attachment) => !isImageAttachment(attachment));
+  const documents = attachments.filter(
+    (attachment) => !isImageAttachment(attachment),
+  );
 
   return (
     <section className="mt-8 space-y-3">
-      <h2 className="text-sm font-medium text-muted-foreground">{t("wiki.attachments")}</h2>
+      <h2 className="text-sm font-medium text-muted-foreground">
+        {t("wiki.attachments")}
+      </h2>
       {images.length > 0 && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {images.map((attachment) => (
@@ -64,10 +73,13 @@ export function WikiAttachments({ attachments }: { attachments: WikiAttachment[]
               >
                 <FileText className="size-5 shrink-0 text-primary" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm">{attachment.fileName}</span>
+                  <span className="block truncate text-sm">
+                    {attachment.fileName}
+                  </span>
                   <span className="block text-xs text-muted-foreground">
                     {formatFileSize(attachment.sizeBytes)}
-                    {attachment.status === "pending" && ` · ${t("wiki.attachmentPending")}`}
+                    {attachment.status === "pending" &&
+                      ` · ${t("wiki.attachmentPending")}`}
                   </span>
                 </span>
                 <ExternalLink className="size-4 shrink-0 text-muted-foreground" />
@@ -77,14 +89,12 @@ export function WikiAttachments({ attachments }: { attachments: WikiAttachment[]
         </ul>
       )}
 
-      <Dialog open={openImage !== null} onOpenChange={(open) => !open && setOpenImage(null)}>
-        <DialogContent className="max-w-5xl p-2 sm:max-w-5xl">
-          <DialogTitle className="sr-only">{openImage?.fileName}</DialogTitle>
-          {openImage && (
-            <img src={openImage.url} alt={openImage.fileName} className="max-h-[85vh] w-full object-contain" />
-          )}
-        </DialogContent>
-      </Dialog>
+      <ImageLightbox
+        image={
+          openImage ? { src: openImage.url, alt: openImage.fileName } : null
+        }
+        onClose={() => setOpenImage(null)}
+      />
     </section>
   );
 }
