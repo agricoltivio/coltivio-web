@@ -1953,7 +1953,7 @@
     "exportFailed": "The export failed.",
     "precipitation": {
       "amount": "Amount (mm)",
-      "note": "Note (optional)",
+      "note": "Note",
       "date": "Date",
       "chartTitle": "Precipitation per month",
       "total": "Total",
@@ -2077,7 +2077,7 @@
       "individual": "Individual samples"
     },
     "labName": "Lab",
-    "sampleLabel": "Sample label (optional)",
+    "sampleLabel": "Sample label",
     "individualInfo": "One result per animal. Not every animal needs a result.",
     "parasiteTypes": {
       "strongyles": "GI worms",
@@ -2187,7 +2187,7 @@
     "heatDate": "{{heat}} on",
     "mated": "Mated",
     "sire": "Sire",
-    "sireExternal": "Other sire (name)",
+    "sireExternal": "Other sire",
     "expectedBirth": "Expected birth",
     "event": "Event",
     "calendarTitle": "Breeding calendar",

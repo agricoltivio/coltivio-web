@@ -1953,7 +1953,7 @@
     "exportFailed": "Der Export ist fehlgeschlagen.",
     "precipitation": {
       "amount": "Menge (mm)",
-      "note": "Notiz (optional)",
+      "note": "Notiz",
       "date": "Datum",
       "chartTitle": "Niederschlag pro Monat",
       "total": "Total",
@@ -2077,7 +2077,7 @@
       "individual": "Einzelproben"
     },
     "labName": "Labor",
-    "sampleLabel": "Probenbezeichnung (optional)",
+    "sampleLabel": "Probenbezeichnung",
     "individualInfo": "Pro Tier ein Ergebnis. Nicht jedes Tier muss erfasst werden.",
     "parasiteTypes": {
       "strongyles": "Magen-Darm-Würmer",
@@ -2187,7 +2187,7 @@
     "heatDate": "{{heat}} am",
     "mated": "Gedeckt",
     "sire": "Vater",
-    "sireExternal": "Anderer Vater (Name)",
+    "sireExternal": "Anderer Vater",
     "expectedBirth": "Erwartete Geburt",
     "event": "Ereignis",
     "calendarTitle": "Trächtigkeitskalender",

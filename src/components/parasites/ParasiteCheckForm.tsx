@@ -490,7 +490,7 @@ export function ParasiteCheckForm({
             </Field>
             {sampleMode === "pooled" && (
               <Field className="max-w-64">
-                <FieldLabel htmlFor="pooledLabel">
+                <FieldLabel htmlFor="pooledLabel" optional>
                   {t("parasiteChecks.sampleLabel")}
                 </FieldLabel>
                 <Input

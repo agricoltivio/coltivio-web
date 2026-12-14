@@ -1953,7 +1953,7 @@
     "exportFailed": "L'export a échoué.",
     "precipitation": {
       "amount": "Quantité (mm)",
-      "note": "Note (facultative)",
+      "note": "Note",
       "date": "Date",
       "chartTitle": "Précipitations par mois",
       "total": "Total",
@@ -2077,7 +2077,7 @@
       "individual": "Échantillons individuels"
     },
     "labName": "Laboratoire",
-    "sampleLabel": "Désignation (facultatif)",
+    "sampleLabel": "Désignation",
     "individualInfo": "Un résultat par animal. Tous les animaux ne doivent pas être saisis.",
     "parasiteTypes": {
       "strongyles": "Vers digestifs",
@@ -2187,7 +2187,7 @@
     "heatDate": "{{heat}} le",
     "mated": "Saillie",
     "sire": "Père",
-    "sireExternal": "Autre père (nom)",
+    "sireExternal": "Autre père",
     "expectedBirth": "Mise bas prévue",
     "event": "Événement",
     "calendarTitle": "Calendrier de gestation",

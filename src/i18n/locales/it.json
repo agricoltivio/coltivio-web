@@ -1953,7 +1953,7 @@
     "exportFailed": "L'esportazione non è riuscita.",
     "precipitation": {
       "amount": "Quantità (mm)",
-      "note": "Nota (facoltativa)",
+      "note": "Nota",
       "date": "Data",
       "chartTitle": "Precipitazioni al mese",
       "total": "Totale",
@@ -2077,7 +2077,7 @@
       "individual": "Campioni individuali"
     },
     "labName": "Laboratorio",
-    "sampleLabel": "Denominazione (facoltativo)",
+    "sampleLabel": "Denominazione",
     "individualInfo": "Un risultato per animale. Non tutti gli animali devono essere registrati.",
     "parasiteTypes": {
       "strongyles": "Vermi gastrointestinali",
@@ -2187,7 +2187,7 @@
     "heatDate": "{{heat}} il",
     "mated": "Coperta",
     "sire": "Padre",
-    "sireExternal": "Altro padre (nome)",
+    "sireExternal": "Altro padre",
     "expectedBirth": "Parto previsto",
     "event": "Evento",
     "calendarTitle": "Calendario gravidanze",
