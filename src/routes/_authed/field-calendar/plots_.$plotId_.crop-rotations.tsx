@@ -48,6 +48,7 @@ import {
   type ZoomLevel,
 } from "@/lib/cropRotationTimelineUtils";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
+import { UsageCombobox } from "@/components/UsageCombobox";
 
 type PlanTimelineBar = {
   entryId: string;
@@ -163,6 +164,8 @@ function PlanCropRotations() {
       rotationsQuery.data.result.map((r) => ({
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
+        usage: r.usage,
+        sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
         recurrence: r.recurrence
@@ -272,30 +275,35 @@ function PlanCropRotations() {
     }
   }
 
-  // Batch-replace all rotations for this plot. The server treats this as the full
-  // intended state (creates, updates, and deletes happen server-side by comparison).
+  // Replace all rotations of this plot with the edited list: the plan endpoint deletes the plot's
+  // rotations and creates them anew (batch/byPlot only adds and rejects the existing ones as overlaps)
   const saveMutation = useMutation({
     mutationFn: async () => {
-      const response = await apiClient.POST("/v1/cropRotations/batch/byPlot", {
+      const response = await apiClient.PATCH("/v1/cropRotations/plan", {
         body: {
-          plotId,
-          crops: rotations.map((r) => ({
-            cropId: r.cropId,
-            fromDate: toLocalDateString(r.fromDate),
-            toDate: toLocalDateString(r.toDate),
-            ...(r.recurrence && {
-              recurrence: {
-                interval: r.recurrence.interval,
-                ...(r.recurrence.until && {
-                  until: toLocalDateString(r.recurrence.until),
+          plots: [
+            {
+              plotId,
+              rotations: rotations.map((r) => ({
+                cropId: r.cropId,
+                ...(r.usage !== undefined && { usage: r.usage }),
+                ...(r.sowingDate && { sowingDate: toLocalDateString(r.sowingDate) }),
+                fromDate: toLocalDateString(r.fromDate),
+                toDate: toLocalDateString(r.toDate),
+                ...(r.recurrence && {
+                  recurrence: {
+                    interval: r.recurrence.interval,
+                    ...(r.recurrence.until && {
+                      until: toLocalDateString(r.recurrence.until),
+                    }),
+                  },
                 }),
-              },
-            }),
-          })),
+              })),
+            },
+          ],
         },
       });
       if (response.error) throw new Error("Failed to save crop rotations");
-      return response.data.data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cropRotations"] });
@@ -321,6 +329,7 @@ function PlanCropRotations() {
     fromDate: Date;
     toDate: Date;
     recurrence?: RecurrenceRule;
+    usage: number | null;
   }) {
     if (editingEntry) {
       setHasUserChanges(true);
@@ -561,6 +570,9 @@ function PlanCropRotations() {
             {t("fieldCalendar.cropRotations.resolveConflicts")}
           </p>
         )}
+        {saveMutation.isError && (
+          <p className="text-sm text-destructive flex-1">{t("common.saveFailed")}</p>
+        )}
         <div className="ml-auto flex gap-2">
           <Button
             variant="outline"
@@ -619,6 +631,7 @@ function RotationDialog({
     fromDate: Date;
     toDate: Date;
     recurrence?: RecurrenceRule;
+    usage: number | null;
   }) => void;
   onDelete: (entryId: string) => void;
   onClose: () => void;
@@ -627,6 +640,14 @@ function RotationDialog({
   const queryClient = useQueryClient();
 
   const [cropId, setCropId] = useState("");
+  // usage code as select value, "" = none. Picking a crop preselects its default, the rotation always stores its
+  // own code so a later change of the crop's default doesn't change it
+  const [usage, setUsage] = useState("");
+  function selectCrop(selectedCropId: string) {
+    setCropId(selectedCropId);
+    const selectedCrop = crops.find((crop) => crop.id === selectedCropId);
+    setUsage(selectedCrop?.usage != null ? String(selectedCrop.usage) : "");
+  }
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [hasRecurrence, setHasRecurrence] = useState(false);
@@ -661,7 +682,6 @@ function RotationDialog({
             : undefined,
           familyId: data.familyId || undefined,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
         },
       });
       if (response.error) throw new Error("Failed to create crop");
@@ -673,6 +693,7 @@ function RotationDialog({
         return { ...old, result: [...old.result, newCrop] };
       });
       queryClient.invalidateQueries({ queryKey: ["crops"] });
+      // the inline crop form has no usage code, keep the one picked in the dialog
       setCropId(newCrop.id);
       setCreateCropOpen(false);
       cropForm.reset();
@@ -684,6 +705,7 @@ function RotationDialog({
     if (!open) return;
     if (entry) {
       setCropId(entry.cropId);
+      setUsage(entry.usage != null ? String(entry.usage) : "");
       setFromDate(entry.fromDate.toISOString().split("T")[0]);
       setToDate(entry.toDate.toISOString().split("T")[0]);
       if (entry.recurrence) {
@@ -704,6 +726,7 @@ function RotationDialog({
     } else {
       const today = toLocalDateString(new Date());
       setCropId("");
+      setUsage("");
       setFromDate(today);
       setToDate(today);
       setHasRecurrence(false);
@@ -730,6 +753,7 @@ function RotationDialog({
     const intervalNum = Math.max(1, parseInt(recurrenceInterval) || 1);
     onSave({
       cropId,
+      usage: usage ? Number(usage) : null,
       fromDate: new Date(fromDate),
       toDate: new Date(toDate),
       recurrence: hasRecurrence
@@ -758,7 +782,7 @@ function RotationDialog({
             <Label>{t("fieldCalendar.cropRotations.crop")}</Label>
             <div className="flex gap-1">
             <div className="flex-1 min-w-0">
-            <Select value={cropId} onValueChange={(v) => { if (v) setCropId(v); }}>
+            <Select value={cropId} onValueChange={(v) => { if (v) selectCrop(v); }}>
               <SelectTrigger className="w-full">
                 <SelectValue
                   placeholder={t("fieldCalendar.cropRotations.selectCrop")}
@@ -784,6 +808,7 @@ function RotationDialog({
             </div>
           </div>
 
+          <UsageCombobox value={usage} onChange={setUsage} label={t("fieldCalendar.cropRotations.usage")} />
           {/* Date range */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">

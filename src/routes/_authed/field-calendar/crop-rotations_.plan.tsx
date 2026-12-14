@@ -35,6 +35,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { TimelineRotation, ZoomLevel } from "@/lib/cropRotationTimelineUtils";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
+import { UsageCombobox } from "@/components/UsageCombobox";
 
 // --- Domain types ---
 
@@ -49,6 +50,11 @@ type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
+  // usage code, preselected from the crop's default. null = none, sent as null so the API doesn't fill in the
+  // crop's default (it does for an omitted field, for older app versions)
+  usage?: number | null;
+  // kept so saving (which replaces the rotations) doesn't drop it
+  sowingDate?: Date;
   isNew: boolean;
 };
 
@@ -278,6 +284,8 @@ function PlanMultipleCropRotations() {
             plotId,
             rotations: (plotRotations[plotId] ?? []).map((r) => ({
               cropId: r.cropId,
+              ...(r.usage !== undefined && { usage: r.usage }),
+              ...(r.sowingDate && { sowingDate: toLocalDateString(r.sowingDate) }),
               fromDate: toLocalDateString(r.fromDate),
               toDate: toLocalDateString(r.toDate),
               ...(r.recurrence && {
@@ -393,6 +401,8 @@ function PlotRotationSection({
       rotationsQuery.data.result.map((r) => ({
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
+        usage: r.usage,
+        sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
         fromDate: new Date(r.fromDate),
         toDate: new Date(r.toDate),
         recurrence: r.recurrence
@@ -404,7 +414,7 @@ function PlotRotationSection({
     setInitialized(true);
   }, [rotationsQuery.data, initialized, onRotationsChange]);
 
-  function handleDialogSave(data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule }) {
+  function handleDialogSave(data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage: number | null }) {
     if (editingEntry) {
       onRotationsChange(rotations.map((r) => (r.entryId === editingEntry.entryId ? { ...r, ...data } : r)), true);
     } else {
@@ -506,7 +516,7 @@ function RotationDialog({
   open: boolean;
   entry: RotationEntry | null;
   crops: Crop[];
-  onSave: (data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule }) => void;
+  onSave: (data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage: number | null }) => void;
   onDelete: (entryId: string) => void;
   onClose: () => void;
 }) {
@@ -514,6 +524,14 @@ function RotationDialog({
   const queryClient = useQueryClient();
 
   const [cropId, setCropId] = useState("");
+  // usage code as select value, "" = none. Picking a crop preselects its default, the rotation always stores its
+  // own code so a later change of the crop's default doesn't change it
+  const [usage, setUsage] = useState("");
+  function selectCrop(selectedCropId: string) {
+    setCropId(selectedCropId);
+    const selectedCrop = crops.find((crop) => crop.id === selectedCropId);
+    setUsage(selectedCrop?.usage != null ? String(selectedCrop.usage) : "");
+  }
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [hasRecurrence, setHasRecurrence] = useState(false);
@@ -539,7 +557,6 @@ function RotationDialog({
           waitingTimeInYears: data.waitingTimeInYears ? Number(data.waitingTimeInYears) : undefined,
           familyId: data.familyId || undefined,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
         },
       });
       if (response.error) throw new Error("Failed to create crop");
@@ -551,6 +568,7 @@ function RotationDialog({
         return { ...old, result: [...old.result, newCrop] };
       });
       queryClient.invalidateQueries({ queryKey: ["crops"] });
+      // the inline crop form has no usage code, keep the one picked in the dialog
       setCropId(newCrop.id);
       setCreateCropOpen(false);
       cropForm.reset();
@@ -561,6 +579,7 @@ function RotationDialog({
     if (!open) return;
     if (entry) {
       setCropId(entry.cropId);
+      setUsage(entry.usage != null ? String(entry.usage) : "");
       setFromDate(entry.fromDate.toISOString().split("T")[0]);
       setToDate(entry.toDate.toISOString().split("T")[0]);
       if (entry.recurrence) {
@@ -577,6 +596,7 @@ function RotationDialog({
     } else {
       const today = toLocalDateString(new Date());
       setCropId("");
+      setUsage("");
       setFromDate(today);
       setToDate(today);
       setHasRecurrence(false);
@@ -603,6 +623,7 @@ function RotationDialog({
     const intervalNum = Math.max(1, parseInt(recurrenceInterval) || 1);
     onSave({
       cropId,
+      usage: usage ? Number(usage) : null,
       fromDate: new Date(fromDate),
       toDate: new Date(toDate),
       recurrence: hasRecurrence ? { interval: intervalNum, until: hasUntil && untilDate ? new Date(untilDate) : undefined } : undefined,
@@ -621,7 +642,7 @@ function RotationDialog({
             <Label>{t("fieldCalendar.cropRotations.crop")}</Label>
             <div className="flex gap-1">
               <div className="flex-1 min-w-0">
-                <Select value={cropId} onValueChange={(v) => { if (v) setCropId(v); }}>
+                <Select value={cropId} onValueChange={(v) => { if (v) selectCrop(v); }}>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder={t("fieldCalendar.cropRotations.selectCrop")} />
                   </SelectTrigger>
@@ -637,6 +658,8 @@ function RotationDialog({
               </Button>
             </div>
           </div>
+
+          <UsageCombobox value={usage} onChange={setUsage} label={t("fieldCalendar.cropRotations.usage")} />
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">

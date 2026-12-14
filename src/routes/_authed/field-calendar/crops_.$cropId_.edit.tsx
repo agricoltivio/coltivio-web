@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
+import { UsageCombobox } from "@/components/UsageCombobox";
 
 export const Route = createFileRoute("/_authed/field-calendar/crops_/$cropId_/edit")({
   loader: ({ params, context: { queryClient } }) => {
@@ -35,6 +36,8 @@ type CropFormData = {
   variety: string;
   waitingTimeInYears: string;
   familyId: string;
+  // "" = no usage code
+  usage: string;
   additionalNotes: string;
 };
 
@@ -54,6 +57,7 @@ function EditCropPage() {
       variety: crop.variety ?? "",
       waitingTimeInYears: crop.waitingTimeInYears?.toString() ?? "",
       familyId: crop.familyId ?? "",
+      usage: crop.usage != null ? String(crop.usage) : "",
       additionalNotes: crop.additionalNotes ?? "",
     },
   });
@@ -69,7 +73,7 @@ function EditCropPage() {
           waitingTimeInYears: data.waitingTimeInYears ? Number(data.waitingTimeInYears) : null,
           familyId: data.familyId || null,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
+          usage: data.usage ? Number(data.usage) : null,
         },
       });
       if (response.error) {
@@ -141,6 +145,13 @@ function EditCropPage() {
             </SelectContent>
           </Select>
         </div>
+
+        <UsageCombobox
+          value={watch("usage")}
+          onChange={(value) => setValue("usage", value, { shouldDirty: true })}
+          label={t("crops.usage")}
+          hint={t("crops.usageHint")}
+        />
 
         <div className="space-y-1">
           <Label htmlFor="waitingTimeInYears">{t("crops.waitingTimeInYears")}</Label>

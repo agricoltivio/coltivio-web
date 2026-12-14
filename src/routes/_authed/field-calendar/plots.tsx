@@ -38,11 +38,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { z } from "zod";
 import { PageContent } from "@/components/PageContent";
+import { UsageCombobox } from "@/components/UsageCombobox";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { UsageCombobox } from "@/components/UsageCombobox";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -1958,6 +1958,7 @@ function PlotDetailPanel({
             <div>
               <div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.usage")}</div>
               <div>{t(`fieldCalendar.plots.usageCodes.${plot.usage}`, { defaultValue: String(plot.usage) })} ({plot.usage})</div>
+              <div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.usageFromCropRotation")}</div>
             </div>
           )}
           {plot.cuttingDate && (
@@ -2322,6 +2323,7 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
   const createMutation = useCreatePlotMutation();
   const [name, setName] = useState("");
   const [localId, setLocalId] = useState("");
+  // "" = no usage code; a code gives the new plot a current-year crop rotation with the matching crop
   const [usage, setUsage] = useState<string>("");
   const [cuttingDate, setCuttingDate] = useState("");
   const [notes, setNotes] = useState("");
@@ -2354,7 +2356,7 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
         <div className="min-w-0 space-y-4 py-2">
           <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.create.dialog.name")}</Label><Input value={name} onChange={(e) => setName(e.target.value)} autoFocus /></div>
           <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
-          <UsageCombobox value={usage} onChange={setUsage} />
+          <UsageCombobox value={usage} onChange={setUsage} hint={t("fieldCalendar.plots.usageCreatesRotation")} />
           <div className="space-y-1.5">
             <Label>{t("fieldCalendar.plots.cuttingDate")}</Label>
             <Input type="date" value={cuttingDate} onChange={(e) => setCuttingDate(e.target.value)} />
@@ -2381,7 +2383,6 @@ function EditMetadataDialog({ open, plot, onClose, onSuccess }: {
   const updateMutation = useUpdatePlotMutation();
   const [name, setName] = useState(plot.name);
   const [localId, setLocalId] = useState(plot.localId ?? "");
-  const [usage, setUsage] = useState(plot.usage != null ? String(plot.usage) : "");
   const [cuttingDate, setCuttingDate] = useState(
     plot.cuttingDate ? plot.cuttingDate.slice(0, 10) : ""
   );
@@ -2391,7 +2392,6 @@ function EditMetadataDialog({ open, plot, onClose, onSuccess }: {
     if (open) {
       setName(plot.name);
       setLocalId(plot.localId ?? "");
-      setUsage(plot.usage != null ? String(plot.usage) : "");
       setCuttingDate(plot.cuttingDate ? plot.cuttingDate.slice(0, 10) : "");
       setNotes(plot.additionalNotes ?? "");
     }
@@ -2404,7 +2404,6 @@ function EditMetadataDialog({ open, plot, onClose, onSuccess }: {
         body: {
           name: name.trim(),
           localId: localId.trim() || undefined,
-          usage: usage ? Number(usage) : undefined,
           cuttingDate: cuttingDate ? cuttingDate : null,
           additionalNotes: notes.trim() || undefined,
         },
@@ -2420,7 +2419,6 @@ function EditMetadataDialog({ open, plot, onClose, onSuccess }: {
         <div className="min-w-0 space-y-4 py-2">
           <div className="space-y-1.5"><Label>{t("common.name")}</Label><Input value={name} onChange={(e) => setName(e.target.value)} autoFocus /></div>
           <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
-          <UsageCombobox value={usage} onChange={setUsage} />
           <div className="space-y-1.5">
             <Label>{t("fieldCalendar.plots.cuttingDate")}</Label>
             <Input type="date" value={cuttingDate} onChange={(e) => setCuttingDate(e.target.value)} />

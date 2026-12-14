@@ -60,6 +60,7 @@ function CropRotationDrafts() {
           sowingDate?: string;
           recurrenceInterval?: number;
           recurrenceUntil?: string;
+          usage?: number | null;
         }>;
       }> = [];
 
@@ -82,6 +83,7 @@ function CropRotationDrafts() {
             sowingDate: rotation.sowingDate ?? undefined,
             recurrenceInterval: rotation.recurrence?.interval,
             recurrenceUntil: rotation.recurrence?.until ?? undefined,
+            usage: rotation.usage,
           });
         }
         plotEntries = Array.from(byPlot.entries()).map(([plotId, rotations]) => ({
