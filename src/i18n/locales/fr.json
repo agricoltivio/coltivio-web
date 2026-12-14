@@ -1254,6 +1254,7 @@
       "repeatUntil": "Jusqu'au",
       "endBeforeStart": "La date de fin est antérieure à la date de début.",
       "untilBeforeEnd": "La fin de la répétition est antérieure à la date de fin.",
+      "repeatLongerThanInterval": "La rotation culturale dure aussi longtemps que son intervalle de répétition ou plus, ses répétitions se chevaucheraient. Raccourcis-la ou choisis un intervalle plus long.",
       "planFor": "Planification: {{name}}",
       "addRotation": "Ajouter une rotation",
       "editRotation": "Modifier la rotation",

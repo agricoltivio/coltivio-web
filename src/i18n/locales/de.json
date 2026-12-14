@@ -1254,6 +1254,7 @@
       "repeatUntil": "Bis",
       "endBeforeStart": "Das Enddatum liegt vor dem Startdatum.",
       "untilBeforeEnd": "Das Wiederholungsende liegt vor dem Enddatum.",
+      "repeatLongerThanInterval": "Die Fruchtfolge dauert so lange wie das Wiederholungsintervall oder länger, die Wiederholungen würden sich überschneiden. Verkürze sie oder wähle ein grösseres Intervall.",
       "planFor": "Planung: {{name}}",
       "addRotation": "Rotation hinzufügen",
       "editRotation": "Rotation bearbeiten",

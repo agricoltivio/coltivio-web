@@ -805,6 +805,7 @@ function RotationDialog({
     toDate,
     untilDate,
     hasRecurrence,
+    recurrenceInterval,
     hasUntil,
     setFromDate,
     setToDate,
