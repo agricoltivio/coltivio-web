@@ -1251,6 +1251,7 @@
       "repeatUntil": "Bis",
       "endBeforeStart": "Das Enddatum liegt vor dem Startdatum.",
       "untilBeforeEnd": "Das Wiederholungsende liegt vor dem Enddatum.",
+      "repeatOverlaps": "Die Wiederholungen überschneiden sich.",
       "planFor": "Planung: {{name}}",
       "addRotation": "Rotation hinzufügen",
       "editRotation": "Rotation bearbeiten",

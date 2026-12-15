@@ -1251,6 +1251,7 @@
       "repeatUntil": "Jusqu'au",
       "endBeforeStart": "La date de fin est antérieure à la date de début.",
       "untilBeforeEnd": "La fin de la répétition est antérieure à la date de fin.",
+      "repeatOverlaps": "Les répétitions se chevauchent.",
       "planFor": "Planification: {{name}}",
       "addRotation": "Ajouter une rotation",
       "editRotation": "Modifier la rotation",
