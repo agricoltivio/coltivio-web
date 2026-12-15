@@ -365,8 +365,8 @@ function CreateSowing() {
         {activeStep === "crop" && (
           <div className="space-y-4">
             <div className="space-y-1">
-              <Label htmlFor="sowing-seedOptional">
-                {t("fieldCalendar.sowings.seedOptional")}
+              <Label htmlFor="sowing-seedOptional" optional>
+                {t("fieldCalendar.sowings.seed")}
               </Label>
               <Select
                 value={watchedSeedId || NO_SEED}
@@ -658,7 +658,7 @@ function CreateSowing() {
             </dl>
 
             <div className="space-y-1">
-              <Label htmlFor="sowing-notes">
+              <Label htmlFor="sowing-notes" optional>
                 {t("fieldCalendar.tillages.notes")}
               </Label>
               <Textarea

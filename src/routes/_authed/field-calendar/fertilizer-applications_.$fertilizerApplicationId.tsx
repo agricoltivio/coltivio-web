@@ -351,7 +351,7 @@ function FertilizerApplicationDetail() {
           </div>
 
           <div className="space-y-1">
-            <Label>{t("fieldCalendar.tillages.notes")}</Label>
+            <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
             <Textarea {...register("additionalNotes")} rows={3} />
           </div>
         </fieldset>

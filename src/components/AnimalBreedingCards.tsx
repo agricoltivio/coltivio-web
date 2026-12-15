@@ -290,7 +290,7 @@ function WeightEntryDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="weightNotes">{t("breeding.notesOptional")}</Label>
+            <Label htmlFor="weightNotes" optional>{t("breeding.notes")}</Label>
             <Textarea id="weightNotes" value={notes} onChange={(event) => setNotes(event.target.value)} />
           </div>
         </div>
@@ -572,7 +572,7 @@ export function HeatEntryDialog({
           {mated && (
             <>
               <div className="space-y-2">
-                <Label htmlFor="heatSire">{t("breeding.sireOptional")}</Label>
+                <Label htmlFor="heatSire" optional>{t("breeding.sire")}</Label>
                 <select
                   id="heatSire"
                   className="w-full rounded border px-3 py-2 text-sm"
@@ -590,7 +590,7 @@ export function HeatEntryDialog({
                 </select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="heatSireName">{t("breeding.sireExternalOptional")}</Label>
+                <Label htmlFor="heatSireName" optional>{t("breeding.sireExternal")}</Label>
                 <Input id="heatSireName" value={sireName} onChange={(event) => setSireName(event.target.value)} />
               </div>
               {conceptionFailed && (
@@ -604,7 +604,7 @@ export function HeatEntryDialog({
             </>
           )}
           <div className="space-y-2">
-            <Label htmlFor="heatNotes">{t("breeding.notesOptional")}</Label>
+            <Label htmlFor="heatNotes" optional>{t("breeding.notes")}</Label>
             <Textarea id="heatNotes" value={notes} onChange={(event) => setNotes(event.target.value)} />
           </div>
         </div>

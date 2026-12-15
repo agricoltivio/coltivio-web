@@ -351,7 +351,7 @@ export function ScheduleFormDialog({
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="scheduleType">
-                    {t("herds.scheduleType")} *
+                    {t("herds.scheduleType")}
                   </FieldLabel>
                   <Select
                     value={scheduleType}
@@ -386,7 +386,7 @@ export function ScheduleFormDialog({
               {scheduleType !== "stable" && (
               <FieldGroup>
                 <Field>
-                  <FieldLabel htmlFor="scheduleMeadow">
+                  <FieldLabel htmlFor="scheduleMeadow" optional>
                     {t("herds.meadow")}
                   </FieldLabel>
                   <div className="flex gap-2">
@@ -523,7 +523,7 @@ export function ScheduleFormDialog({
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="scheduleStartDate">
-                    {t("herds.startDate")} *
+                    {t("herds.startDate")}
                   </FieldLabel>
                   <Input
                     id="scheduleStartDate"
@@ -538,9 +538,9 @@ export function ScheduleFormDialog({
               {repeat !== "weekly" && (
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="scheduleEndDate">
+                    {/* A single stay can stay open, a yearly season needs its end */}
+                    <FieldLabel htmlFor="scheduleEndDate" optional={repeat === "none"}>
                       {t("herds.endDate")}
-                      {repeat === "none" ? "" : " *"}
                     </FieldLabel>
                     <Input
                       id="scheduleEndDate"
@@ -562,8 +562,8 @@ export function ScheduleFormDialog({
               {repeat !== "none" && (
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="scheduleUntil">
-                      {t("herds.untilOptional")}
+                    <FieldLabel htmlFor="scheduleUntil" optional>
+                      {t("herds.until")}
                     </FieldLabel>
                     <Input
                       id="scheduleUntil"
@@ -584,7 +584,7 @@ export function ScheduleFormDialog({
 
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="scheduleNotes">{t("herds.notes")}</FieldLabel>
+                <FieldLabel htmlFor="scheduleNotes" optional>{t("herds.notes")}</FieldLabel>
                 <Input
                   id="scheduleNotes"
                   value={notes}

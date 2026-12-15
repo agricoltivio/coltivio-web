@@ -136,12 +136,12 @@ export function JournalEntryForm({
       className="space-y-4 max-w-lg"
     >
       <div className="space-y-1">
-        <Label htmlFor="title">{t("common.title")} *</Label>
+        <Label htmlFor="title">{t("common.title")}</Label>
         <Input id="title" {...register("title", { required: true })} />
       </div>
 
       <div className="space-y-1">
-        <Label htmlFor="date">{t("common.date")} *</Label>
+        <Label htmlFor="date">{t("common.date")}</Label>
         <Input
           id="date"
           type="date"
@@ -150,13 +150,13 @@ export function JournalEntryForm({
       </div>
 
       <div className="space-y-1">
-        <Label htmlFor="content">{t("journal.content")}</Label>
+        <Label htmlFor="content" optional>{t("journal.content")}</Label>
         <Textarea id="content" rows={5} {...register("content")} />
       </div>
 
       {/* Images section */}
       <div className="space-y-2">
-        <Label>{t("journal.images")}</Label>
+        <Label optional>{t("journal.images")}</Label>
         <div className="grid grid-cols-3 gap-2">
           {/* Existing uploaded images */}
           {existingImages.map((img) => (

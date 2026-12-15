@@ -104,12 +104,12 @@ function EditCropProtectionProductPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("cropProtectionProducts.name")} *</Label>
+          <Label htmlFor="name">{t("cropProtectionProducts.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("cropProtectionProducts.unit")} *</Label>
+          <Label>{t("cropProtectionProducts.unit")}</Label>
           <Select
             value={watch("unit")}
             onValueChange={(val) =>
@@ -130,14 +130,14 @@ function EditCropProtectionProductPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="description">
+          <Label htmlFor="description" optional>
             {t("cropProtectionProducts.description")}
           </Label>
           <Textarea id="description" {...register("description")} />
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="registrationNumber">{t("common.registrationNumberOptional")}</Label>
+          <Label htmlFor="registrationNumber" optional>{t("common.registrationNumber")}</Label>
           <Input id="registrationNumber" placeholder="W-1234" {...register("registrationNumber")} />
         </div>
 

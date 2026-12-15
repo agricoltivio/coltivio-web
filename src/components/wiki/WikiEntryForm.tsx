@@ -196,7 +196,7 @@ export function WikiEntryForm({
       {/* Category */}
       <FieldGroup>
         <Field className="max-w-56">
-          <FieldLabel htmlFor="categoryId">{t("wiki.category")} *</FieldLabel>
+          <FieldLabel htmlFor="categoryId">{t("wiki.category")}</FieldLabel>
           <Controller
             name="categoryId"
             control={control}
@@ -222,7 +222,7 @@ export function WikiEntryForm({
       {/* Tags */}
       <FieldGroup>
         <Field>
-          <FieldLabel>{t("wiki.tags")}</FieldLabel>
+          <FieldLabel optional>{t("wiki.tags")}</FieldLabel>
           <div className="flex flex-wrap gap-2 mb-2">
             {allTags.map((tag) => (
               <Badge

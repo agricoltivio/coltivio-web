@@ -123,7 +123,7 @@ export function DrugForm({ drug, onSubmit, isSubmitting = false }: DrugFormProps
       {/* Row 1: name */}
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="name">{t("drugs.name")} *</FieldLabel>
+          <FieldLabel htmlFor="name">{t("drugs.name")}</FieldLabel>
           <Input
             id="name"
             type="text"
@@ -167,7 +167,7 @@ export function DrugForm({ drug, onSubmit, isSubmitting = false }: DrugFormProps
       {/* receivedFrom */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="receivedFrom">{t("drugs.receivedFrom")} *</FieldLabel>
+          <FieldLabel htmlFor="receivedFrom">{t("drugs.receivedFrom")}</FieldLabel>
           <Input
             id="receivedFrom"
             type="text"
@@ -179,7 +179,7 @@ export function DrugForm({ drug, onSubmit, isSubmitting = false }: DrugFormProps
       {/* notes */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="notes">{t("drugs.notes")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("drugs.notes")}</FieldLabel>
           <Textarea id="notes" rows={3} {...register("notes")} />
         </Field>
       </FieldGroup>

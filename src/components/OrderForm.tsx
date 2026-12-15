@@ -76,7 +76,7 @@ export function OrderForm({
       {/* Row 1: contact */}
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="contactId">{t("orders.contact")} *</FieldLabel>
+          <FieldLabel htmlFor="contactId">{t("orders.contact")}</FieldLabel>
           <Controller
             name="contactId"
             control={control}
@@ -112,7 +112,7 @@ export function OrderForm({
       {/* Row 2: orderDate, shippingDate */}
       <FieldGroup className="flex-row mt-7">
         <Field>
-          <FieldLabel htmlFor="orderDate">{t("orders.orderDate")} *</FieldLabel>
+          <FieldLabel htmlFor="orderDate">{t("orders.orderDate")}</FieldLabel>
           <Input
             id="orderDate"
             type="date"
@@ -120,7 +120,7 @@ export function OrderForm({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="shippingDate">{t("orders.shippingDate")}</FieldLabel>
+          <FieldLabel htmlFor="shippingDate" optional>{t("orders.shippingDate")}</FieldLabel>
           <Input id="shippingDate" type="date" {...register("shippingDate")} />
         </Field>
       </FieldGroup>
@@ -128,7 +128,7 @@ export function OrderForm({
       {/* Row 3: notes */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="notes">{t("orders.notes")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("orders.notes")}</FieldLabel>
           <Textarea id="notes" rows={3} {...register("notes")} />
         </Field>
       </FieldGroup>
@@ -168,7 +168,7 @@ export function OrderForm({
               <div key={field.id} className="flex items-end gap-3">
                 <Field className="flex-1">
                   {index === 0 && (
-                    <FieldLabel>{t("orders.product")} *</FieldLabel>
+                    <FieldLabel>{t("orders.product")}</FieldLabel>
                   )}
                   <Controller
                     name={`items.${index}.productId`}
@@ -211,7 +211,7 @@ export function OrderForm({
                 </Field>
                 <Field className="w-24">
                   {index === 0 && (
-                    <FieldLabel>{t("orders.quantity")} *</FieldLabel>
+                    <FieldLabel>{t("orders.quantity")}</FieldLabel>
                   )}
                   <Input
                     type="number"
@@ -226,7 +226,7 @@ export function OrderForm({
                 </Field>
                 <Field className="w-28">
                   {index === 0 && (
-                    <FieldLabel>{t("orders.unitPrice")}</FieldLabel>
+                    <FieldLabel optional>{t("orders.unitPrice")}</FieldLabel>
                   )}
                   <Input
                     type="number"

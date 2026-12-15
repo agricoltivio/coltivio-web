@@ -70,7 +70,7 @@ function EditOrder() {
         {/* Shipping date */}
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="shippingDate">
+            <FieldLabel htmlFor="shippingDate" optional>
               {t("orders.shippingDate")}
             </FieldLabel>
             <Input id="shippingDate" type="date" {...register("shippingDate")} />
@@ -80,7 +80,7 @@ function EditOrder() {
         {/* Notes */}
         <FieldGroup className="mt-7">
           <Field>
-            <FieldLabel htmlFor="notes">{t("orders.notes")}</FieldLabel>
+            <FieldLabel htmlFor="notes" optional>{t("orders.notes")}</FieldLabel>
             <Textarea id="notes" rows={3} {...register("notes")} />
           </Field>
         </FieldGroup>

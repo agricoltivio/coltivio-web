@@ -69,7 +69,7 @@ export function ProductForm({
       {/* Row 1: name, category */}
       <FieldGroup className="flex-row">
         <Field className="flex-1">
-          <FieldLabel htmlFor="name">{t("products.name")} *</FieldLabel>
+          <FieldLabel htmlFor="name">{t("products.name")}</FieldLabel>
           <Input
             id="name"
             type="text"
@@ -77,7 +77,7 @@ export function ProductForm({
           />
         </Field>
         <Field className="max-w-48">
-          <FieldLabel htmlFor="category">{t("products.category")} *</FieldLabel>
+          <FieldLabel htmlFor="category">{t("products.category")}</FieldLabel>
           <Controller
             name="category"
             control={control}
@@ -104,7 +104,7 @@ export function ProductForm({
       <FieldGroup className="flex-row mt-7">
         <Field>
           <FieldLabel htmlFor="pricePerUnit">
-            {t("products.pricePerUnit")} *
+            {t("products.pricePerUnit")}
           </FieldLabel>
           <Input
             id="pricePerUnit"
@@ -117,7 +117,7 @@ export function ProductForm({
           />
         </Field>
         <Field className="max-w-32">
-          <FieldLabel htmlFor="unit">{t("products.unit")} *</FieldLabel>
+          <FieldLabel htmlFor="unit">{t("products.unit")}</FieldLabel>
           <Controller
             name="unit"
             control={control}
@@ -143,7 +143,7 @@ export function ProductForm({
       {/* Row 3: description */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="description">
+          <FieldLabel htmlFor="description" optional>
             {t("products.description")}
           </FieldLabel>
           <Textarea id="description" rows={3} {...register("description")} />

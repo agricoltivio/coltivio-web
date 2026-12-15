@@ -85,7 +85,7 @@ function CreateThread() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="title">
-              {t("treffpunkt.threadTitle")} *
+              {t("treffpunkt.threadTitle")}
             </FieldLabel>
             <Input id="title" {...register("title", { required: true })} />
           </Field>
@@ -116,7 +116,7 @@ function CreateThread() {
         </FieldGroup>
 
         <Field>
-          <FieldLabel>{t("treffpunkt.body")}</FieldLabel>
+          <FieldLabel optional>{t("treffpunkt.body")}</FieldLabel>
           <div className="border rounded-md overflow-hidden">
             <MarkdownEditor
               markdown={bodyMarkdown}

@@ -49,7 +49,8 @@ export function UsageCombobox({ value, onChange, label, hint }: {
 
   return (
     <div className="space-y-1.5">
-      <Label>{label ?? t("fieldCalendar.plots.usage")}</Label>
+      {/* The usage code is optional everywhere it is picked (plots, crops, rotations) */}
+      <Label optional>{label ?? t("fieldCalendar.plots.usage")}</Label>
       <div className="relative">
         {selected && !open ? (
           <div className="flex items-center gap-2 border rounded-md px-3 py-2 text-sm bg-background cursor-pointer" onClick={() => setOpen(true)}>

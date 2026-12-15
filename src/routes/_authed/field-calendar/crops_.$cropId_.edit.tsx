@@ -98,12 +98,12 @@ function EditCropPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("crops.name")} *</Label>
+          <Label htmlFor="name">{t("crops.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("crops.category")} *</Label>
+          <Label>{t("crops.category")}</Label>
           <Select
             value={watch("category")}
             onValueChange={(val) => setValue("category", val as CropCategory, { shouldDirty: true })}
@@ -122,12 +122,12 @@ function EditCropPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="variety">{t("crops.variety")}</Label>
+          <Label htmlFor="variety" optional>{t("crops.variety")}</Label>
           <Input id="variety" {...register("variety")} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("crops.family")}</Label>
+          <Label optional>{t("crops.family")}</Label>
           <Select
             value={watch("familyId") || "__none__"}
             onValueChange={(val) => setValue("familyId", val === "__none__" ? "" : val, { shouldDirty: true })}
@@ -154,12 +154,12 @@ function EditCropPage() {
         />
 
         <div className="space-y-1">
-          <Label htmlFor="waitingTimeInYears">{t("crops.waitingTimeInYears")}</Label>
+          <Label htmlFor="waitingTimeInYears" optional>{t("crops.waitingTimeInYears")}</Label>
           <Input id="waitingTimeInYears" type="number" min="0" {...register("waitingTimeInYears")} />
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="additionalNotes">{t("crops.additionalNotes")}</Label>
+          <Label htmlFor="additionalNotes" optional>{t("crops.additionalNotes")}</Label>
           <Textarea id="additionalNotes" {...register("additionalNotes")} />
         </div>
 

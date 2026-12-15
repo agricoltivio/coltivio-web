@@ -150,7 +150,7 @@ export function AnimalForm({
       <FieldGroup className="flex-row">
         {/* Name */}
         <Field>
-          <FieldLabel htmlFor="name">{t("animals.name")} *</FieldLabel>
+          <FieldLabel htmlFor="name">{t("animals.name")}</FieldLabel>
           <Input
             id="name"
             type="text"
@@ -160,7 +160,7 @@ export function AnimalForm({
 
         {/* Type */}
         <Field className="max-w-40">
-          <FieldLabel htmlFor="type">{t("animals.type")} *</FieldLabel>
+          <FieldLabel htmlFor="type">{t("animals.type")}</FieldLabel>
           <Controller
             name="type"
             control={control}
@@ -200,7 +200,7 @@ export function AnimalForm({
               <span>{t("animals.externalAnimalInfo")}</span>
             </div>
             <Field>
-              <FieldLabel htmlFor="originFarm">{t("animals.originFarmOptional")}</FieldLabel>
+              <FieldLabel htmlFor="originFarm" optional>{t("animals.originFarm")}</FieldLabel>
               <Input id="originFarm" type="text" {...register("originFarm")} />
             </Field>
           </>
@@ -208,7 +208,7 @@ export function AnimalForm({
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
         <Field className="max-w-40">
-          <FieldLabel htmlFor="sex">{t("animals.sex")} *</FieldLabel>
+          <FieldLabel htmlFor="sex">{t("animals.sex")}</FieldLabel>
           <Controller
             name="sex"
             control={control}
@@ -230,7 +230,7 @@ export function AnimalForm({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="earTagId">{t("animals.earTag")}</FieldLabel>
+          <FieldLabel htmlFor="earTagId" optional>{t("animals.earTag")}</FieldLabel>
           <Controller
             name="earTagId"
             control={control}
@@ -275,7 +275,7 @@ export function AnimalForm({
         {/* Usage, not for an animal of another farm */}
         {!external && (
         <Field className="max-w-40">
-          <FieldLabel htmlFor="usage">{t("animals.usage")} *</FieldLabel>
+          <FieldLabel htmlFor="usage">{t("animals.usage")}</FieldLabel>
           <Controller
             name="usage"
             control={control}
@@ -314,19 +314,19 @@ export function AnimalForm({
         </Field>
         )}
         <Field>
-          <FieldLabel htmlFor="color">{t("animals.colorOptional")}</FieldLabel>
+          <FieldLabel htmlFor="color" optional>{t("animals.color")}</FieldLabel>
           <Input id="color" type="text" {...register("color")} />
         </Field>
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
         <Field>
           <FieldLabel htmlFor="dateOfBirth">
-            {t("animals.dateOfBirth")} *
+            {t("animals.dateOfBirth")}
           </FieldLabel>
           <Input id="dateOfBirth" type="date" {...register("dateOfBirth")} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="dateOfDeath">
+          <FieldLabel htmlFor="dateOfDeath" optional>
             {t("animals.dateOfDeath")}
           </FieldLabel>
           <Input id="dateOfDeath" type="date" {...register("dateOfDeath")} />
@@ -335,7 +335,7 @@ export function AnimalForm({
         {/* Death Reason (only show if date of death is set) */}
         {dateOfDeath && (
           <Field>
-            <FieldLabel htmlFor="deathReason">
+            <FieldLabel htmlFor="deathReason" optional>
               {t("animals.deathReason")}
             </FieldLabel>
             <Controller
@@ -364,7 +364,7 @@ export function AnimalForm({
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
         <Field>
-          <FieldLabel htmlFor="motherId">{t("animals.mother")}</FieldLabel>
+          <FieldLabel htmlFor="motherId" optional>{t("animals.mother")}</FieldLabel>
           <Controller
             name="motherId"
             control={control}
@@ -409,7 +409,7 @@ export function AnimalForm({
 
         {/* Father */}
         <Field>
-          <FieldLabel htmlFor="fatherId">{t("animals.father")}</FieldLabel>
+          <FieldLabel htmlFor="fatherId" optional>{t("animals.father")}</FieldLabel>
           <Controller
             name="fatherId"
             control={control}
@@ -455,7 +455,7 @@ export function AnimalForm({
       </FieldGroup>
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="notes">{t("animals.notesOptional")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("animals.notes")}</FieldLabel>
           <Textarea id="notes" rows={4} {...register("notes")} />
         </Field>
       </FieldGroup>

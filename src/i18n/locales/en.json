@@ -1,5 +1,6 @@
 {
   "common": {
+    "optional": "optional",
     "discard": "Discard",
     "discardChangesTitle": "Discard changes?",
     "discardChangesMessage": "Your changes haven't been saved and will be lost.",
@@ -56,8 +57,7 @@
     "wizardStepOf": "Step {{current}} of {{total}}",
     "saveFailed": "That didn't work. Please try again.",
     "required": "Required",
-    "registrationNumber": "Registration number",
-    "registrationNumberOptional": "Registration number (optional)"
+    "registrationNumber": "Registration number"
   },
   "nav": {
     "groups": {
@@ -154,7 +154,6 @@
     "externalAnimalInfo": "External animals are mainly meant for the family tree, e.g. a breeding bull or the mother of a bought animal. They don't show up in treatments, herds or the other animal selections and don't count as part of your herd.",
     "showExternalAnimals": "Show external animals",
     "originFarm": "Farm of origin",
-    "originFarmOptional": "Farm of origin (optional)",
     "fatherEarTagNumber": "Father Ear Tag No.",
     "children": "Children",
     "showDeceased": "Show deceased",
@@ -268,8 +267,6 @@
     "importPreviewError": "Failed to load preview. Check the file and try again.",
     "importCommitError": "Import failed. Please try again.",
     "importStatus": "Status",
-    "colorOptional": "Color (optional)",
-    "notesOptional": "Notes (optional)",
     "removeOffspringConfirm": "{{child}} will no longer be recorded as offspring of {{parent}}. The animal itself is kept.",
     "addOffspringFailed": "The offspring couldn't be added."
   },
@@ -828,7 +825,6 @@
     "repeatNone": "None",
     "weekdays": "Weekdays",
     "weekdaysRequired": "Select at least one weekday.",
-    "untilOptional": "Repeat until",
     "endBeforeStart": "The date can't be before the start date.",
     "changesApplyFrom": "Changes apply from",
     "changesSummary": "{{added}} added, {{removed}} removed. From which date does this apply?",
@@ -844,7 +840,8 @@
     },
     "errors": {
       "outdoor_schedule_overlap": "The outdoor schedule overlaps another schedule of this herd."
-    }
+    },
+    "until": "Repeat until"
   },
   "turnoutJournal": {
     "title": "Turnout journal",
@@ -1325,7 +1322,6 @@
         "seeds": "seeds",
         "plants": "plants"
       },
-      "seedOptional": "Seed (optional)",
       "cropFromSeed": "The crop is taken from the seed.",
       "amountInvalid": "Amount must be greater than 0"
     },
@@ -1547,14 +1543,13 @@
     "quantityKindPermanent": "Can't be changed later.",
     "quantityKindLockedHint": "How the amount is measured can't be changed so amounts stay summable. Create a new seed instead.",
     "defaultValuesDescription": "Prefilled when recording a new sowing with this seed and can be adjusted there.",
-    "defaultAmountOptional": "Default amount (optional)",
     "defaultUnit": "Default unit",
     "defaultRate": "Default seed rate",
     "description": "Description",
     "selectCrop": "Select crop",
-    "descriptionOptional": "Description (optional)",
-    "defaultValuesOptional": "Default values (optional)",
-    "deleteFailed": "The seed couldn't be deleted. It may still be in use."
+    "deleteFailed": "The seed couldn't be deleted. It may still be in use.",
+    "defaultValues": "Default values",
+    "defaultAmount": "Default amount"
   },
   "wiki": {
     "title": "Wiki",
@@ -1958,7 +1953,7 @@
     "exportFailed": "The export failed.",
     "precipitation": {
       "amount": "Amount (mm)",
-      "note": "Note (optional)",
+      "note": "Note",
       "date": "Date",
       "chartTitle": "Precipitation per month",
       "total": "Total",
@@ -2073,7 +2068,6 @@
       "fecal_egg_count": "Fecal egg count"
     },
     "recheckLockedInfo": "Method and animals are taken from the base check. Animals that died are left out.",
-    "previousCheckOptional": "Re-check of (optional)",
     "nAnimals": "{{count}} animals",
     "famachaScores": "FAMACHA scores",
     "famachaScoresInfo": "1 = red (healthy) to 5 = white (severely anaemic). Tap again to clear.",
@@ -2083,8 +2077,7 @@
       "individual": "Individual samples"
     },
     "labName": "Lab",
-    "labNameOptional": "Lab (optional)",
-    "sampleLabel": "Sample label (optional)",
+    "sampleLabel": "Sample label",
     "individualInfo": "One result per animal. Not every animal needs a result.",
     "parasiteTypes": {
       "strongyles": "GI worms",
@@ -2107,7 +2100,6 @@
     },
     "addParasite": "Add parasite",
     "pooledSample": "Pooled sample ({{count}} animals)",
-    "treatmentOptional": "Treatment (optional)",
     "createFollowUpTask": "Create task for re-check",
     "recheckOf": "Re-check of {{date}}",
     "treatment": "Treatment",
@@ -2138,7 +2130,6 @@
     "parasiteType": "Parasite",
     "duplicateParasiteType": "Each parasite may only appear once per sample",
     "name": "Name",
-    "nameOptional": "Name (optional)",
     "mixedAnimalTypes": "A check can only contain animals of one animal type.",
     "averagePerCheck": "Ø per check",
     "averageGradePerCheck": "Ø grade per check",
@@ -2164,7 +2155,8 @@
     "max": "max",
     "nAnimals_one": "{{count}} animal",
     "nSamples_one": "{{count}} sample",
-    "nSamples": "{{count}} samples"
+    "nSamples": "{{count}} samples",
+    "previousCheck": "Re-check of"
   },
   "animalPicker": {
     "title": "Select animals",
@@ -2195,7 +2187,7 @@
     "heatDate": "{{heat}} on",
     "mated": "Mated",
     "sire": "Sire",
-    "sireExternal": "Other sire (name)",
+    "sireExternal": "Other sire",
     "expectedBirth": "Expected birth",
     "event": "Event",
     "calendarTitle": "Breeding calendar",
@@ -2216,9 +2208,6 @@
     },
     "amount": "Amount",
     "conceptionFailed": "Did not conceive",
-    "sireOptional": "Sire (optional)",
-    "sireExternalOptional": "Other sire (optional)",
-    "notesOptional": "Notes (optional)",
     "saveFailed": "Saving failed",
     "settingsTitle": "Settings",
     "gestationDaysInvalid": "The gestation length must be between 1 and 500 days.",

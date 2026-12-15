@@ -733,7 +733,7 @@ function CreateCropProtectionApplication() {
             </dl>
 
             <div className="space-y-1">
-              <Label>{t("fieldCalendar.tillages.notes")}</Label>
+              <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
               <Textarea {...register("additionalNotes")} rows={3} />
             </div>
           </div>
@@ -831,11 +831,11 @@ function CreateCropProtectionApplication() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">
-              <Label>{t("cropProtectionProducts.name")} *</Label>
+              <Label>{t("cropProtectionProducts.name")}</Label>
               <Input {...productForm.register("name", { required: true })} />
             </div>
             <div className="space-y-1">
-              <Label>{t("cropProtectionProducts.unit")} *</Label>
+              <Label>{t("cropProtectionProducts.unit")}</Label>
               <Select
                 value={productForm.watch("unit")}
                 onValueChange={(v) =>
@@ -855,7 +855,7 @@ function CreateCropProtectionApplication() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("cropProtectionProducts.description")}</Label>
+              <Label optional>{t("cropProtectionProducts.description")}</Label>
               <Textarea {...productForm.register("description")} />
             </div>
           </div>
