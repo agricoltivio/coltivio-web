@@ -3332,6 +3332,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/wiki/attachments/signedUrl": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachmentsSignedUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachments"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1WikiAttachmentsPending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1WikiAttachmentsPending"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/byId/{attachmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1WikiAttachmentsByIdAttachmentId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/byId/{attachmentId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachmentsByIdAttachmentIdApprove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/byId/{attachmentId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachmentsByIdAttachmentIdReject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/wiki/categories": {
         parameters: {
             query?: never;
@@ -4036,7 +4132,7 @@ export interface components {
         GetV1JournalNegativeResponse: {
             error: string;
             /** @enum {string} */
-            code?: "invalid_geometry" | "sowing_unit_mismatch" | "seed_not_found" | "sowing_crop_mismatch" | "sowing_crop_required" | "crop_not_found" | "plot_not_found" | "seed_default_amount_without_unit" | "ear_tag_range_conflict" | "invalid_ear_tag_range" | "ear_tag_assigned" | "ear_tag_number_taken" | "invalid_sire" | "invalid_parent" | "invalid_date_range" | "crop_rotation_overlap" | "crop_rotation_recurrence_overlap" | "outdoor_schedule_overlap" | "outdoor_schedule_override_overlap" | "invalid_image" | "invalid_image_reference" | "too_many_pending_images" | "invalid_reference" | "farm_location_missing" | "unknown_weather_station" | "imported_value";
+            code?: "invalid_geometry" | "sowing_unit_mismatch" | "seed_not_found" | "sowing_crop_mismatch" | "sowing_crop_required" | "crop_not_found" | "plot_not_found" | "seed_default_amount_without_unit" | "ear_tag_range_conflict" | "invalid_ear_tag_range" | "ear_tag_assigned" | "ear_tag_number_taken" | "invalid_sire" | "invalid_parent" | "invalid_date_range" | "crop_rotation_overlap" | "crop_rotation_recurrence_overlap" | "invalid_attachment" | "too_many_attachments" | "wiki_entry_of_other_farm" | "outdoor_schedule_overlap" | "outdoor_schedule_override_overlap" | "invalid_image" | "invalid_image_reference" | "too_many_pending_images" | "invalid_reference" | "farm_location_missing" | "unknown_weather_station" | "imported_value";
         };
         GetV1PrecipitationPositiveResponse: {
             data: {
@@ -14583,6 +14679,19 @@ export interface components {
                         uploadedBy: string | null;
                         createdAt: string | unknown;
                     }[];
+                    attachments: {
+                        id: string;
+                        entryId: string;
+                        storagePath: string;
+                        url: string;
+                        fileName: string;
+                        contentType: string;
+                        sizeBytes: number;
+                        /** @enum {string} */
+                        status: "pending" | "approved";
+                        uploadedBy: string | null;
+                        createdAt: string | unknown;
+                    }[];
                     tags: {
                         id: string;
                         entryId: string;
@@ -14659,6 +14768,19 @@ export interface components {
                     entryId: string;
                     storagePath: string;
                     altText: string | null;
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                }[];
+                attachments: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
                     uploadedBy: string | null;
                     createdAt: string | unknown;
                 }[];
@@ -14749,6 +14871,19 @@ export interface components {
                         entryId: string;
                         storagePath: string;
                         altText: string | null;
+                        uploadedBy: string | null;
+                        createdAt: string | unknown;
+                    }[];
+                    attachments: {
+                        id: string;
+                        entryId: string;
+                        storagePath: string;
+                        url: string;
+                        fileName: string;
+                        contentType: string;
+                        sizeBytes: number;
+                        /** @enum {string} */
+                        status: "pending" | "approved";
                         uploadedBy: string | null;
                         createdAt: string | unknown;
                     }[];
@@ -14940,6 +15075,19 @@ export interface components {
                     uploadedBy: string | null;
                     createdAt: string | unknown;
                 }[];
+                attachments: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                }[];
                 tags: {
                     id: string;
                     entryId: string;
@@ -15014,6 +15162,19 @@ export interface components {
                     entryId: string;
                     storagePath: string;
                     altText: string | null;
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                }[];
+                attachments: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
                     uploadedBy: string | null;
                     createdAt: string | unknown;
                 }[];
@@ -15144,6 +15305,75 @@ export interface components {
         DeleteV1WikiImagesByIdImageIdPositiveResponse: {
             data: Record<string, never>;
         };
+        PostV1WikiAttachmentsSignedUrlPositiveResponse: {
+            data: {
+                signedUrl: string;
+                path: string;
+            };
+        };
+        PostV1WikiAttachmentsSignedUrlRequestBody: {
+            /** Format: uuid */
+            entryId: string;
+            fileName: string;
+        };
+        PostV1WikiAttachmentsPositiveResponse: {
+            data: {
+                id: string;
+                entryId: string;
+                storagePath: string;
+                url: string;
+                fileName: string;
+                contentType: string;
+                sizeBytes: number;
+                /** @enum {string} */
+                status: "pending" | "approved";
+                uploadedBy: string | null;
+                createdAt: string | unknown;
+            };
+        };
+        PostV1WikiAttachmentsRequestBody: {
+            /** Format: uuid */
+            entryId: string;
+            storagePath: string;
+            fileName: string;
+        };
+        GetV1WikiAttachmentsPendingPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                    entry: {
+                        id: string;
+                        translations: {
+                            /** @enum {string} */
+                            locale: "de" | "en" | "it" | "fr";
+                            title: string;
+                        }[];
+                    };
+                }[];
+                count: number;
+            };
+        };
+        DeleteV1WikiAttachmentsByIdAttachmentIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1WikiAttachmentsByIdAttachmentIdApprovePositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1WikiAttachmentsByIdAttachmentIdApproveRequestBody: Record<string, never>;
+        PostV1WikiAttachmentsByIdAttachmentIdRejectPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1WikiAttachmentsByIdAttachmentIdRejectRequestBody: Record<string, never>;
         GetV1WikiCategoriesPositiveResponse: {
             data: {
                 result: {
@@ -15249,6 +15479,19 @@ export interface components {
                             uploadedBy: string | null;
                             createdAt: string | unknown;
                         }[];
+                        attachments: {
+                            id: string;
+                            entryId: string;
+                            storagePath: string;
+                            url: string;
+                            fileName: string;
+                            contentType: string;
+                            sizeBytes: number;
+                            /** @enum {string} */
+                            status: "pending" | "approved";
+                            uploadedBy: string | null;
+                            createdAt: string | unknown;
+                        }[];
                         tags: {
                             id: string;
                             entryId: string;
@@ -15346,6 +15589,19 @@ export interface components {
                         entryId: string;
                         storagePath: string;
                         altText: string | null;
+                        uploadedBy: string | null;
+                        createdAt: string | unknown;
+                    }[];
+                    attachments: {
+                        id: string;
+                        entryId: string;
+                        storagePath: string;
+                        url: string;
+                        fileName: string;
+                        contentType: string;
+                        sizeBytes: number;
+                        /** @enum {string} */
+                        status: "pending" | "approved";
                         uploadedBy: string | null;
                         createdAt: string | unknown;
                     }[];
@@ -31397,6 +31653,234 @@ export interface operations {
                 };
             };
             /** @description DELETE /v1/wiki/images/byId/:imageId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachmentsSignedUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments/signedUrl Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsSignedUrlRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments/signedUrl Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsSignedUrlPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments/signedUrl Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    GetV1WikiAttachmentsPending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/wiki/attachments/pending Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1WikiAttachmentsPendingPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/wiki/attachments/pending Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1WikiAttachmentsPending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/wiki/attachments/pending Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/wiki/attachments/pending Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DeleteV1WikiAttachmentsByIdAttachmentId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/wiki/attachments/byId/:attachmentId Parameter */
+                attachmentId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/wiki/attachments/byId/:attachmentId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1WikiAttachmentsByIdAttachmentIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/wiki/attachments/byId/:attachmentId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachmentsByIdAttachmentIdApprove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Parameter */
+                attachmentId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdApproveRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdApprovePositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachmentsByIdAttachmentIdReject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Parameter */
+                attachmentId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdRejectRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdRejectPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Negative response */
             400: {
                 headers: {
                     [name: string]: unknown;

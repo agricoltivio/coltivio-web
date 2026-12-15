@@ -1623,7 +1623,22 @@
     "comments": "Comments",
     "addComment": "Send",
     "noComments": "No comments yet",
-    "commentBody": "Write a comment…"
+    "commentBody": "Write a comment…",
+    "attachments": "Attachments",
+    "addAttachment": "Add attachment",
+    "attachmentHint": "Images or PDF, max. 10 MB",
+    "attachmentPending": "Awaiting approval",
+    "attachmentTooLarge": "The file is too large (max. 10 MB).",
+    "attachmentInvalid": "Only images (JPEG, PNG, WebP, HEIC) and PDFs up to 10 MB can be attached.",
+    "attachmentTooMany": "An entry can have at most 20 attachments.",
+    "attachmentUploadFailed": "The attachment could not be uploaded.",
+    "attachmentDeleteFailed": "The attachment could not be deleted.",
+    "attachmentDecisionFailed": "The decision could not be saved.",
+    "attachmentsNeedReview": "New attachments are visible to others once they have been reviewed.",
+    "pendingAttachments": "Review attachments",
+    "noPendingAttachments": "No attachments are waiting for approval.",
+    "approveAttachment": "Approve",
+    "rejectAttachment": "Reject"
   },
   "cropProtectionProducts": {
     "title": "Crop protection products",

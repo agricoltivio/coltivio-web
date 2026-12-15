@@ -45,6 +45,8 @@ import {
 import { apiClient } from "@/api/client";
 import type { WikiEntry, WikiCategory, WikiTag } from "@/api/types";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
+import { WikiAttachmentsEditor } from "./WikiAttachmentsEditor";
+import type { WikiAttachment } from "./WikiAttachments";
 
 const LOCALES = ["de", "en", "it", "fr"] as const;
 type Locale = (typeof LOCALES)[number];
@@ -88,8 +90,12 @@ export function WikiEntryForm({
     return { locale, title: existing?.title ?? "", body: existing?.body ?? "" };
   });
 
-  // Use the existing entry ID or pre-generate one so images can be uploaded before save
-  const entryId = entry?.id ?? crypto.randomUUID();
+  // Use the existing entry ID or pre-generate one so images and attachments can be uploaded before save.
+  // In state, so every render (and so every upload) uses the same id as the saved entry.
+  const [entryId] = useState(() => entry?.id ?? crypto.randomUUID());
+  const [attachments, setAttachments] = useState<WikiAttachment[]>(
+    entry?.attachments ?? [],
+  );
 
   const {
     register,
@@ -360,6 +366,13 @@ export function WikiEntryForm({
           ))}
         </Tabs>
       </div>
+
+      {/* Shared by all languages, saved right away */}
+      <WikiAttachmentsEditor
+        entryId={entryId}
+        attachments={attachments}
+        onChange={setAttachments}
+      />
 
       <div className="flex justify-end gap-3 pt-2">
         <Button type="submit" disabled={isSubmitting}>

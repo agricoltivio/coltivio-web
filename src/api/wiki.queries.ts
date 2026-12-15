@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { apiClient } from "./client";
+import { ApiError } from "./apiError";
 
 type WikiLocale = "de" | "en" | "it" | "fr";
 
@@ -121,3 +122,55 @@ export const wikiEntryByIdQueryOptions = (entryId: string) =>
       return response.data.data;
     },
   });
+
+/** Upload an attachment (image or PDF): get signed URL → PUT → register. The API checks type and size. */
+export async function uploadWikiAttachment(entryId: string, file: File) {
+  const signedUrlRes = await apiClient.POST("/v1/wiki/attachments/signedUrl", {
+    body: { entryId, fileName: file.name },
+  });
+  if (signedUrlRes.error) throw new ApiError("Failed to get signed URL", signedUrlRes.error.code);
+  const { signedUrl, path } = signedUrlRes.data.data;
+  const putRes = await fetch(signedUrl, {
+    method: "PUT",
+    body: file,
+    headers: { "Content-Type": file.type },
+  });
+  if (!putRes.ok) throw new Error("Failed to upload attachment");
+  const registerRes = await apiClient.POST("/v1/wiki/attachments", {
+    body: { entryId, storagePath: path, fileName: file.name },
+  });
+  if (registerRes.error) throw new ApiError("Failed to register attachment", registerRes.error.code);
+  return registerRes.data.data;
+}
+
+export async function deleteWikiAttachment(attachmentId: string) {
+  const response = await apiClient.DELETE("/v1/wiki/attachments/byId/{attachmentId}", {
+    params: { path: { attachmentId } },
+  });
+  if (response.error) throw new ApiError("Failed to delete attachment", response.error.code);
+}
+
+/** Attachments added to public entries that wait for a moderator */
+export const wikiPendingAttachmentsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["wiki", "pendingAttachments"],
+    queryFn: async () => {
+      const response = await apiClient.GET("/v1/wiki/attachments/pending");
+      if (response.error) throw new Error("Failed to fetch pending attachments");
+      return response.data.data;
+    },
+  });
+
+export async function approveWikiAttachment(attachmentId: string) {
+  const response = await apiClient.POST("/v1/wiki/attachments/byId/{attachmentId}/approve", {
+    params: { path: { attachmentId } },
+  });
+  if (response.error) throw new Error("Failed to approve attachment");
+}
+
+export async function rejectWikiAttachment(attachmentId: string) {
+  const response = await apiClient.POST("/v1/wiki/attachments/byId/{attachmentId}/reject", {
+    params: { path: { attachmentId } },
+  });
+  if (response.error) throw new Error("Failed to reject attachment");
+}
