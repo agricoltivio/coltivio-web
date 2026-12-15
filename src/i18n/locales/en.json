@@ -1633,6 +1633,7 @@
     "attachmentTooMany": "An entry can have at most 20 attachments.",
     "attachmentUploadFailed": "The attachment could not be uploaded.",
     "attachmentDeleteFailed": "The attachment could not be deleted.",
+    "attachmentDecisionFailed": "The decision could not be saved.",
     "attachmentsNeedReview": "New attachments are visible to others once they have been reviewed.",
     "pendingAttachments": "Review attachments",
     "noPendingAttachments": "No attachments are waiting for approval.",

@@ -31,7 +31,8 @@ function PendingAttachments() {
   const decideMutation = useMutation({
     mutationFn: ({ attachmentId, approve }: { attachmentId: string; approve: boolean }) =>
       approve ? approveWikiAttachment(attachmentId) : rejectWikiAttachment(attachmentId),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["wiki"] }),
+    // Refetch either way: on a failure the attachment may have been decided by another moderator meanwhile
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["wiki"] }),
   });
 
   return (
@@ -40,6 +41,9 @@ function PendingAttachments() {
       showBackButton
       backTo={() => navigate({ to: "/wiki/admin" })}
     >
+      {decideMutation.isError && (
+        <p className="mb-3 text-sm text-destructive">{t("wiki.attachmentDecisionFailed")}</p>
+      )}
       {items.length === 0 ? (
         <p className="text-muted-foreground">{t("wiki.noPendingAttachments")}</p>
       ) : (

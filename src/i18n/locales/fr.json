@@ -1633,6 +1633,7 @@
     "attachmentTooMany": "Une entrée peut avoir au maximum 20 pièces jointes.",
     "attachmentUploadFailed": "La pièce jointe n'a pas pu être téléversée.",
     "attachmentDeleteFailed": "La pièce jointe n'a pas pu être supprimée.",
+    "attachmentDecisionFailed": "La décision n'a pas pu être enregistrée.",
     "attachmentsNeedReview": "Les nouvelles pièces jointes sont visibles par les autres une fois vérifiées.",
     "pendingAttachments": "Vérifier les pièces jointes",
     "noPendingAttachments": "Aucune pièce jointe en attente de validation.",

@@ -45,11 +45,16 @@ export function WikiAttachmentsEditor({
     setError(null);
     setIsUploading(true);
     let current = attachments;
+    const selectedFiles = Array.from(files);
+    const filesToUpload = selectedFiles.slice(
+      0,
+      MAX_ATTACHMENTS - current.length,
+    );
+    // More selected than still fit: upload the first ones and say why the rest was skipped
+    if (filesToUpload.length < selectedFiles.length)
+      setError(t("wiki.attachmentTooMany"));
     try {
-      for (const file of Array.from(files).slice(
-        0,
-        MAX_ATTACHMENTS - current.length,
-      )) {
+      for (const file of filesToUpload) {
         const isPdf =
           file.type === "application/pdf" ||
           file.name.toLowerCase().endsWith(".pdf");
@@ -63,11 +68,11 @@ export function WikiAttachmentsEditor({
         current = [...current, attachment];
         onChange(current);
       }
-      // The entry page and lists show the attachments too
-      queryClient.invalidateQueries({ queryKey: ["wiki"] });
     } catch (caught) {
       setError(errorMessage(caught, "wiki.attachmentUploadFailed"));
     } finally {
+      // Also after a failure: the files uploaded before it are stored. The entry page and lists show them too.
+      queryClient.invalidateQueries({ queryKey: ["wiki"] });
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
     }

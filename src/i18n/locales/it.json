@@ -1633,6 +1633,7 @@
     "attachmentTooMany": "Una voce può avere al massimo 20 allegati.",
     "attachmentUploadFailed": "Non è stato possibile caricare l'allegato.",
     "attachmentDeleteFailed": "Non è stato possibile eliminare l'allegato.",
+    "attachmentDecisionFailed": "Non è stato possibile salvare la decisione.",
     "attachmentsNeedReview": "I nuovi allegati sono visibili agli altri dopo la verifica.",
     "pendingAttachments": "Verifica allegati",
     "noPendingAttachments": "Nessun allegato in attesa di approvazione.",

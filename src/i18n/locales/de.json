@@ -1633,6 +1633,7 @@
     "attachmentTooMany": "Ein Eintrag kann höchstens 20 Anhänge haben.",
     "attachmentUploadFailed": "Der Anhang konnte nicht hochgeladen werden.",
     "attachmentDeleteFailed": "Der Anhang konnte nicht gelöscht werden.",
+    "attachmentDecisionFailed": "Die Entscheidung konnte nicht gespeichert werden.",
     "attachmentsNeedReview": "Neue Anhänge sind für andere sichtbar, sobald sie geprüft wurden.",
     "pendingAttachments": "Anhänge prüfen",
     "noPendingAttachments": "Keine Anhänge warten auf Freigabe.",
