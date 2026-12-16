@@ -1326,7 +1326,7 @@
       "cropFromSeed": "The crop is taken from the seed.",
       "amountInvalid": "Amount must be greater than 0",
       "adjustCropRotation": "Adjust crop rotation",
-      "adjustCropRotationHint": "After saving, the crop rotation plan opens: {{crop}} from the sowing date, the previous crop ends the day before."
+      "adjustCropRotationHint": "After saving, the crop rotation plan opens: {{crop}} from the sowing date, the previous crop ends the day before (also if it repeats)."
     },
     "tillages": {
       "title": "Tillages",

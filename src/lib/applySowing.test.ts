@@ -178,4 +178,33 @@ describe("applySowingToRotations", () => {
       { cropId: "wheat", from: "2026-03-30", to: "2026-12-31", until: undefined },
     ]);
   });
+  test("no overlap between the returned entries after a leap year base", () => {
+    for (const [from, to, sowingDate] of [
+      ["2024-01-01", "2024-12-31", "2026-05-01"],
+      ["2024-01-01", "2024-12-31", "2027-05-01"],
+      ["2023-03-01", "2024-02-29", "2026-05-01"],
+    ]) {
+      const entries =
+        applySowingToRotations([rotation("a", "meadow", from, to, { interval: 1 })], sowing(sowingDate), createEntryId) ?? [];
+      // each entry's occurrences up to 2035, compared by calendar day
+      const ranges = entries.flatMap((entry) => {
+        const durationMs = entry.toDate.getTime() - entry.fromDate.getTime();
+        const result: { from: string; to: string }[] = [];
+        for (let year = 0; year < 15; year++) {
+          if (!entry.recurrence && year > 0) break;
+          const start = new Date(entry.fromDate);
+          start.setFullYear(start.getFullYear() + year * (entry.recurrence?.interval ?? 1));
+          if (entry.recurrence?.until && start > entry.recurrence.until) break;
+          result.push({ from: iso(start), to: iso(new Date(start.getTime() + durationMs)) });
+        }
+        return result.map((range) => ({ ...range, entryId: entry.entryId }));
+      });
+      for (const range of ranges) {
+        for (const other of ranges) {
+          if (other.entryId === range.entryId) continue;
+          expect(range.from <= other.to && other.from <= range.to).toBe(false);
+        }
+      }
+    }
+  });
 });

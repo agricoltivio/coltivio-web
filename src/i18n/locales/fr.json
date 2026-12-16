@@ -1326,7 +1326,7 @@
       "cropFromSeed": "La culture est reprise de la semence.",
       "amountInvalid": "La quantité doit être supérieure à 0",
       "adjustCropRotation": "Adapter la rotation des cultures",
-      "adjustCropRotationHint": "Après l'enregistrement, la planification de la rotation s'ouvre : {{crop}} dès la date de semis, la culture précédente se termine la veille."
+      "adjustCropRotationHint": "Après l'enregistrement, la planification de la rotation s'ouvre : {{crop}} dès la date de semis, la culture précédente se termine la veille (même si elle se répète)."
     },
     "tillages": {
       "title": "Travail du sol",
