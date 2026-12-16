@@ -1235,7 +1235,15 @@
       "unappliedDrawing": "The drawing hasn't been applied yet. Apply or cancel it first.",
       "drawSelfCrossing": "The edges of the drawing must not cross.",
       "usageFromCropRotation": "Derived from the current crop rotation",
-      "usageCreatesRotation": "Adds a crop rotation for this year with the matching crop."
+      "usageNone": "No usage code yet. It comes from the crop of the current crop rotation.",
+      "rotation": {
+        "title": "Crop rotation",
+        "hint": "Optional: add a crop rotation for the new plot right away. It also sets the usage code.",
+        "create": "Add crop rotation",
+        "from": "From",
+        "to": "To",
+        "repeatYearly": "Repeat every year"
+      }
     },
     "cropRotations": {
       "title": "Crop rotations",

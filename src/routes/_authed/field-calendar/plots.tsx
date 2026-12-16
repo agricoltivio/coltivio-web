@@ -1,8 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import * as turf from "@turf/turf";
 import Fuse from "fuse.js";
-import { Archive, ChevronDown, ChevronRight, Home, Layers, List, Trash2, X } from "lucide-react";
+import { Archive, ChevronDown, ChevronRight, Home, Layers, List, Plus, Trash2, X } from "lucide-react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import * as maplibregl from "maplibre-gl";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -21,7 +21,10 @@ import {
 } from "@/api/plots.queries";
 import type { MergePlotsBody, SplitPlotBody } from "@/api/plots.queries";
 import { ApiError } from "@/api/apiError";
-import type { Meadow, Plot } from "@/api/types";
+import { CROP_CATEGORIES } from "@/api/types";
+import type { CropCategory, Meadow, Plot } from "@/api/types";
+import { apiClient } from "@/api/client";
+import { cropsQueryOptions } from "@/api/crops.queries";
 import {
   meadowsQueryOptions,
   useUpdateMeadowMutation,
@@ -1954,13 +1957,18 @@ function PlotDetailPanel({
               <div>{plot.localId}</div>
             </div>
           )}
-          {plot.usage != null && (
+          {/* Always shown: without a code the hint explains where it comes from */}
+          <div className="col-span-2">
+            <div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.usage")}</div>
             <div>
-              <div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.usage")}</div>
-              <div>{t(`fieldCalendar.plots.usageCodes.${plot.usage}`, { defaultValue: String(plot.usage) })} ({plot.usage})</div>
-              <div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.usageFromCropRotation")}</div>
+              {plot.usage != null
+                ? `${t(`fieldCalendar.plots.usageCodes.${plot.usage}`, { defaultValue: String(plot.usage) })} (${plot.usage})`
+                : "–"}
             </div>
-          )}
+            <div className="text-xs text-muted-foreground">
+              {plot.usage != null ? t("fieldCalendar.plots.usageFromCropRotation") : t("fieldCalendar.plots.usageNone")}
+            </div>
+          </div>
           {plot.cuttingDate && (
             <div>
               <div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.cuttingDate")}</div>
@@ -2320,17 +2328,58 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
   open: boolean; drawnVertices: [number, number][]; area: number; onClose: () => void; onSuccess: () => void;
 }) {
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
   const createMutation = useCreatePlotMutation();
+  const cropsQuery = useQuery(cropsQueryOptions());
+  const crops = cropsQuery.data?.result ?? [];
   const [name, setName] = useState("");
   const [localId, setLocalId] = useState("");
-  // "" = no usage code; a code gives the new plot a current-year crop rotation with the matching crop
-  const [usage, setUsage] = useState<string>("");
   const [cuttingDate, setCuttingDate] = useState("");
   const [notes, setNotes] = useState("");
 
+  // Crop rotation created together with the plot. Defaults: this year, repeating every year.
+  const currentYear = new Date().getFullYear();
+  const [cropId, setCropId] = useState("");
+  const [createRotation, setCreateRotation] = useState(false);
+  const [fromDate, setFromDate] = useState(`${currentYear}-01-01`);
+  const [toDate, setToDate] = useState(`${currentYear}-12-31`);
+  const [repeatYearly, setRepeatYearly] = useState(true);
+  // "" = no usage code
+  const [rotationUsage, setRotationUsage] = useState("");
+  const [newCropOpen, setNewCropOpen] = useState(false);
+  const [newCropName, setNewCropName] = useState("");
+  const [newCropCategory, setNewCropCategory] = useState<CropCategory>("grass");
+
   useEffect(() => {
-    if (open) { setName(""); setLocalId(""); setUsage(""); setCuttingDate(""); setNotes(""); createMutation.reset(); }
+    if (open) {
+      setName(""); setLocalId(""); setCuttingDate(""); setNotes(""); createMutation.reset();
+      setCropId(""); setCreateRotation(false); setFromDate(`${currentYear}-01-01`); setToDate(`${currentYear}-12-31`);
+      setRepeatYearly(true); setRotationUsage("");
+    }
   }, [open]);
+
+  // Picking a crop turns the rotation on and preselects the crop's default usage code
+  function selectCrop(selectedCropId: string, cropUsage: number | null | undefined) {
+    setCropId(selectedCropId);
+    setCreateRotation(true);
+    setRotationUsage(cropUsage != null ? String(cropUsage) : "");
+  }
+
+  const createCropMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiClient.POST("/v1/crops", { body: { name: newCropName.trim(), category: newCropCategory } });
+      if (response.error) throw new Error("Failed to create crop");
+      return response.data.data;
+    },
+    onSuccess: (newCrop) => {
+      void queryClient.invalidateQueries({ queryKey: cropsQueryOptions().queryKey });
+      selectCrop(newCrop.id, newCrop.usage);
+      setNewCropOpen(false);
+      setNewCropName("");
+    },
+  });
+
+  const rotationIncomplete = createRotation && (!cropId || !fromDate || !toDate || toDate < fromDate);
 
   function handleSubmit() {
     const ring = [...drawnVertices, drawnVertices[0]];
@@ -2341,9 +2390,18 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
         geometry,
         size: Math.round(area),
         localId: localId.trim() || undefined,
-        usage: usage ? Number(usage) : undefined,
         cuttingDate: cuttingDate ? cuttingDate : null,
         additionalNotes: notes.trim() || undefined,
+        cropRotation: createRotation
+          ? {
+              cropId,
+              fromDate,
+              toDate,
+              // sent explicitly, also "none": the field starts with the crop's default
+              usage: rotationUsage ? Number(rotationUsage) : null,
+              recurrence: repeatYearly ? { interval: 1 } : undefined,
+            }
+          : undefined,
       },
       { onSuccess },
     );
@@ -2351,27 +2409,108 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader><DialogTitle>{t("fieldCalendar.plots.create.dialog.title")}</DialogTitle></DialogHeader>
         <div className="min-w-0 space-y-4 py-2">
           <div className="space-y-1.5"><Label>{t("fieldCalendar.plots.create.dialog.name")}</Label><Input value={name} onChange={(e) => setName(e.target.value)} autoFocus /></div>
           <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
-          <UsageCombobox value={usage} onChange={setUsage} hint={t("fieldCalendar.plots.usageCreatesRotation")} />
           <div className="space-y-1.5">
             <Label optional>{t("fieldCalendar.plots.cuttingDate")}</Label>
             <Input type="date" value={cuttingDate} onChange={(e) => setCuttingDate(e.target.value)} />
           </div>
           <div><div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.size")}</div><div className="font-medium">{(area / 100).toFixed(2)} a</div></div>
           <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.additionalNotes")}</Label><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
+
+          {/* Crop rotation in its own box: separate from the plot's own fields */}
+          <div className="space-y-3 rounded-lg border bg-muted/40 p-3">
+            <div>
+              <div className="font-medium">{t("fieldCalendar.plots.rotation.title")}</div>
+              <p className="text-xs text-muted-foreground">{t("fieldCalendar.plots.rotation.hint")}</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label>{t("fieldCalendar.cropRotations.crop")}</Label>
+              <div className="flex gap-1">
+                <div className="min-w-0 flex-1">
+                  <Select
+                    value={cropId}
+                    onValueChange={(value) => {
+                      if (value) selectCrop(value, crops.find((crop) => crop.id === value)?.usage);
+                    }}
+                  >
+                    <SelectTrigger className="w-full"><SelectValue placeholder={t("fieldCalendar.cropRotations.selectCrop")} /></SelectTrigger>
+                    <SelectContent>
+                      {crops.map((crop) => <SelectItem key={crop.id} value={crop.id}>{crop.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button type="button" variant="outline" size="icon" aria-label={t("crops.createCrop")} onClick={() => setNewCropOpen(true)}>
+                  <Plus className="size-4" />
+                </Button>
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="create-rotation">{t("fieldCalendar.plots.rotation.create")}</Label>
+              <Switch id="create-rotation" checked={createRotation} onCheckedChange={setCreateRotation} />
+            </div>
+            {createRotation && (
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="space-y-1.5">
+                    <Label>{t("fieldCalendar.plots.rotation.from")}</Label>
+                    <Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>{t("fieldCalendar.plots.rotation.to")}</Label>
+                    <Input type="date" value={toDate} min={fromDate} onChange={(e) => setToDate(e.target.value)} />
+                  </div>
+                </div>
+                <UsageCombobox value={rotationUsage} onChange={setRotationUsage} />
+                <div className="flex items-center justify-between gap-2">
+                  <Label htmlFor="repeat-yearly">{t("fieldCalendar.plots.rotation.repeatYearly")}</Label>
+                  <Switch id="repeat-yearly" checked={repeatYearly} onCheckedChange={setRepeatYearly} />
+                </div>
+              </>
+            )}
+          </div>
+
           {createMutation.error && (
             <p className="text-sm text-destructive">{plotSaveErrorMessage(createMutation.error, t)}</p>
           )}
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>{t("common.cancel")}</Button>
-          <Button onClick={handleSubmit} disabled={!name.trim() || createMutation.isPending}>{t("common.save")}</Button>
+          <Button onClick={handleSubmit} disabled={!name.trim() || rotationIncomplete || createMutation.isPending}>{t("common.save")}</Button>
         </DialogFooter>
       </DialogContent>
+
+      {/* Inline: a new crop with name and category, the rest can be completed on the crops page */}
+      <Dialog open={newCropOpen} onOpenChange={setNewCropOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader><DialogTitle>{t("crops.createCrop")}</DialogTitle></DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-1.5"><Label>{t("crops.name")}</Label><Input value={newCropName} onChange={(e) => setNewCropName(e.target.value)} autoFocus /></div>
+            <div className="space-y-1.5">
+              <Label>{t("crops.category")}</Label>
+              <Select
+                value={newCropCategory}
+                onValueChange={(value) => {
+                  const category = CROP_CATEGORIES.find((candidate) => candidate === value);
+                  if (category) setNewCropCategory(category);
+                }}
+              >
+                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {CROP_CATEGORIES.map((category) => <SelectItem key={category} value={category}>{t(`crops.categories.${category}`)}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setNewCropOpen(false)}>{t("common.cancel")}</Button>
+            <Button onClick={() => createCropMutation.mutate()} disabled={!newCropName.trim() || createCropMutation.isPending}>{t("common.save")}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Dialog>
   );
 }
@@ -2417,6 +2556,18 @@ function EditMetadataDialog({ open, plot, onClose, onSuccess }: {
       <DialogContent className="max-w-md">
         <DialogHeader><DialogTitle>{t("fieldCalendar.plots.edit.dialog.title")}</DialogTitle></DialogHeader>
         <div className="min-w-0 space-y-4 py-2">
+          {/* Not a form field: the usage code comes from the crop rotation */}
+          <div className="rounded-lg border bg-muted/40 p-3">
+            <div className="flex items-start justify-between gap-3">
+              <span className="text-sm font-medium">{t("fieldCalendar.plots.usage")}</span>
+              <span className="text-right text-sm">
+                {plot.usage != null
+                  ? `${plot.usage} – ${t(`fieldCalendar.plots.usageCodes.${plot.usage}`, { defaultValue: "" })}`
+                  : "–"}
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">{t("fieldCalendar.plots.usageFromCropRotation")}</p>
+          </div>
           <div className="space-y-1.5"><Label>{t("common.name")}</Label><Input value={name} onChange={(e) => setName(e.target.value)} autoFocus /></div>
           <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>
           <div className="space-y-1.5">

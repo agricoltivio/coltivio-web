@@ -660,6 +660,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/plots/cropForUsageCode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1PlotsCropForUsageCode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1PlotsCropForUsageCode"];
+        patch?: never;
+        trace?: never;
+    };
     "/v1/plots/import/preview": {
         parameters: {
             query?: never;
@@ -5238,6 +5254,29 @@ export interface components {
             name: string;
             localId?: string;
             usage?: number;
+            cropRotation?: {
+                cropId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                fromDate: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                toDate: string;
+                usage?: number | null;
+                recurrence?: {
+                    /** @default 1 */
+                    interval: number;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    until?: string;
+                };
+            };
             additionalUsages?: string;
             /**
              * Format: date-time
@@ -5251,6 +5290,12 @@ export interface components {
             };
             size: number;
             additionalNotes?: string;
+        };
+        GetV1PlotsCropForUsageCodeParameterUsage: number;
+        GetV1PlotsCropForUsageCodePositiveResponse: {
+            data: {
+                cropId: string | null;
+            };
         };
         PostV1PlotsImportPreviewPositiveResponse: {
             data: {
@@ -5320,6 +5365,29 @@ export interface components {
                 name: string;
                 localId?: string;
                 usage?: number;
+                cropRotation?: {
+                    cropId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    fromDate: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    toDate: string;
+                    usage?: number | null;
+                    recurrence?: {
+                        /** @default 1 */
+                        interval: number;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        until?: string;
+                    };
+                };
                 additionalUsages?: string;
                 /**
                  * Format: date-time
@@ -19084,6 +19152,66 @@ export interface operations {
                 content?: never;
             };
             /** @description HEAD /v1/plots Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1PlotsCropForUsageCode: {
+        parameters: {
+            query: {
+                /** @description GET /v1/plots/cropForUsageCode Parameter */
+                usage: components["schemas"]["GetV1PlotsCropForUsageCodeParameterUsage"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/plots/cropForUsageCode Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1PlotsCropForUsageCodePositiveResponse"];
+                };
+            };
+            /** @description GET /v1/plots/cropForUsageCode Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1PlotsCropForUsageCode: {
+        parameters: {
+            query: {
+                /** @description HEAD /v1/plots/cropForUsageCode Parameter */
+                usage: components["schemas"]["GetV1PlotsCropForUsageCodeParameterUsage"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/plots/cropForUsageCode Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/plots/cropForUsageCode Negative response */
             400: {
                 headers: {
                     [name: string]: unknown;
