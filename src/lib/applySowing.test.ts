@@ -82,7 +82,7 @@ describe("applySowingToRotations", () => {
       },
       {
         cropId: "meadow",
-        from: "2026-01-01",
+        from: "2026-01-02",
         to: "2026-05-09",
         until: undefined,
       },

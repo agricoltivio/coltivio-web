@@ -1,4 +1,4 @@
-import { addYears, differenceInCalendarDays, subDays } from "date-fns";
+import { addDays, addYears, differenceInCalendarDays, subDays } from "date-fns";
 
 // The parts of a crop rotation plan entry this needs (same shape as the plan page's entries)
 export type SowingPlanEntry = {
@@ -124,12 +124,19 @@ export function applySowingToRotations(
         ? { ...rotation.recurrence, until: subDays(current.fromDate, 1) }
         : undefined,
     });
-    if (!isAfterDay(current.fromDate, dayBefore)) {
+    // The previous repeat lasts as long as the first one: across a leap day it can end on the
+    // start of this one (e.g. 2024-01-01..2024-12-31 is 366 days, its 2025 repeat ends 2026-01-01).
+    // The split-off part starts after it, so the two don't overlap
+    const previousEnd = occurrence(rotation, current.index - 1).toDate;
+    const splitFrom = isAfterDay(current.fromDate, previousEnd)
+      ? current.fromDate
+      : addDays(previousEnd, 1);
+    if (!isAfterDay(splitFrom, dayBefore)) {
       adjusted.push({
         entryId: createEntryId(),
         cropId: rotation.cropId,
         usage: rotation.usage,
-        fromDate: current.fromDate,
+        fromDate: splitFrom,
         toDate: dayBefore,
         isNew: true,
       });
