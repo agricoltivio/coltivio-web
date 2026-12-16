@@ -2357,7 +2357,7 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
     if (open) {
       setName(""); setLocalId(""); setCuttingDate(""); setNotes(""); createMutation.reset();
       setCropId(""); setCreateRotation(false); setFromDate(`${currentYear}-01-01`); setToDate(`${currentYear}-12-31`);
-      setRepeatYearly(true); setRotationUsage("");
+      setRepeatYearly(true); setRotationUsage(""); createCropMutation.reset();
     }
   }, [open]);
 
@@ -2463,7 +2463,7 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
                     </SelectContent>
                   </Select>
                 </div>
-                <Button type="button" variant="outline" size="icon" aria-label={t("crops.createCrop")} onClick={() => setNewCropOpen(true)}>
+                <Button type="button" variant="outline" size="icon" aria-label={t("crops.createCrop")} onClick={() => { createCropMutation.reset(); setNewCropOpen(true); }}>
                   <Plus className="size-4" />
                 </Button>
               </div>
