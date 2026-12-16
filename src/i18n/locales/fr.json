@@ -1242,7 +1242,8 @@
         "create": "Ajouter une rotation des cultures",
         "from": "Du",
         "to": "Au",
-        "repeatYearly": "Répéter chaque année"
+        "repeatYearly": "Répéter chaque année",
+        "selectCrop": "Choisis une culture pour la rotation des cultures."
       }
     },
     "cropRotations": {

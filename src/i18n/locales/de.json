@@ -1242,7 +1242,8 @@
         "create": "Fruchtfolge anlegen",
         "from": "Von",
         "to": "Bis",
-        "repeatYearly": "Jedes Jahr wiederholen"
+        "repeatYearly": "Jedes Jahr wiederholen",
+        "selectCrop": "Wähle eine Kultur für die Fruchtfolge."
       }
     },
     "cropRotations": {

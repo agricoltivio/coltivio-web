@@ -25,6 +25,7 @@ import { CROP_CATEGORIES } from "@/api/types";
 import type { CropCategory, Meadow, Plot } from "@/api/types";
 import { apiClient } from "@/api/client";
 import { cropsQueryOptions } from "@/api/crops.queries";
+import { useRotationDateOrder } from "@/lib/useRotationDateOrder";
 import {
   meadowsQueryOptions,
   useUpdateMeadowMutation,
@@ -1960,11 +1961,7 @@ function PlotDetailPanel({
           {/* Always shown: without a code the hint explains where it comes from */}
           <div className="col-span-2">
             <div className="text-xs text-muted-foreground">{t("fieldCalendar.plots.usage")}</div>
-            <div>
-              {plot.usage != null
-                ? `${t(`fieldCalendar.plots.usageCodes.${plot.usage}`, { defaultValue: String(plot.usage) })} (${plot.usage})`
-                : "–"}
-            </div>
+            <div>{usageLabel(plot.usage, t)}</div>
             <div className="text-xs text-muted-foreground">
               {plot.usage != null ? t("fieldCalendar.plots.usageFromCropRotation") : t("fieldCalendar.plots.usageNone")}
             </div>
@@ -2324,6 +2321,12 @@ function plotSaveErrorMessage(error: Error, t: TFunction) {
     : fallback;
 }
 
+// "label (code)", the code alone as label when it has no translation, a dash without a code
+function usageLabel(usage: number | null, t: TFunction): string {
+  if (usage == null) return "–";
+  return `${t(`fieldCalendar.plots.usageCodes.${usage}`, { defaultValue: String(usage) })} (${usage})`;
+}
+
 function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }: {
   open: boolean; drawnVertices: [number, number][]; area: number; onClose: () => void; onSuccess: () => void;
 }) {
@@ -2372,6 +2375,11 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
       return response.data.data;
     },
     onSuccess: (newCrop) => {
+      // in the list right away, so the select shows it before the refetch
+      queryClient.setQueryData(cropsQueryOptions().queryKey, (old) => {
+        if (!old) return old;
+        return { ...old, result: [...old.result, newCrop] };
+      });
       void queryClient.invalidateQueries({ queryKey: cropsQueryOptions().queryKey });
       selectCrop(newCrop.id, newCrop.usage);
       setNewCropOpen(false);
@@ -2379,7 +2387,19 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
     },
   });
 
-  const rotationIncomplete = createRotation && (!cropId || !fromDate || !toDate || toDate < fromDate);
+  // Dates stay in order and a yearly repeat ends before the next one starts (see useRotationDateOrder)
+  const { changeFromDate, changeToDate, dateOrderError } = useRotationDateOrder({
+    fromDate,
+    toDate,
+    untilDate: "",
+    hasRecurrence: repeatYearly,
+    recurrenceInterval: "1",
+    hasUntil: false,
+    setFromDate,
+    setToDate,
+    setUntilDate: () => {},
+  });
+  const rotationIncomplete = createRotation && (!cropId || !fromDate || !toDate || dateOrderError !== null);
 
   function handleSubmit() {
     const ring = [...drawnVertices, drawnVertices[0]];
@@ -2452,18 +2472,22 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
               <Label htmlFor="create-rotation">{t("fieldCalendar.plots.rotation.create")}</Label>
               <Switch id="create-rotation" checked={createRotation} onCheckedChange={setCreateRotation} />
             </div>
+            {createRotation && !cropId && (
+              <p className="text-sm text-destructive">{t("fieldCalendar.plots.rotation.selectCrop")}</p>
+            )}
             {createRotation && (
               <>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1.5">
                     <Label>{t("fieldCalendar.plots.rotation.from")}</Label>
-                    <Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
+                    <Input type="date" value={fromDate} onChange={(e) => changeFromDate(e.target.value)} />
                   </div>
                   <div className="space-y-1.5">
                     <Label>{t("fieldCalendar.plots.rotation.to")}</Label>
-                    <Input type="date" value={toDate} min={fromDate} onChange={(e) => setToDate(e.target.value)} />
+                    <Input type="date" value={toDate} min={fromDate} onChange={(e) => changeToDate(e.target.value)} />
                   </div>
                 </div>
+                {dateOrderError && <p className="text-sm text-destructive">{dateOrderError}</p>}
                 <UsageCombobox value={rotationUsage} onChange={setRotationUsage} />
                 <div className="flex items-center justify-between gap-2">
                   <Label htmlFor="repeat-yearly">{t("fieldCalendar.plots.rotation.repeatYearly")}</Label>
@@ -2504,6 +2528,7 @@ function CreatePlotFormDialog({ open, drawnVertices, area, onClose, onSuccess }:
                 </SelectContent>
               </Select>
             </div>
+            {createCropMutation.isError && <p className="text-sm text-destructive">{t("common.saveFailed")}</p>}
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setNewCropOpen(false)}>{t("common.cancel")}</Button>
@@ -2560,13 +2585,11 @@ function EditMetadataDialog({ open, plot, onClose, onSuccess }: {
           <div className="rounded-lg border bg-muted/40 p-3">
             <div className="flex items-start justify-between gap-3">
               <span className="text-sm font-medium">{t("fieldCalendar.plots.usage")}</span>
-              <span className="text-right text-sm">
-                {plot.usage != null
-                  ? `${plot.usage} – ${t(`fieldCalendar.plots.usageCodes.${plot.usage}`, { defaultValue: "" })}`
-                  : "–"}
-              </span>
+              <span className="text-right text-sm">{usageLabel(plot.usage, t)}</span>
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">{t("fieldCalendar.plots.usageFromCropRotation")}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {plot.usage != null ? t("fieldCalendar.plots.usageFromCropRotation") : t("fieldCalendar.plots.usageNone")}
+            </p>
           </div>
           <div className="space-y-1.5"><Label>{t("common.name")}</Label><Input value={name} onChange={(e) => setName(e.target.value)} autoFocus /></div>
           <div className="space-y-1.5"><Label optional>{t("fieldCalendar.plots.localId")}</Label><Input value={localId} onChange={(e) => setLocalId(e.target.value)} /></div>

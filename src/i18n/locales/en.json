@@ -1242,7 +1242,8 @@
         "create": "Add crop rotation",
         "from": "From",
         "to": "To",
-        "repeatYearly": "Repeat every year"
+        "repeatYearly": "Repeat every year",
+        "selectCrop": "Choose a crop for the crop rotation."
       }
     },
     "cropRotations": {

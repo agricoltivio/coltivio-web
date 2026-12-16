@@ -1242,7 +1242,8 @@
         "create": "Aggiungi rotazione colturale",
         "from": "Dal",
         "to": "Al",
-        "repeatYearly": "Ripeti ogni anno"
+        "repeatYearly": "Ripeti ogni anno",
+        "selectCrop": "Scegli una coltura per la rotazione colturale."
       }
     },
     "cropRotations": {
