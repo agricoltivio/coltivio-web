@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -100,6 +101,8 @@ function CreateSowing() {
   }
 
   const [step, setStep] = useState<WizardStep>("crop");
+  // after saving, open the crop rotation plan of the sown plots with the sown crop from the sowing date
+  const [adjustCropRotation, setAdjustCropRotation] = useState(false);
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
   const [savePresetOpen, setSavePresetOpen] = useState(false);
   const [managePresetsOpen, setManagePresetsOpen] = useState(false);
@@ -246,9 +249,23 @@ function CreateSowing() {
       if (response.error) throw new Error("Failed to create sowing");
       return response.data.data;
     },
-    onSuccess: () => {
+    onSuccess: ({ result: createdSowings }) => {
       queryClient.invalidateQueries({ queryKey: ["sowings"] });
       queryClient.invalidateQueries({ queryKey: ["plots"] });
+      // the created sowings carry the crop, also the one the API took from the seed
+      const sownCrop = createdSowings[0]?.crop;
+      if (adjustCropRotation && sownCrop) {
+        navigate({
+          to: "/field-calendar/crop-rotations/plan",
+          search: {
+            plotIds: [...new Set(createdSowings.map((sowing) => sowing.plotId))],
+            sowingCropId: sownCrop.id,
+            sowingDate: watchedDate,
+            sowingUsage: sownCrop.usage ?? null,
+          },
+        });
+        return;
+      }
       goToOverview();
     },
   });
@@ -656,6 +673,26 @@ function CreateSowing() {
                 }
               />
             </dl>
+
+            <div className="space-y-1 rounded-lg border p-3">
+              <div className="flex items-center justify-between gap-3">
+                <Label htmlFor="adjust-crop-rotation">
+                  {t("fieldCalendar.sowings.adjustCropRotation")}
+                </Label>
+                <Switch
+                  id="adjust-crop-rotation"
+                  checked={adjustCropRotation}
+                  onCheckedChange={setAdjustCropRotation}
+                />
+              </div>
+              {adjustCropRotation && (
+                <p className="text-xs text-muted-foreground">
+                  {t("fieldCalendar.sowings.adjustCropRotationHint", {
+                    crop: selectedCrop?.name ?? selectedSeed?.name ?? "",
+                  })}
+                </p>
+              )}
+            </div>
 
             <div className="space-y-1">
               <Label htmlFor="sowing-notes" optional>

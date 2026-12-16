@@ -34,6 +34,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { TimelineRotation, ZoomLevel } from "@/lib/cropRotationTimelineUtils";
+import { applySowingToRotations, type SowingForRotation } from "@/lib/applySowing";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 import { UsageCombobox } from "@/components/UsageCombobox";
 
@@ -207,6 +208,12 @@ const MS_PER_DAY = 86_400_000;
 
 const searchSchema = z.object({
   plotIds: z.array(z.string()).min(1),
+  // opened after a sowing: the plan starts with the sown crop from the sowing date on
+  sowingCropId: z.string().optional(),
+  // "YYYY-MM-DD"
+  sowingDate: z.string().optional(),
+  // usage code of the new rotation, null = none
+  sowingUsage: z.number().nullable().optional(),
 });
 
 export const Route = createFileRoute(
@@ -233,7 +240,18 @@ function PlanMultipleCropRotations() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { plotIds } = Route.useSearch();
+  const { plotIds, sowingCropId, sowingDate, sowingUsage } = Route.useSearch();
+  const sowing =
+    sowingCropId && sowingDate
+      ? {
+          cropId: sowingCropId,
+          date: new Date(sowingDate),
+          usage: sowingUsage ?? null,
+          sowingDate: new Date(sowingDate),
+        }
+      : null;
+  // After a sowing, saving or cancelling goes back to the sowings
+  const leaveTo = sowing ? "/field-calendar/sowings" : "/field-calendar/crop-rotations";
 
   const plotsQuery = useQuery(plotsQueryOptions());
   const cropsQuery = useQuery(cropsQueryOptions());
@@ -303,7 +321,7 @@ function PlanMultipleCropRotations() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cropRotations"] });
       queryClient.invalidateQueries({ queryKey: ["plots"] });
-      void navigate({ to: "/field-calendar/crop-rotations" });
+      void navigate({ to: leaveTo });
     },
   });
 
@@ -311,7 +329,7 @@ function PlanMultipleCropRotations() {
     <PageContent
       title={t("fieldCalendar.cropRotations.plan")}
       showBackButton
-      backTo={() => void navigate({ to: "/field-calendar/crop-rotations" })}
+      backTo={() => void navigate({ to: leaveTo })}
     >
       <CropRotationTimeline
         rotations={timelineRotations}
@@ -332,6 +350,7 @@ function PlanMultipleCropRotations() {
               plotName={plot?.name ?? plotId}
               crops={crops}
               rotations={plotRotations[plotId] ?? []}
+              sowing={sowing}
               onRotationsChange={(rotations, byUser) => {
                 if (byUser) setHasUserChanges(true);
                 updatePlotRotations(plotId, rotations);
@@ -353,7 +372,7 @@ function PlanMultipleCropRotations() {
           </p>
         )}
         <div className="ml-auto flex gap-2">
-          <Button variant="outline" onClick={() => void navigate({ to: "/field-calendar/crop-rotations" })}>
+          <Button variant="outline" onClick={() => void navigate({ to: leaveTo })}>
             {t("common.cancel")}
           </Button>
           <Button
@@ -376,12 +395,15 @@ function PlotRotationSection({
   plotName,
   crops,
   rotations,
+  sowing,
   onRotationsChange,
 }: {
   plotId: string;
   plotName: string;
   crops: Crop[];
   rotations: RotationEntry[];
+  // after a sowing: applied to the loaded rotations, as an unsaved change
+  sowing: SowingForRotation | null;
   // byUser: an edit by the user, not the plot's existing rotations being loaded
   onRotationsChange: (rotations: RotationEntry[], byUser?: boolean) => void;
 }) {
@@ -397,8 +419,7 @@ function PlotRotationSection({
   // Initialize from server data once
   useEffect(() => {
     if (initialized || !rotationsQuery.data) return;
-    onRotationsChange(
-      rotationsQuery.data.result.map((r) => ({
+    const loaded: RotationEntry[] = rotationsQuery.data.result.map((r) => ({
         entryId: `existing-${r.id}`,
         cropId: r.cropId,
         usage: r.usage,
@@ -409,10 +430,16 @@ function PlotRotationSection({
           ? { interval: r.recurrence.interval, until: r.recurrence.until ? new Date(r.recurrence.until) : undefined }
           : undefined,
         isNew: false,
-      })),
-    );
+      }));
+    let newEntryCount = 0;
+    const adjusted = sowing
+      ? applySowingToRotations(loaded, sowing, () => `sowing-${plotId}-${++newEntryCount}`)
+      : null;
+    // the sowing's changes count as the user's (unsaved, asks before leaving)
+    if (adjusted) onRotationsChange(adjusted, true);
+    else onRotationsChange(loaded);
     setInitialized(true);
-  }, [rotationsQuery.data, initialized, onRotationsChange]);
+  }, [rotationsQuery.data, initialized, onRotationsChange, sowing, plotId]);
 
   function handleDialogSave(data: { cropId: string; fromDate: Date; toDate: Date; recurrence?: RecurrenceRule; usage: number | null }) {
     if (editingEntry) {

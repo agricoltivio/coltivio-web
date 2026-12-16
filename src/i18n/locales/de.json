@@ -1324,7 +1324,9 @@
         "plants": "Pflanzen"
       },
       "cropFromSeed": "Die Kultur ergibt sich aus dem Saatgut.",
-      "amountInvalid": "Menge muss grösser als 0 sein"
+      "amountInvalid": "Menge muss grösser als 0 sein",
+      "adjustCropRotation": "Fruchtfolge anpassen",
+      "adjustCropRotationHint": "Nach dem Speichern öffnet sich die Fruchtfolgeplanung: {{crop}} ab dem Saatdatum, die bisherige Kultur endet am Tag davor."
     },
     "tillages": {
       "title": "Bodenbearbeitung",
