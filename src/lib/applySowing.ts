@@ -1,4 +1,4 @@
-import { addYears, subDays } from "date-fns";
+import { addYears, differenceInCalendarDays, subDays } from "date-fns";
 
 // The parts of a crop rotation plan entry this needs (same shape as the plan page's entries)
 export type SowingPlanEntry = {
@@ -26,13 +26,19 @@ const MAX_OCCURRENCES = 500;
 
 type Occurrence = { index: number; fromDate: Date; toDate: Date };
 
+// Like the plan's timeline: an occurrence starts `index` repeats after the first one and lasts as long
+// as the first one (start + duration, not the end moved by years: across a leap day or a daylight
+// saving change that would end a day early)
 function occurrence(rotation: SowingPlanEntry, index: number): Occurrence {
   const years = index * (rotation.recurrence?.interval ?? 1);
-  return {
-    index,
-    fromDate: addYears(rotation.fromDate, years),
-    toDate: addYears(rotation.toDate, years),
-  };
+  const fromDate = addYears(rotation.fromDate, years);
+  const durationMs = rotation.toDate.getTime() - rotation.fromDate.getTime();
+  return { index, fromDate, toDate: new Date(fromDate.getTime() + durationMs) };
+}
+
+// Compared by calendar day, never by timestamp (hours shift with daylight saving)
+function isAfterDay(left: Date, right: Date): boolean {
+  return differenceInCalendarDays(left, right) > 0;
 }
 
 // The occurrences of a rotation in order: one without repeat, else every repeat up to `until`
@@ -41,28 +47,25 @@ function* occurrences(rotation: SowingPlanEntry): Generator<Occurrence> {
     yield occurrence(rotation, 0);
     return;
   }
+  const until = rotation.recurrence.until;
   for (let index = 0; index < MAX_OCCURRENCES; index++) {
     const current = occurrence(rotation, index);
-    if (
-      rotation.recurrence.until &&
-      current.fromDate > rotation.recurrence.until
-    )
-      return;
+    if (until && isAfterDay(current.fromDate, until)) return;
     yield current;
   }
 }
 
 function occurrenceOn(rotation: SowingPlanEntry, date: Date): Occurrence | null {
   for (const current of occurrences(rotation)) {
-    if (current.fromDate > date) return null;
-    if (current.toDate >= date) return current;
+    if (isAfterDay(current.fromDate, date)) return null;
+    if (!isAfterDay(date, current.toDate)) return current;
   }
   return null;
 }
 
 function nextStartAfter(rotation: SowingPlanEntry, date: Date): Date | null {
   for (const current of occurrences(rotation)) {
-    if (current.fromDate > date) return current.fromDate;
+    if (isAfterDay(current.fromDate, date)) return current.fromDate;
   }
   return null;
 }
@@ -105,7 +108,7 @@ export function applySowingToRotations(
     if (current.index === 0) {
       // the first (or only) occurrence: ends before the sowing, without further repeats.
       // Sown on its first day: replaced completely
-      if (dayBefore >= rotation.fromDate) {
+      if (!isAfterDay(rotation.fromDate, dayBefore)) {
         adjusted.push({
           ...rotation,
           toDate: dayBefore,
@@ -121,7 +124,7 @@ export function applySowingToRotations(
         ? { ...rotation.recurrence, until: subDays(current.fromDate, 1) }
         : undefined,
     });
-    if (dayBefore >= current.fromDate) {
+    if (!isAfterDay(current.fromDate, dayBefore)) {
       adjusted.push({
         entryId: createEntryId(),
         cropId: rotation.cropId,
@@ -142,7 +145,7 @@ export function applySowingToRotations(
     ? new Date(Math.min(...nextStarts.map((start) => start.getTime())))
     : null;
   const toDate =
-    nextStart && subDays(nextStart, 1) < endOfYear
+    nextStart && isAfterDay(endOfYear, subDays(nextStart, 1))
       ? subDays(nextStart, 1)
       : endOfYear;
 

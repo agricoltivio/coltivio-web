@@ -152,4 +152,30 @@ describe("applySowingToRotations", () => {
     );
     expect(result).toBeNull();
   });
+  test("finds the active repeat on its last day across a leap day", () => {
+    // 305 days including 29.02.2024: the 2025 repeat lasts until 01.08.2026
+    const result = applySowingToRotations(
+      [rotation("a", "meadow", "2023-10-01", "2024-07-31", { interval: 1 })],
+      sowing("2026-08-01"),
+      createEntryId,
+    );
+    expect(summary(result)).toEqual([
+      { cropId: "meadow", from: "2023-10-01", to: "2024-07-31", until: "2025-09-30" },
+      { cropId: "meadow", from: "2025-10-01", to: "2026-07-31", until: undefined },
+      { cropId: "wheat", from: "2026-08-01", to: "2026-12-31", until: undefined },
+    ]);
+  });
+
+  test("finds the active repeat on its last day across a daylight saving change", () => {
+    const result = applySowingToRotations(
+      [rotation("a", "meadow", "2025-01-01", "2025-03-30", { interval: 1 })],
+      sowing("2026-03-30"),
+      createEntryId,
+    );
+    expect(summary(result)).toEqual([
+      { cropId: "meadow", from: "2025-01-01", to: "2025-03-30", until: "2025-12-31" },
+      { cropId: "meadow", from: "2026-01-01", to: "2026-03-29", until: undefined },
+      { cropId: "wheat", from: "2026-03-30", to: "2026-12-31", until: undefined },
+    ]);
+  });
 });

@@ -262,6 +262,8 @@ function CreateSowing() {
             sowingCropId: sownCrop.id,
             sowingDate: watchedDate,
             sowingUsage: sownCrop.usage ?? null,
+            ...(defaultPlotId ? { sowingsPlotId: defaultPlotId } : {}),
+            ...(returnTo ? { sowingsReturnTo: returnTo } : {}),
           },
         });
         return;

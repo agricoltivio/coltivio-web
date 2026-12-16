@@ -214,6 +214,9 @@ const searchSchema = z.object({
   sowingDate: z.string().optional(),
   // usage code of the new rotation, null = none
   sowingUsage: z.number().nullable().optional(),
+  // the sowings list the sowing flow returns to (that plot's sowings when started from a plot)
+  sowingsPlotId: z.string().optional(),
+  sowingsReturnTo: z.string().optional(),
 });
 
 export const Route = createFileRoute(
@@ -240,7 +243,7 @@ function PlanMultipleCropRotations() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { plotIds, sowingCropId, sowingDate, sowingUsage } = Route.useSearch();
+  const { plotIds, sowingCropId, sowingDate, sowingUsage, sowingsPlotId, sowingsReturnTo } = Route.useSearch();
   const sowing =
     sowingCropId && sowingDate
       ? {
@@ -250,8 +253,17 @@ function PlanMultipleCropRotations() {
           sowingDate: new Date(sowingDate),
         }
       : null;
-  // After a sowing, saving or cancelling goes back to the sowings
-  const leaveTo = sowing ? "/field-calendar/sowings" : "/field-calendar/crop-rotations";
+  // After a sowing, saving or cancelling goes back to the sowings, like the sowing flow would
+  function leave() {
+    if (!sowing) {
+      void navigate({ to: "/field-calendar/crop-rotations" });
+      return;
+    }
+    void navigate({
+      to: "/field-calendar/sowings",
+      search: sowingsPlotId ? { plotId: sowingsPlotId, ...(sowingsReturnTo ? { returnTo: sowingsReturnTo } : {}) } : {},
+    });
+  }
 
   const plotsQuery = useQuery(plotsQueryOptions());
   const cropsQuery = useQuery(cropsQueryOptions());
@@ -321,7 +333,7 @@ function PlanMultipleCropRotations() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cropRotations"] });
       queryClient.invalidateQueries({ queryKey: ["plots"] });
-      void navigate({ to: leaveTo });
+      leave();
     },
   });
 
@@ -329,7 +341,7 @@ function PlanMultipleCropRotations() {
     <PageContent
       title={t("fieldCalendar.cropRotations.plan")}
       showBackButton
-      backTo={() => void navigate({ to: leaveTo })}
+      backTo={leave}
     >
       <CropRotationTimeline
         rotations={timelineRotations}
@@ -372,7 +384,7 @@ function PlanMultipleCropRotations() {
           </p>
         )}
         <div className="ml-auto flex gap-2">
-          <Button variant="outline" onClick={() => void navigate({ to: leaveTo })}>
+          <Button variant="outline" onClick={leave}>
             {t("common.cancel")}
           </Button>
           <Button
