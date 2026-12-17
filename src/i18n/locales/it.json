@@ -1333,7 +1333,9 @@
         "plants": "piante"
       },
       "cropFromSeed": "La coltura è presa dalla semente.",
-      "amountInvalid": "La quantità deve essere maggiore di 0"
+      "amountInvalid": "La quantità deve essere maggiore di 0",
+      "adjustCropRotation": "Adatta rotazione colturale",
+      "adjustCropRotationHint": "Dopo il salvataggio si apre la pianificazione della rotazione: {{crop}} dalla data di semina, la coltura precedente termina il giorno prima (anche se si ripete)."
     },
     "tillages": {
       "title": "Lavorazione del suolo",
