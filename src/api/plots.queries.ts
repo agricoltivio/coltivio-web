@@ -78,6 +78,14 @@ export function useCreatePlotMutation() {
       usage?: number;
       cuttingDate?: string | null;
       additionalNotes?: string;
+      // created in the same request; usage null = no code, omitted = the crop's default
+      cropRotation?: {
+        cropId: string;
+        fromDate: string;
+        toDate: string;
+        usage?: number | null;
+        recurrence?: { interval: number };
+      };
     }) => {
       const response = await apiClient.POST("/v1/plots", { body });
       if (response.error) throw new ApiError("Failed to create plot", response.error.code);
@@ -85,6 +93,7 @@ export function useCreatePlotMutation() {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["plots"] });
+      void queryClient.invalidateQueries({ queryKey: ["cropRotations"] });
     },
   });
 }

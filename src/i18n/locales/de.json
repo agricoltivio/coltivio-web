@@ -1235,7 +1235,16 @@
       "unappliedDrawing": "Die Zeichnung ist noch nicht übernommen. Übernimm sie oder brich sie ab.",
       "drawSelfCrossing": "Die Kanten der Zeichnung dürfen sich nicht kreuzen.",
       "usageFromCropRotation": "Abgeleitet von der aktuellen Fruchtfolge",
-      "usageCreatesRotation": "Legt für dieses Jahr eine Fruchtfolge mit der passenden Kultur an."
+      "usageNone": "Noch kein Nutzungscode. Er kommt von der Kultur der aktuellen Fruchtfolge.",
+      "rotation": {
+        "title": "Fruchtfolge",
+        "hint": "Optional: Lege für den neuen Schlag gleich eine Fruchtfolge an. Daraus ergibt sich auch der Nutzungscode.",
+        "create": "Fruchtfolge anlegen",
+        "from": "Von",
+        "to": "Bis",
+        "repeatYearly": "Jedes Jahr wiederholen",
+        "selectCrop": "Wähle eine Kultur für die Fruchtfolge."
+      }
     },
     "cropRotations": {
       "title": "Fruchtfolge",

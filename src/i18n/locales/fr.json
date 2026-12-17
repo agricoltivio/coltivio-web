@@ -1235,7 +1235,16 @@
       "unappliedDrawing": "Le dessin n'est pas encore appliqué. Applique-le ou annule-le d'abord.",
       "drawSelfCrossing": "Les bords du dessin ne doivent pas se croiser.",
       "usageFromCropRotation": "Dérivé de la rotation des cultures actuelle",
-      "usageCreatesRotation": "Crée une rotation des cultures pour cette année avec la culture correspondante."
+      "usageNone": "Pas encore de code d'utilisation. Il provient de la culture de la rotation des cultures actuelle.",
+      "rotation": {
+        "title": "Rotation des cultures",
+        "hint": "Facultatif : ajoute tout de suite une rotation des cultures pour la nouvelle parcelle. Elle définit aussi le code d'utilisation.",
+        "create": "Ajouter une rotation des cultures",
+        "from": "Du",
+        "to": "Au",
+        "repeatYearly": "Répéter chaque année",
+        "selectCrop": "Choisis une culture pour la rotation des cultures."
+      }
     },
     "cropRotations": {
       "title": "Rotation des cultures",

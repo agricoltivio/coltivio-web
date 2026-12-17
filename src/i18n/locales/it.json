@@ -1235,7 +1235,16 @@
       "unappliedDrawing": "Il disegno non è ancora stato applicato. Applicalo o annullalo prima.",
       "drawSelfCrossing": "I bordi del disegno non devono incrociarsi.",
       "usageFromCropRotation": "Derivato dalla rotazione colturale attuale",
-      "usageCreatesRotation": "Crea una rotazione colturale per quest'anno con la coltura corrispondente."
+      "usageNone": "Ancora nessun codice d'utilizzo. Deriva dalla coltura della rotazione colturale attuale.",
+      "rotation": {
+        "title": "Rotazione colturale",
+        "hint": "Facoltativo: aggiungi subito una rotazione colturale per la particella nuova. Definisce anche il codice d'utilizzo.",
+        "create": "Aggiungi rotazione colturale",
+        "from": "Dal",
+        "to": "Al",
+        "repeatYearly": "Ripeti ogni anno",
+        "selectCrop": "Scegli una coltura per la rotazione colturale."
+      }
     },
     "cropRotations": {
       "title": "Rotazione colturale",
