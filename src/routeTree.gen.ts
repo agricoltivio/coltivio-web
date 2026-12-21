@@ -31,6 +31,7 @@ import { Route as AuthedSponsorshipsRouteRouteImport } from './routes/_authed/sp
 import { Route as AuthedProductsRouteRouteImport } from './routes/_authed/products/route'
 import { Route as AuthedOrdersRouteRouteImport } from './routes/_authed/orders/route'
 import { Route as AuthedJournalRouteRouteImport } from './routes/_authed/journal/route'
+import { Route as AuthedDirectPaymentsRouteRouteImport } from './routes/_authed/direct-payments/route'
 import { Route as AuthedContactsRouteRouteImport } from './routes/_authed/contacts/route'
 import { Route as AuthedWikiIndexRouteImport } from './routes/_authed/wiki/index'
 import { Route as AuthedTreffpunktIndexRouteImport } from './routes/_authed/treffpunkt/index'
@@ -41,6 +42,7 @@ import { Route as AuthedOrdersIndexRouteImport } from './routes/_authed/orders/i
 import { Route as AuthedMembershipIndexRouteImport } from './routes/_authed/membership/index'
 import { Route as AuthedJournalIndexRouteImport } from './routes/_authed/journal/index'
 import { Route as AuthedDrugsIndexRouteImport } from './routes/_authed/drugs/index'
+import { Route as AuthedDirectPaymentsIndexRouteImport } from './routes/_authed/direct-payments/index'
 import { Route as AuthedContactsIndexRouteImport } from './routes/_authed/contacts/index'
 import { Route as AuthedAnimalsIndexRouteImport } from './routes/_authed/animals/index'
 import { Route as AuthedWikiEntryIdRouteImport } from './routes/_authed/wiki/$entryId'
@@ -70,6 +72,9 @@ import { Route as AuthedFieldCalendarCropProtectionApplicationsRouteImport } fro
 import { Route as AuthedFieldCalendarCropFamiliesRouteImport } from './routes/_authed/field-calendar/crop-families'
 import { Route as AuthedFarmsNewRouteImport } from './routes/_authed/farms.new'
 import { Route as AuthedDrugsCreateRouteImport } from './routes/_authed/drugs/create'
+import { Route as AuthedDirectPaymentsPaymentsRouteImport } from './routes/_authed/direct-payments/payments'
+import { Route as AuthedDirectPaymentsCheckRouteImport } from './routes/_authed/direct-payments/check'
+import { Route as AuthedDirectPaymentsAnimalsRouteImport } from './routes/_authed/direct-payments/animals'
 import { Route as AuthedContactsCreateRouteImport } from './routes/_authed/contacts/create'
 import { Route as AuthedAnimalsTurnoutJournalRouteImport } from './routes/_authed/animals/turnout-journal'
 import { Route as AuthedAnimalsTreatmentsJournalRouteImport } from './routes/_authed/animals/treatments-journal'
@@ -94,6 +99,7 @@ import { Route as AuthedOrdersInvoiceSettingsIndexRouteImport } from './routes/_
 import { Route as AuthedOrdersOrderIdIndexRouteImport } from './routes/_authed/orders/$orderId.index'
 import { Route as AuthedJournalEntryIdIndexRouteImport } from './routes/_authed/journal/$entryId.index'
 import { Route as AuthedDrugsDrugIdIndexRouteImport } from './routes/_authed/drugs/$drugId.index'
+import { Route as AuthedDirectPaymentsParcelsIndexRouteImport } from './routes/_authed/direct-payments/parcels.index'
 import { Route as AuthedContactsContactIdIndexRouteImport } from './routes/_authed/contacts/$contactId.index'
 import { Route as AuthedAnimalsAnimalIdIndexRouteImport } from './routes/_authed/animals/$animalId.index'
 import { Route as AuthedWikiMyEntriesNewRouteImport } from './routes/_authed/wiki/my-entries/new'
@@ -132,6 +138,7 @@ import { Route as AuthedFieldCalendarCropProtectionApplicationsIdRouteImport } f
 import { Route as AuthedFieldCalendarCropFamiliesCreateRouteImport } from './routes/_authed/field-calendar/crop-families_.create'
 import { Route as AuthedFieldCalendarCropFamiliesFamilyIdRouteImport } from './routes/_authed/field-calendar/crop-families_.$familyId'
 import { Route as AuthedDrugsDrugIdEditRouteImport } from './routes/_authed/drugs/$drugId.edit'
+import { Route as AuthedDirectPaymentsParcelsUnitNumberRouteImport } from './routes/_authed/direct-payments/parcels.$unitNumber'
 import { Route as AuthedContactsContactIdEditRouteImport } from './routes/_authed/contacts/$contactId.edit'
 import { Route as AuthedAnimalsMeadowsMeadowIdRouteImport } from './routes/_authed/animals/meadows_.$meadowId'
 import { Route as AuthedAnimalsHerdsHerdIdRouteImport } from './routes/_authed/animals/herds_.$herdId'
@@ -283,6 +290,12 @@ const AuthedJournalRouteRoute = AuthedJournalRouteRouteImport.update({
   path: '/journal',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
+const AuthedDirectPaymentsRouteRoute =
+  AuthedDirectPaymentsRouteRouteImport.update({
+    id: '/direct-payments',
+    path: '/direct-payments',
+    getParentRoute: () => AuthedRouteRoute,
+  } as any)
 const AuthedContactsRouteRoute = AuthedContactsRouteRouteImport.update({
   id: '/contacts',
   path: '/contacts',
@@ -333,6 +346,12 @@ const AuthedDrugsIndexRoute = AuthedDrugsIndexRouteImport.update({
   path: '/drugs/',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
+const AuthedDirectPaymentsIndexRoute =
+  AuthedDirectPaymentsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthedDirectPaymentsRouteRoute,
+  } as any)
 const AuthedContactsIndexRoute = AuthedContactsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -496,6 +515,24 @@ const AuthedDrugsCreateRoute = AuthedDrugsCreateRouteImport.update({
   path: '/drugs/create',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
+const AuthedDirectPaymentsPaymentsRoute =
+  AuthedDirectPaymentsPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => AuthedDirectPaymentsRouteRoute,
+  } as any)
+const AuthedDirectPaymentsCheckRoute =
+  AuthedDirectPaymentsCheckRouteImport.update({
+    id: '/check',
+    path: '/check',
+    getParentRoute: () => AuthedDirectPaymentsRouteRoute,
+  } as any)
+const AuthedDirectPaymentsAnimalsRoute =
+  AuthedDirectPaymentsAnimalsRouteImport.update({
+    id: '/animals',
+    path: '/animals',
+    getParentRoute: () => AuthedDirectPaymentsRouteRoute,
+  } as any)
 const AuthedContactsCreateRoute = AuthedContactsCreateRouteImport.update({
   id: '/create',
   path: '/create',
@@ -630,6 +667,12 @@ const AuthedDrugsDrugIdIndexRoute = AuthedDrugsDrugIdIndexRouteImport.update({
   path: '/drugs/$drugId/',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
+const AuthedDirectPaymentsParcelsIndexRoute =
+  AuthedDirectPaymentsParcelsIndexRouteImport.update({
+    id: '/parcels/',
+    path: '/parcels/',
+    getParentRoute: () => AuthedDirectPaymentsRouteRoute,
+  } as any)
 const AuthedContactsContactIdIndexRoute =
   AuthedContactsContactIdIndexRouteImport.update({
     id: '/$contactId/',
@@ -858,6 +901,12 @@ const AuthedDrugsDrugIdEditRoute = AuthedDrugsDrugIdEditRouteImport.update({
   path: '/drugs/$drugId/edit',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
+const AuthedDirectPaymentsParcelsUnitNumberRoute =
+  AuthedDirectPaymentsParcelsUnitNumberRouteImport.update({
+    id: '/parcels/$unitNumber',
+    path: '/parcels/$unitNumber',
+    getParentRoute: () => AuthedDirectPaymentsRouteRoute,
+  } as any)
 const AuthedContactsContactIdEditRoute =
   AuthedContactsContactIdEditRouteImport.update({
     id: '/$contactId/edit',
@@ -1119,6 +1168,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/contacts': typeof AuthedContactsRouteRouteWithChildren
+  '/direct-payments': typeof AuthedDirectPaymentsRouteRouteWithChildren
   '/journal': typeof AuthedJournalRouteRouteWithChildren
   '/orders': typeof AuthedOrdersRouteRouteWithChildren
   '/products': typeof AuthedProductsRouteRouteWithChildren
@@ -1143,6 +1193,9 @@ export interface FileRoutesByFullPath {
   '/animals/treatments-journal': typeof AuthedAnimalsTreatmentsJournalRoute
   '/animals/turnout-journal': typeof AuthedAnimalsTurnoutJournalRoute
   '/contacts/create': typeof AuthedContactsCreateRoute
+  '/direct-payments/animals': typeof AuthedDirectPaymentsAnimalsRoute
+  '/direct-payments/check': typeof AuthedDirectPaymentsCheckRoute
+  '/direct-payments/payments': typeof AuthedDirectPaymentsPaymentsRoute
   '/drugs/create': typeof AuthedDrugsCreateRoute
   '/farms/new': typeof AuthedFarmsNewRoute
   '/field-calendar/crop-families': typeof AuthedFieldCalendarCropFamiliesRoute
@@ -1172,6 +1225,7 @@ export interface FileRoutesByFullPath {
   '/wiki/$entryId': typeof AuthedWikiEntryIdRoute
   '/animals/': typeof AuthedAnimalsIndexRoute
   '/contacts/': typeof AuthedContactsIndexRoute
+  '/direct-payments/': typeof AuthedDirectPaymentsIndexRoute
   '/drugs/': typeof AuthedDrugsIndexRoute
   '/journal/': typeof AuthedJournalIndexRoute
   '/membership/': typeof AuthedMembershipIndexRoute
@@ -1189,6 +1243,7 @@ export interface FileRoutesByFullPath {
   '/animals/herds/$herdId': typeof AuthedAnimalsHerdsHerdIdRoute
   '/animals/meadows/$meadowId': typeof AuthedAnimalsMeadowsMeadowIdRoute
   '/contacts/$contactId/edit': typeof AuthedContactsContactIdEditRoute
+  '/direct-payments/parcels/$unitNumber': typeof AuthedDirectPaymentsParcelsUnitNumberRoute
   '/drugs/$drugId/edit': typeof AuthedDrugsDrugIdEditRoute
   '/field-calendar/crop-families/$familyId': typeof AuthedFieldCalendarCropFamiliesFamilyIdRoute
   '/field-calendar/crop-families/create': typeof AuthedFieldCalendarCropFamiliesCreateRoute
@@ -1227,6 +1282,7 @@ export interface FileRoutesByFullPath {
   '/wiki/my-entries/new': typeof AuthedWikiMyEntriesNewRoute
   '/animals/$animalId/': typeof AuthedAnimalsAnimalIdIndexRoute
   '/contacts/$contactId/': typeof AuthedContactsContactIdIndexRoute
+  '/direct-payments/parcels/': typeof AuthedDirectPaymentsParcelsIndexRoute
   '/drugs/$drugId/': typeof AuthedDrugsDrugIdIndexRoute
   '/journal/$entryId/': typeof AuthedJournalEntryIdIndexRoute
   '/orders/$orderId/': typeof AuthedOrdersOrderIdIndexRoute
@@ -1301,6 +1357,9 @@ export interface FileRoutesByTo {
   '/animals/treatments-journal': typeof AuthedAnimalsTreatmentsJournalRoute
   '/animals/turnout-journal': typeof AuthedAnimalsTurnoutJournalRoute
   '/contacts/create': typeof AuthedContactsCreateRoute
+  '/direct-payments/animals': typeof AuthedDirectPaymentsAnimalsRoute
+  '/direct-payments/check': typeof AuthedDirectPaymentsCheckRoute
+  '/direct-payments/payments': typeof AuthedDirectPaymentsPaymentsRoute
   '/drugs/create': typeof AuthedDrugsCreateRoute
   '/farms/new': typeof AuthedFarmsNewRoute
   '/field-calendar/crop-families': typeof AuthedFieldCalendarCropFamiliesRoute
@@ -1329,6 +1388,7 @@ export interface FileRoutesByTo {
   '/wiki/$entryId': typeof AuthedWikiEntryIdRoute
   '/animals': typeof AuthedAnimalsIndexRoute
   '/contacts': typeof AuthedContactsIndexRoute
+  '/direct-payments': typeof AuthedDirectPaymentsIndexRoute
   '/drugs': typeof AuthedDrugsIndexRoute
   '/journal': typeof AuthedJournalIndexRoute
   '/membership': typeof AuthedMembershipIndexRoute
@@ -1345,6 +1405,7 @@ export interface FileRoutesByTo {
   '/animals/herds/$herdId': typeof AuthedAnimalsHerdsHerdIdRoute
   '/animals/meadows/$meadowId': typeof AuthedAnimalsMeadowsMeadowIdRoute
   '/contacts/$contactId/edit': typeof AuthedContactsContactIdEditRoute
+  '/direct-payments/parcels/$unitNumber': typeof AuthedDirectPaymentsParcelsUnitNumberRoute
   '/drugs/$drugId/edit': typeof AuthedDrugsDrugIdEditRoute
   '/field-calendar/crop-families/$familyId': typeof AuthedFieldCalendarCropFamiliesFamilyIdRoute
   '/field-calendar/crop-families/create': typeof AuthedFieldCalendarCropFamiliesCreateRoute
@@ -1383,6 +1444,7 @@ export interface FileRoutesByTo {
   '/wiki/my-entries/new': typeof AuthedWikiMyEntriesNewRoute
   '/animals/$animalId': typeof AuthedAnimalsAnimalIdIndexRoute
   '/contacts/$contactId': typeof AuthedContactsContactIdIndexRoute
+  '/direct-payments/parcels': typeof AuthedDirectPaymentsParcelsIndexRoute
   '/drugs/$drugId': typeof AuthedDrugsDrugIdIndexRoute
   '/journal/$entryId': typeof AuthedJournalEntryIdIndexRoute
   '/orders/$orderId': typeof AuthedOrdersOrderIdIndexRoute
@@ -1441,6 +1503,7 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authed/contacts': typeof AuthedContactsRouteRouteWithChildren
+  '/_authed/direct-payments': typeof AuthedDirectPaymentsRouteRouteWithChildren
   '/_authed/journal': typeof AuthedJournalRouteRouteWithChildren
   '/_authed/orders': typeof AuthedOrdersRouteRouteWithChildren
   '/_authed/products': typeof AuthedProductsRouteRouteWithChildren
@@ -1465,6 +1528,9 @@ export interface FileRoutesById {
   '/_authed/animals/treatments-journal': typeof AuthedAnimalsTreatmentsJournalRoute
   '/_authed/animals/turnout-journal': typeof AuthedAnimalsTurnoutJournalRoute
   '/_authed/contacts/create': typeof AuthedContactsCreateRoute
+  '/_authed/direct-payments/animals': typeof AuthedDirectPaymentsAnimalsRoute
+  '/_authed/direct-payments/check': typeof AuthedDirectPaymentsCheckRoute
+  '/_authed/direct-payments/payments': typeof AuthedDirectPaymentsPaymentsRoute
   '/_authed/drugs/create': typeof AuthedDrugsCreateRoute
   '/_authed/farms/new': typeof AuthedFarmsNewRoute
   '/_authed/field-calendar/crop-families': typeof AuthedFieldCalendarCropFamiliesRoute
@@ -1494,6 +1560,7 @@ export interface FileRoutesById {
   '/_authed/wiki/$entryId': typeof AuthedWikiEntryIdRoute
   '/_authed/animals/': typeof AuthedAnimalsIndexRoute
   '/_authed/contacts/': typeof AuthedContactsIndexRoute
+  '/_authed/direct-payments/': typeof AuthedDirectPaymentsIndexRoute
   '/_authed/drugs/': typeof AuthedDrugsIndexRoute
   '/_authed/journal/': typeof AuthedJournalIndexRoute
   '/_authed/membership/': typeof AuthedMembershipIndexRoute
@@ -1511,6 +1578,7 @@ export interface FileRoutesById {
   '/_authed/animals/herds_/$herdId': typeof AuthedAnimalsHerdsHerdIdRoute
   '/_authed/animals/meadows_/$meadowId': typeof AuthedAnimalsMeadowsMeadowIdRoute
   '/_authed/contacts/$contactId/edit': typeof AuthedContactsContactIdEditRoute
+  '/_authed/direct-payments/parcels/$unitNumber': typeof AuthedDirectPaymentsParcelsUnitNumberRoute
   '/_authed/drugs/$drugId/edit': typeof AuthedDrugsDrugIdEditRoute
   '/_authed/field-calendar/crop-families_/$familyId': typeof AuthedFieldCalendarCropFamiliesFamilyIdRoute
   '/_authed/field-calendar/crop-families_/create': typeof AuthedFieldCalendarCropFamiliesCreateRoute
@@ -1549,6 +1617,7 @@ export interface FileRoutesById {
   '/_authed/wiki/my-entries/new': typeof AuthedWikiMyEntriesNewRoute
   '/_authed/animals/$animalId/': typeof AuthedAnimalsAnimalIdIndexRoute
   '/_authed/contacts/$contactId/': typeof AuthedContactsContactIdIndexRoute
+  '/_authed/direct-payments/parcels/': typeof AuthedDirectPaymentsParcelsIndexRoute
   '/_authed/drugs/$drugId/': typeof AuthedDrugsDrugIdIndexRoute
   '/_authed/journal/$entryId/': typeof AuthedJournalEntryIdIndexRoute
   '/_authed/orders/$orderId/': typeof AuthedOrdersOrderIdIndexRoute
@@ -1608,6 +1677,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/reset-password'
     | '/contacts'
+    | '/direct-payments'
     | '/journal'
     | '/orders'
     | '/products'
@@ -1632,6 +1702,9 @@ export interface FileRouteTypes {
     | '/animals/treatments-journal'
     | '/animals/turnout-journal'
     | '/contacts/create'
+    | '/direct-payments/animals'
+    | '/direct-payments/check'
+    | '/direct-payments/payments'
     | '/drugs/create'
     | '/farms/new'
     | '/field-calendar/crop-families'
@@ -1661,6 +1734,7 @@ export interface FileRouteTypes {
     | '/wiki/$entryId'
     | '/animals/'
     | '/contacts/'
+    | '/direct-payments/'
     | '/drugs/'
     | '/journal/'
     | '/membership/'
@@ -1678,6 +1752,7 @@ export interface FileRouteTypes {
     | '/animals/herds/$herdId'
     | '/animals/meadows/$meadowId'
     | '/contacts/$contactId/edit'
+    | '/direct-payments/parcels/$unitNumber'
     | '/drugs/$drugId/edit'
     | '/field-calendar/crop-families/$familyId'
     | '/field-calendar/crop-families/create'
@@ -1716,6 +1791,7 @@ export interface FileRouteTypes {
     | '/wiki/my-entries/new'
     | '/animals/$animalId/'
     | '/contacts/$contactId/'
+    | '/direct-payments/parcels/'
     | '/drugs/$drugId/'
     | '/journal/$entryId/'
     | '/orders/$orderId/'
@@ -1790,6 +1866,9 @@ export interface FileRouteTypes {
     | '/animals/treatments-journal'
     | '/animals/turnout-journal'
     | '/contacts/create'
+    | '/direct-payments/animals'
+    | '/direct-payments/check'
+    | '/direct-payments/payments'
     | '/drugs/create'
     | '/farms/new'
     | '/field-calendar/crop-families'
@@ -1818,6 +1897,7 @@ export interface FileRouteTypes {
     | '/wiki/$entryId'
     | '/animals'
     | '/contacts'
+    | '/direct-payments'
     | '/drugs'
     | '/journal'
     | '/membership'
@@ -1834,6 +1914,7 @@ export interface FileRouteTypes {
     | '/animals/herds/$herdId'
     | '/animals/meadows/$meadowId'
     | '/contacts/$contactId/edit'
+    | '/direct-payments/parcels/$unitNumber'
     | '/drugs/$drugId/edit'
     | '/field-calendar/crop-families/$familyId'
     | '/field-calendar/crop-families/create'
@@ -1872,6 +1953,7 @@ export interface FileRouteTypes {
     | '/wiki/my-entries/new'
     | '/animals/$animalId'
     | '/contacts/$contactId'
+    | '/direct-payments/parcels'
     | '/drugs/$drugId'
     | '/journal/$entryId'
     | '/orders/$orderId'
@@ -1929,6 +2011,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/reset-password'
     | '/_authed/contacts'
+    | '/_authed/direct-payments'
     | '/_authed/journal'
     | '/_authed/orders'
     | '/_authed/products'
@@ -1953,6 +2036,9 @@ export interface FileRouteTypes {
     | '/_authed/animals/treatments-journal'
     | '/_authed/animals/turnout-journal'
     | '/_authed/contacts/create'
+    | '/_authed/direct-payments/animals'
+    | '/_authed/direct-payments/check'
+    | '/_authed/direct-payments/payments'
     | '/_authed/drugs/create'
     | '/_authed/farms/new'
     | '/_authed/field-calendar/crop-families'
@@ -1982,6 +2068,7 @@ export interface FileRouteTypes {
     | '/_authed/wiki/$entryId'
     | '/_authed/animals/'
     | '/_authed/contacts/'
+    | '/_authed/direct-payments/'
     | '/_authed/drugs/'
     | '/_authed/journal/'
     | '/_authed/membership/'
@@ -1999,6 +2086,7 @@ export interface FileRouteTypes {
     | '/_authed/animals/herds_/$herdId'
     | '/_authed/animals/meadows_/$meadowId'
     | '/_authed/contacts/$contactId/edit'
+    | '/_authed/direct-payments/parcels/$unitNumber'
     | '/_authed/drugs/$drugId/edit'
     | '/_authed/field-calendar/crop-families_/$familyId'
     | '/_authed/field-calendar/crop-families_/create'
@@ -2037,6 +2125,7 @@ export interface FileRouteTypes {
     | '/_authed/wiki/my-entries/new'
     | '/_authed/animals/$animalId/'
     | '/_authed/contacts/$contactId/'
+    | '/_authed/direct-payments/parcels/'
     | '/_authed/drugs/$drugId/'
     | '/_authed/journal/$entryId/'
     | '/_authed/orders/$orderId/'
@@ -2256,6 +2345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedJournalRouteRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
+    '/_authed/direct-payments': {
+      id: '/_authed/direct-payments'
+      path: '/direct-payments'
+      fullPath: '/direct-payments'
+      preLoaderRoute: typeof AuthedDirectPaymentsRouteRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
     '/_authed/contacts': {
       id: '/_authed/contacts'
       path: '/contacts'
@@ -2325,6 +2421,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/drugs/'
       preLoaderRoute: typeof AuthedDrugsIndexRouteImport
       parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/direct-payments/': {
+      id: '/_authed/direct-payments/'
+      path: '/'
+      fullPath: '/direct-payments/'
+      preLoaderRoute: typeof AuthedDirectPaymentsIndexRouteImport
+      parentRoute: typeof AuthedDirectPaymentsRouteRoute
     }
     '/_authed/contacts/': {
       id: '/_authed/contacts/'
@@ -2529,6 +2632,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDrugsCreateRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
+    '/_authed/direct-payments/payments': {
+      id: '/_authed/direct-payments/payments'
+      path: '/payments'
+      fullPath: '/direct-payments/payments'
+      preLoaderRoute: typeof AuthedDirectPaymentsPaymentsRouteImport
+      parentRoute: typeof AuthedDirectPaymentsRouteRoute
+    }
+    '/_authed/direct-payments/check': {
+      id: '/_authed/direct-payments/check'
+      path: '/check'
+      fullPath: '/direct-payments/check'
+      preLoaderRoute: typeof AuthedDirectPaymentsCheckRouteImport
+      parentRoute: typeof AuthedDirectPaymentsRouteRoute
+    }
+    '/_authed/direct-payments/animals': {
+      id: '/_authed/direct-payments/animals'
+      path: '/animals'
+      fullPath: '/direct-payments/animals'
+      preLoaderRoute: typeof AuthedDirectPaymentsAnimalsRouteImport
+      parentRoute: typeof AuthedDirectPaymentsRouteRoute
+    }
     '/_authed/contacts/create': {
       id: '/_authed/contacts/create'
       path: '/create'
@@ -2696,6 +2820,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/drugs/$drugId/'
       preLoaderRoute: typeof AuthedDrugsDrugIdIndexRouteImport
       parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/direct-payments/parcels/': {
+      id: '/_authed/direct-payments/parcels/'
+      path: '/parcels'
+      fullPath: '/direct-payments/parcels/'
+      preLoaderRoute: typeof AuthedDirectPaymentsParcelsIndexRouteImport
+      parentRoute: typeof AuthedDirectPaymentsRouteRoute
     }
     '/_authed/contacts/$contactId/': {
       id: '/_authed/contacts/$contactId/'
@@ -2962,6 +3093,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/drugs/$drugId/edit'
       preLoaderRoute: typeof AuthedDrugsDrugIdEditRouteImport
       parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/direct-payments/parcels/$unitNumber': {
+      id: '/_authed/direct-payments/parcels/$unitNumber'
+      path: '/parcels/$unitNumber'
+      fullPath: '/direct-payments/parcels/$unitNumber'
+      preLoaderRoute: typeof AuthedDirectPaymentsParcelsUnitNumberRouteImport
+      parentRoute: typeof AuthedDirectPaymentsRouteRoute
     }
     '/_authed/contacts/$contactId/edit': {
       id: '/_authed/contacts/$contactId/edit'
@@ -3270,6 +3408,32 @@ const AuthedContactsRouteRouteChildren: AuthedContactsRouteRouteChildren = {
 const AuthedContactsRouteRouteWithChildren =
   AuthedContactsRouteRoute._addFileChildren(AuthedContactsRouteRouteChildren)
 
+interface AuthedDirectPaymentsRouteRouteChildren {
+  AuthedDirectPaymentsAnimalsRoute: typeof AuthedDirectPaymentsAnimalsRoute
+  AuthedDirectPaymentsCheckRoute: typeof AuthedDirectPaymentsCheckRoute
+  AuthedDirectPaymentsPaymentsRoute: typeof AuthedDirectPaymentsPaymentsRoute
+  AuthedDirectPaymentsIndexRoute: typeof AuthedDirectPaymentsIndexRoute
+  AuthedDirectPaymentsParcelsUnitNumberRoute: typeof AuthedDirectPaymentsParcelsUnitNumberRoute
+  AuthedDirectPaymentsParcelsIndexRoute: typeof AuthedDirectPaymentsParcelsIndexRoute
+}
+
+const AuthedDirectPaymentsRouteRouteChildren: AuthedDirectPaymentsRouteRouteChildren =
+  {
+    AuthedDirectPaymentsAnimalsRoute: AuthedDirectPaymentsAnimalsRoute,
+    AuthedDirectPaymentsCheckRoute: AuthedDirectPaymentsCheckRoute,
+    AuthedDirectPaymentsPaymentsRoute: AuthedDirectPaymentsPaymentsRoute,
+    AuthedDirectPaymentsIndexRoute: AuthedDirectPaymentsIndexRoute,
+    AuthedDirectPaymentsParcelsUnitNumberRoute:
+      AuthedDirectPaymentsParcelsUnitNumberRoute,
+    AuthedDirectPaymentsParcelsIndexRoute:
+      AuthedDirectPaymentsParcelsIndexRoute,
+  }
+
+const AuthedDirectPaymentsRouteRouteWithChildren =
+  AuthedDirectPaymentsRouteRoute._addFileChildren(
+    AuthedDirectPaymentsRouteRouteChildren,
+  )
+
 interface AuthedJournalRouteRouteChildren {
   AuthedJournalCreateRoute: typeof AuthedJournalCreateRoute
   AuthedJournalIndexRoute: typeof AuthedJournalIndexRoute
@@ -3480,6 +3644,7 @@ const AuthedFieldCalendarPlotsPlotIdJournalRouteWithChildren =
 
 interface AuthedRouteRouteChildren {
   AuthedContactsRouteRoute: typeof AuthedContactsRouteRouteWithChildren
+  AuthedDirectPaymentsRouteRoute: typeof AuthedDirectPaymentsRouteRouteWithChildren
   AuthedJournalRouteRoute: typeof AuthedJournalRouteRouteWithChildren
   AuthedOrdersRouteRoute: typeof AuthedOrdersRouteRouteWithChildren
   AuthedProductsRouteRoute: typeof AuthedProductsRouteRouteWithChildren
@@ -3586,6 +3751,7 @@ interface AuthedRouteRouteChildren {
 
 const AuthedRouteRouteChildren: AuthedRouteRouteChildren = {
   AuthedContactsRouteRoute: AuthedContactsRouteRouteWithChildren,
+  AuthedDirectPaymentsRouteRoute: AuthedDirectPaymentsRouteRouteWithChildren,
   AuthedJournalRouteRoute: AuthedJournalRouteRouteWithChildren,
   AuthedOrdersRouteRoute: AuthedOrdersRouteRouteWithChildren,
   AuthedProductsRouteRoute: AuthedProductsRouteRouteWithChildren,

@@ -123,7 +123,8 @@
     "users": "Utilisateurs",
     "sowings": "Semis",
     "seeds": "Semences",
-    "journal": "Carnet"
+    "journal": "Carnet",
+    "directPayments": "Paiements directs"
   },
   "animals": {
     "title": "Animaux",
@@ -2244,5 +2245,350 @@
     "weightLoadFailed": "Le poids n'a pas pu être chargé",
     "amountInvalid": "La quantité doit être un nombre supérieur ou égal à 0.",
     "calendarLoadFailed": "Le calendrier n'a pas pu être chargé."
+  },
+  "directPayments": {
+    "title": "Paiements directs",
+    "titleWithYear": "Paiements directs {{year}}",
+    "source": "Source : {{provider}}",
+    "addFiles": "Ajouter des fichiers",
+    "allUnits": "Toutes les parcelles",
+    "showOnMap": "Afficher sur la carte",
+    "total": "Total",
+    "perAre": "Par are",
+    "area": "Surface",
+    "usage": "Utilisation",
+    "noValue": "aucune valeur",
+    "farmLevelShare": "Part des contributions à l'exploitation",
+    "noAreaContributions": "Aucune contribution liée à la surface.",
+    "contributionsTitle": "Contributions",
+    "unitNumber": "Parcelle {{number}}",
+    "managementUnit": "Unité d'exploitation {{number}}",
+    "landRegisterParcels_one": "Bien-fonds {{parcels}}",
+    "landRegisterParcels_other": "Biens-fonds {{parcels}}",
+    "trees_one": "{{count}} arbre",
+    "trees_other": "{{count}} arbres",
+    "usageKicker": "Surface d'exploitation · code {{code}}",
+    "matchedFromStatementOnly": "Trouvé uniquement dans le décompte, sans entrée dans le registre des surfaces.",
+    "tabs": {
+      "map": "Carte",
+      "table": "Parcelles",
+      "animals": "Animaux",
+      "payments": "Paiements",
+      "control": "Contrôle"
+    },
+    "level": {
+      "units": "Parcelles",
+      "usages": "Surfaces d'exploitation"
+    },
+    "contributions": {
+      "openLandscape": "Paysage ouvert",
+      "slope": "Contribution pour surfaces en pente",
+      "steepSlope": "Surfaces en forte pente",
+      "base": "Contribution de base",
+      "productionDifficulty": "Conditions de production difficiles",
+      "organic": "Agriculture biologique",
+      "grasslandProduction": "PLVH",
+      "qualityLevelOne": "SPB niveau de qualité I",
+      "qualityLevelTwo": "SPB niveau de qualité II",
+      "network": "Mise en réseau"
+    },
+    "groups": {
+      "culturalLandscape": "Paysage cultivé",
+      "supplySecurity": "Sécurité de l'approvisionnement",
+      "biodiversity": "Biodiversité",
+      "productionSystems": "Systèmes de production"
+    },
+    "zones": {
+      "31": "Zone de plaine",
+      "41": "Zone des collines",
+      "51": "Zone de montagne I",
+      "52": "Zone de montagne II",
+      "53": "Zone de montagne III",
+      "54": "Zone de montagne IV",
+      "other": "Zone {{code}}"
+    },
+    "slope": {
+      "from18to35": "Pente 18–35 %",
+      "from35to50": "Pente 35–50 %",
+      "above50": "Pente > 50 %",
+      "above35": "Pente > 35 %"
+    },
+    "contract": {
+      "title": "Contrats SPB",
+      "yes": "oui",
+      "until": "jusqu'en {{year}}",
+      "qualityLevelOneShort": "QI",
+      "qualityLevelTwoShort": "QII"
+    },
+    "facts": {
+      "unit": "Unité d'exploitation",
+      "landRegisterParcels": "Biens-fonds",
+      "zone": "Zone",
+      "area": "Surface",
+      "areaManagedOf": "{{managed}} exploités sur {{total}}",
+      "cuttingDate": "Date de fauche",
+      "networkMeasures": "Mesures de mise en réseau"
+    },
+    "metrics": {
+      "perAre": "Contributions par are",
+      "total": "Contributions totales",
+      "contractEnd": "Prochaine fin d'un contrat SPB",
+      "perAreOf": "{{contribution}} par are"
+    },
+    "map": {
+      "colorBy": "Colorer selon",
+      "legend": "Légende",
+      "from": "dès {{value}}",
+      "geometryMissing": "Pour la carte, ajoutez l'export des géométries du portail LAWIS (betriebsansicht-kul.zip et betriebsansicht-bwe.zip).",
+      "showMap": "Afficher la carte",
+      "showSatellite": "Afficher le satellite",
+      "below": "moins de {{value}}"
+    },
+    "search": {
+      "placeholder": "Chercher parcelle ou utilisation",
+      "noResults": "Aucun résultat"
+    },
+    "farmLevel": {
+      "toggle": "Répartir les contributions à l'exploitation sur les parcelles",
+      "intro": "Tous les paiements directs ne sont pas liés à une surface. {{amount}} sont versés pour toute l'exploitation, p. ex. contributions pour les animaux, qualité du paysage ou contribution de transition.",
+      "offTitle": "Désactivé (par défaut) :",
+      "off": "La carte et le tableau montrent seulement ce que le canton paie pour chaque surface. Les contributions à l'exploitation figurent séparément sous « Paiements ».",
+      "onTitle": "Activé :",
+      "on": "Les contributions à l'exploitation sont réparties sur toutes les parcelles selon la surface exploitée, environ {{perAre}}. La somme des parcelles correspond alors au total du décompte.",
+      "assumption": "La répartition selon la surface est une hypothèse de Coltivio, pas une indication du canton."
+    },
+    "table": {
+      "summary": "{{units}} unités d'exploitation, {{usages}} surfaces d'exploitation et arbres. Montants en fr.",
+      "csvUnits": "CSV parcelles",
+      "csvUsages": "CSV surfaces d'exploitation",
+      "unit": "Parcelle",
+      "localName": "Lieu-dit",
+      "area": "Surface",
+      "totalWithShare": "Total, part comprise",
+      "perAreUnit": "fr./a",
+      "toggleUsages": "Surfaces d'exploitation de {{unit}}"
+    },
+    "payments": {
+      "totalTitle": "Paiements directs {{year}}",
+      "fromFinalStatement": "selon le décompte final",
+      "fromMainStatement": "selon le décompte principal, sans contribution de transition",
+      "onAreas": "Réparti sur les parcelles",
+      "onFarm": "Niveau de l'exploitation",
+      "onFarmExamples": "Animaux, qualité du paysage, contribution de transition, canton",
+      "shareOfTotal": "{{percent}} % du total",
+      "sourcesTitle": "D'où vient l'argent",
+      "deductions": "Déductions",
+      "timelineTitle": "Versements",
+      "timeline": {
+        "advance": "Acompte (juin)",
+        "main": "Paiement principal (novembre)",
+        "alreadyPaid": "Déjà versé",
+        "otherPayments": "Autres paiements",
+        "final": "Paiement final (décembre)"
+      },
+      "timelineHint": "Ajoutez l'acompte et le décompte principal pour voir tous les versements de l'année.",
+      "farmLevelTitle": "Contributions au niveau de l'exploitation",
+      "notAllocated": "non réparti",
+      "farmFactsTitle": "Informations sur l'exploitation",
+      "detailsTitle": "Détails du décompte",
+      "detailsDescription": "Tous les calculs du décompte sauf les contributions par parcelle (voir carte et parcelles).",
+      "otherDetails": "Autres indications"
+    },
+    "animals": {
+      "payments": "Contributions pour les animaux",
+      "livestockUnitsTotal": "UGB total",
+      "roughageLivestockUnits": "UGB consommant des fourrages grossiers",
+      "minimumStocking": "Charge minimale en bétail (UGBFG)",
+      "livestockUnitsPerHectare": "UGB par ha de surface fertilisable",
+      "species": "Espèce",
+      "countJanuary": "Têtes 1er janv.",
+      "livestockUnitsPreviousYear": "UGB Ø année précédente",
+      "livestockUnitsSummering": "UGB estivage",
+      "selfDeclared": "autodéclaration",
+      "farmDataSheetHint": "Avec la fiche des données de l'exploitation, tout le cheptel apparaît ici avec effectifs et UGB.",
+      "byCategory": "Contributions par catégorie d'animaux",
+      "blocks": {
+        "summering": "Contribution de mise à l'alpage",
+        "bts": "SST",
+        "raus": "SRPA",
+        "pasture": "Contribution pour la mise au pâturage"
+      }
+    },
+    "control": {
+      "noticesTitle": "Remarques",
+      "reconciliationTitle": "Comparaison avec le décompte",
+      "reconciliationDescription": "Pour chaque type de contribution, la somme de toutes les surfaces comparée au total du décompte. Les écarts de quelques centimes viennent de l'arrondi par ligne.",
+      "contribution": "Contribution",
+      "computed": "Calculé",
+      "statement": "Décompte",
+      "difference": "Différence",
+      "statementTotal": "Total du décompte",
+      "matches": "correct",
+      "filesTitle": "Fichiers",
+      "filesDescription": "Les fichiers sont chargés uniquement sur cette page. Ils disparaissent quand vous la quittez.",
+      "reset": "Recommencer (retirer tous les fichiers)",
+      "formatsTitle": "Formats de géométrie"
+    },
+    "formats": {
+      "status": {
+        "supported": "pris en charge",
+        "planned": "prévu"
+      },
+      "lawis-kul": {
+        "label": "LAWIS – surfaces d'exploitation (kul_poly)",
+        "description": "Portail LAWIS → exporter les géométries → betriebsansicht-kul.zip"
+      },
+      "lawis-bwe": {
+        "label": "LAWIS – unités d'exploitation (bwe_poly)",
+        "description": "Portail LAWIS → exporter les géométries → betriebsansicht-bwe.zip"
+      },
+      "gelan": {
+        "label": "GELAN (BE, FR, SO)",
+        "description": "Export des unités d'exploitation de GELAN"
+      },
+      "agis": {
+        "label": "AGIS / cantons Agate",
+        "description": "Géodonnées des surfaces d'exploitation d'autres cantons"
+      },
+      "geodienste": {
+        "label": "geodienste.ch – surfaces d'exploitation",
+        "description": "Jeu de données public de l'exploitation agricole"
+      }
+    },
+    "documents": {
+      "finalStatement": "Décompte final",
+      "mainStatement": "Décompte principal",
+      "advancePayment": "Acompte",
+      "slopeList": "Registre des surfaces en pente",
+      "cultureList": "Registre des surfaces par culture",
+      "farmDataSheet": "Fiche des données de l'exploitation",
+      "geometry": {
+        "usages": "Géométrie surfaces d'exploitation",
+        "units": "Géométrie unités d'exploitation"
+      },
+      "statementSummary": "{{count}} blocs de détail, {{language}}",
+      "languages": {
+        "de": "allemand",
+        "it": "italien"
+      },
+      "usageCount_one": "{{count}} surface d'exploitation",
+      "usageCount_other": "{{count}} surfaces d'exploitation",
+      "unitCount_one": "{{count}} unité d'exploitation",
+      "unitCount_other": "{{count}} unités d'exploitation",
+      "cultureListSummary": "{{count}} entrées, arbres compris",
+      "farmDataSheetSummary": "{{animals}} catégories d'animaux, {{programs}} programmes annoncés"
+    },
+    "warnings": {
+      "missingCultureList": "Sans le registre des surfaces par culture, il manque les arbres, les dates de fauche et les durées des contrats.",
+      "missingAreaList": "Aucun registre des surfaces ajouté : les contributions ne peuvent pas être réparties sur les surfaces.",
+      "statementRowWithoutUsage": "{{block}} : {{unitNumber}} {{label}} ({{quantity}} a) sans surface d'exploitation correspondante",
+      "missingSlopeList": "{{contribution}} : registre des surfaces en pente manquant, la contribution reste au niveau de l'exploitation.",
+      "organicSplitByArea": "Contribution bio avec plusieurs taux : répartie selon la surface.",
+      "totalMismatch": "La somme des contributions ({{computed}}) diffère du total du décompte ({{official}}).",
+      "usagesWithoutGeometry": "{{count}} surfaces d'exploitation sans géométrie (GeoID absent de l'export) : {{geoIds}}",
+      "geometriesWithoutUsage": "{{count}} surfaces de l'export des géométries manquent dans les registres (p. ex. modifications l'année suivante).",
+      "geometryYearMismatch": "L'export des géométries concerne {{exportYears}}, le décompte {{statementYear}}. Les surfaces modifiées depuis manquent sur la carte."
+    },
+    "errors": {
+      "slopeListUnreadable": "Registre des surfaces en pente : tableau illisible.",
+      "cultureListUnreadable": "Registre des surfaces par culture : tableau illisible.",
+      "statementNotRecognized": "Aucun décompte principal ou final des paiements directs reconnu.",
+      "statementUnreadable": "Décompte : aperçu ou détails introuvables.",
+      "advancePaymentUnreadable": "Acompte : montant introuvable.",
+      "unsupportedProjection": "Seules les coordonnées suisses (MN95/MN03) sont prises en charge.",
+      "invalidShapefile": "Fichier shapefile non valide.",
+      "unsupportedShapeType": "Le type de géométrie {{shapeType}} n'est pas pris en charge (polygones uniquement).",
+      "shapefileRecordMismatch": "{{fileName}} : le nombre de géométries et d'attributs ne correspond pas."
+    },
+    "problems": {
+      "notRecognized": "Document non reconnu. Les PDF du portail LAWIS sont pris en charge.",
+      "unsupportedFileType": "Type de fichier non pris en charge (PDF ou ZIP de shapefile).",
+      "unknownGeometryFormat": "Format de géométrie inconnu.",
+      "incompleteShapefile": "Aucun shapefile complet trouvé (.shp et .dbf nécessaires)."
+    },
+    "upload": {
+      "intro": "Analysez vos paiements directs en ajoutant les PDF et l'export des géométries de votre portail agricole cantonal.",
+      "privacyTitle": "Vos données restent sur votre appareil.",
+      "privacyText": "Les fichiers sont lus et analysés uniquement ici dans le navigateur. Rien n'est envoyé à un serveur ni enregistré ; tout disparaît quand vous quittez la page.",
+      "providerTitle": "Portail agricole de votre canton",
+      "selected": "Sélectionné",
+      "comingSoon": "Bientôt disponible",
+      "providers": {
+        "lawis": {
+          "name": "LAWIS"
+        },
+        "gelan": {
+          "name": "GELAN"
+        },
+        "agis": {
+          "name": "AGIS / Agate"
+        }
+      },
+      "dropTitle": "Glissez les fichiers {{provider}} ici ou sélectionnez-les",
+      "dropHint": "PDF et ZIP, tous en une fois possible",
+      "reading": "Lecture des fichiers …",
+      "requirementsTitle": "Documents de {{provider}}",
+      "optional": "(facultatif)",
+      "requirements": {
+        "statement": {
+          "label": "Décompte final ou principal",
+          "hint": "Décision des paiements directs (PDF), décembre ou novembre"
+        },
+        "slopeList": {
+          "label": "Registre des surfaces en pente",
+          "hint": "Portail LAWIS → surfaces → registre des surfaces en pente (PDF)"
+        },
+        "cultureList": {
+          "label": "Registre des surfaces par culture",
+          "hint": "Portail LAWIS → surfaces → registre des surfaces (PDF) : arbres, dates de fauche, durées des contrats"
+        },
+        "usageGeometry": {
+          "label": "Géométrie surfaces d'exploitation",
+          "hint": "Portail LAWIS → exporter les géométries → betriebsansicht-kul.zip"
+        },
+        "unitGeometry": {
+          "label": "Géométrie unités d'exploitation",
+          "hint": "betriebsansicht-bwe.zip, pour les contours des parcelles"
+        },
+        "farmDataSheet": {
+          "label": "Fiche des données de l'exploitation",
+          "hint": "Portail LAWIS → fiche des données (PDF) : cheptel et programmes annoncés"
+        },
+        "advancePayment": {
+          "label": "Acompte",
+          "hint": "Décision d'acompte (PDF), pour l'aperçu des versements"
+        }
+      },
+      "testedHint": "Testé jusqu'ici uniquement avec des documents des Grisons. Aidez-nous à rendre l'analyse disponible pour d'autres cantons et portails agricoles : écrivez-nous à <mail>support@coltivio.ch</mail>."
+    },
+    "csv": {
+      "unit": "Parcelle",
+      "localName": "Lieu-dit",
+      "municipality": "Commune",
+      "areaManaged": "Ares exploités",
+      "areaTotal": "Ares total",
+      "totalOnAreas": "Total lié aux parcelles",
+      "perAre": "fr./a",
+      "farmLevelShare": "Part des contributions à l'exploitation (selon la surface)",
+      "landRegisterParcels": "Biens-fonds",
+      "zone": "Zone",
+      "code": "Code",
+      "usage": "Utilisation",
+      "trees": "Arbres",
+      "slope18to35": "Ares 18-35%",
+      "slope35to50": "Ares 35-50%",
+      "slopeAbove50": "Ares >50%",
+      "cuttingDate": "Date de fauche",
+      "qualityLevelOneUntil": "QI jusqu'en",
+      "qualityLevelTwoUntil": "QII jusqu'en",
+      "networkUntil": "Mise en réseau jusqu'en"
+    },
+    "units": {
+      "francsPerAre": "fr./a",
+      "francs": "fr."
+    },
+    "noticeCount_one": "{{count}} remarque",
+    "noticeCount_other": "{{count}} remarques",
+    "unitNotFound": "Cette parcelle ne figure pas dans les fichiers chargés."
   }
 }

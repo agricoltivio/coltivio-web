@@ -3,6 +3,7 @@ import {
   BookOpen,
   Contact,
   HeartHandshake,
+  Landmark,
   LayoutDashboard,
   ListTodo,
   MessagesSquare,
@@ -144,6 +145,20 @@ export const SECTIONS: readonly NavSection[] = [
       { labelKey: "nav.fertilizers", to: "/field-calendar/fertilizers", groupKey: "inputs" },
       { labelKey: "nav.cropProtectionProducts", to: "/field-calendar/crop-protection-products", groupKey: "inputs" },
       { labelKey: "nav.fieldCalendarExport", to: "/field-calendar/export", groupKey: "analysis" },
+    ],
+  },
+  {
+    id: "directPayments",
+    labelKey: "nav.directPayments",
+    icon: Landmark,
+    to: "/direct-payments",
+    match: ["/direct-payments"],
+    items: [
+      { labelKey: "directPayments.tabs.map", to: "/direct-payments" },
+      { labelKey: "directPayments.tabs.table", to: "/direct-payments/parcels" },
+      { labelKey: "directPayments.tabs.animals", to: "/direct-payments/animals" },
+      { labelKey: "directPayments.tabs.payments", to: "/direct-payments/payments" },
+      { labelKey: "directPayments.tabs.control", to: "/direct-payments/check" },
     ],
   },
   {

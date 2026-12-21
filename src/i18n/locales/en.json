@@ -123,7 +123,8 @@
     "users": "Users",
     "sowings": "Sowing",
     "seeds": "Seeds",
-    "journal": "Diary"
+    "journal": "Diary",
+    "directPayments": "Direct payments"
   },
   "animals": {
     "title": "Animals",
@@ -2244,5 +2245,350 @@
     "weightLoadFailed": "Weight couldn't be loaded",
     "amountInvalid": "The amount must be a number of 0 or more.",
     "calendarLoadFailed": "The calendar couldn't be loaded."
+  },
+  "directPayments": {
+    "title": "Direct payments",
+    "titleWithYear": "Direct payments {{year}}",
+    "source": "Source: {{provider}}",
+    "addFiles": "Add files",
+    "allUnits": "All parcels",
+    "showOnMap": "Show on map",
+    "total": "Total",
+    "perAre": "Per are",
+    "area": "Area",
+    "usage": "Use",
+    "noValue": "no value",
+    "farmLevelShare": "Share of farm-level payments",
+    "noAreaContributions": "No area-based payments.",
+    "contributionsTitle": "Payments",
+    "unitNumber": "Parcel {{number}}",
+    "managementUnit": "Management unit {{number}}",
+    "landRegisterParcels_one": "Land register parcel {{parcels}}",
+    "landRegisterParcels_other": "Land register parcels {{parcels}}",
+    "trees_one": "{{count}} tree",
+    "trees_other": "{{count}} trees",
+    "usageKicker": "Usage area · code {{code}}",
+    "matchedFromStatementOnly": "Only found in the statement, not in the area list.",
+    "tabs": {
+      "map": "Map",
+      "table": "Parcels",
+      "animals": "Animals",
+      "payments": "Payments",
+      "control": "Check"
+    },
+    "level": {
+      "units": "Parcels",
+      "usages": "Usage areas"
+    },
+    "contributions": {
+      "openLandscape": "Open landscape",
+      "slope": "Slope contribution",
+      "steepSlope": "Steep slopes",
+      "base": "Base contribution",
+      "productionDifficulty": "Difficult production conditions",
+      "organic": "Organic farming",
+      "grasslandProduction": "Grassland-based production",
+      "qualityLevelOne": "Biodiversity area quality level I",
+      "qualityLevelTwo": "Biodiversity area quality level II",
+      "network": "Networking"
+    },
+    "groups": {
+      "culturalLandscape": "Cultural landscape",
+      "supplySecurity": "Supply security",
+      "biodiversity": "Biodiversity",
+      "productionSystems": "Production systems"
+    },
+    "zones": {
+      "31": "Valley zone",
+      "41": "Hill zone",
+      "51": "Mountain zone I",
+      "52": "Mountain zone II",
+      "53": "Mountain zone III",
+      "54": "Mountain zone IV",
+      "other": "Zone {{code}}"
+    },
+    "slope": {
+      "from18to35": "Slope 18–35 %",
+      "from35to50": "Slope 35–50 %",
+      "above50": "Slope > 50 %",
+      "above35": "Slope > 35 %"
+    },
+    "contract": {
+      "title": "Biodiversity contracts",
+      "yes": "yes",
+      "until": "until {{year}}",
+      "qualityLevelOneShort": "QI",
+      "qualityLevelTwoShort": "QII"
+    },
+    "facts": {
+      "unit": "Management unit",
+      "landRegisterParcels": "Land register parcels",
+      "zone": "Zone",
+      "area": "Area",
+      "areaManagedOf": "{{managed}} managed of {{total}}",
+      "cuttingDate": "Cutting date",
+      "networkMeasures": "Networking measures"
+    },
+    "metrics": {
+      "perAre": "Payments per are",
+      "total": "Total payments",
+      "contractEnd": "Next end of a biodiversity contract",
+      "perAreOf": "{{contribution}} per are"
+    },
+    "map": {
+      "colorBy": "Color by",
+      "legend": "Legend",
+      "from": "from {{value}}",
+      "geometryMissing": "Add the geometry export from the LAWIS portal for the map (betriebsansicht-kul.zip and betriebsansicht-bwe.zip).",
+      "showMap": "Show map",
+      "showSatellite": "Show satellite",
+      "below": "below {{value}}"
+    },
+    "search": {
+      "placeholder": "Search parcel or use",
+      "noResults": "No results"
+    },
+    "farmLevel": {
+      "toggle": "Spread farm-level payments over parcels",
+      "intro": "Not all direct payments are tied to an area. {{amount}} is paid for the whole farm, e.g. animal payments, landscape quality or the transition payment.",
+      "offTitle": "Off (default):",
+      "off": "Map and table only show what the canton pays for each area. Farm-level payments are listed separately under \"Payments\".",
+      "onTitle": "On:",
+      "on": "Farm-level payments are spread over all parcels by managed area, about {{perAre}}. The parcels then add up to the statement total.",
+      "assumption": "Spreading by area is an assumption made by Coltivio, not information from the canton."
+    },
+    "table": {
+      "summary": "{{units}} management units, {{usages}} usage areas and trees. Amounts in CHF.",
+      "csvUnits": "CSV parcels",
+      "csvUsages": "CSV usage areas",
+      "unit": "Parcel",
+      "localName": "Local name",
+      "area": "Area",
+      "totalWithShare": "Total incl. share",
+      "perAreUnit": "CHF/a",
+      "toggleUsages": "Usage areas of {{unit}}"
+    },
+    "payments": {
+      "totalTitle": "Direct payments {{year}}",
+      "fromFinalStatement": "according to the final statement",
+      "fromMainStatement": "according to the main statement, without transition payment",
+      "onAreas": "Spread over parcels",
+      "onFarm": "Farm level",
+      "onFarmExamples": "Animals, landscape quality, transition payment, canton",
+      "shareOfTotal": "{{percent}} % of the total",
+      "sourcesTitle": "Where the money comes from",
+      "deductions": "Deductions",
+      "timelineTitle": "Payouts",
+      "timeline": {
+        "advance": "Advance payment (June)",
+        "main": "Main payment (November)",
+        "alreadyPaid": "Already paid",
+        "otherPayments": "Other payments",
+        "final": "Final payment (December)"
+      },
+      "timelineHint": "Add the advance and main statements to see all payouts of the year.",
+      "farmLevelTitle": "Farm-level payments",
+      "notAllocated": "not spread",
+      "farmFactsTitle": "Farm information",
+      "detailsTitle": "Statement details",
+      "detailsDescription": "All calculations of the statement except the payments per parcel (see map and parcels).",
+      "otherDetails": "Other details"
+    },
+    "animals": {
+      "payments": "Animal payments",
+      "livestockUnitsTotal": "Livestock units total",
+      "roughageLivestockUnits": "Roughage-consuming livestock units",
+      "minimumStocking": "Minimum stocking (RLU)",
+      "livestockUnitsPerHectare": "Livestock units per ha of fertilisable area",
+      "species": "Species",
+      "countJanuary": "Head 1 Jan.",
+      "livestockUnitsPreviousYear": "LU avg. previous year",
+      "livestockUnitsSummering": "LU summering",
+      "selfDeclared": "self-declared",
+      "farmDataSheetHint": "Add the farm data sheet to see the whole livestock with head counts and livestock units.",
+      "byCategory": "Payments by animal category",
+      "blocks": {
+        "summering": "Summering payment",
+        "bts": "Animal-friendly housing (BTS)",
+        "raus": "Regular outdoor exercise (RAUS)",
+        "pasture": "Pasture payment"
+      }
+    },
+    "control": {
+      "noticesTitle": "Notices",
+      "reconciliationTitle": "Reconciliation with the statement",
+      "reconciliationDescription": "For each payment type the sum over all areas, compared with the statement total. Differences of a few cents come from rounding per line.",
+      "contribution": "Payment",
+      "computed": "Computed",
+      "statement": "Statement",
+      "difference": "Difference",
+      "statementTotal": "Statement total",
+      "matches": "matches",
+      "filesTitle": "Files",
+      "filesDescription": "The files are only loaded on this page. They are gone when you leave it.",
+      "reset": "Start over (remove all files)",
+      "formatsTitle": "Geometry formats"
+    },
+    "formats": {
+      "status": {
+        "supported": "supported",
+        "planned": "planned"
+      },
+      "lawis-kul": {
+        "label": "LAWIS – usage areas (kul_poly)",
+        "description": "LAWIS portal → export geometry data → betriebsansicht-kul.zip"
+      },
+      "lawis-bwe": {
+        "label": "LAWIS – management units (bwe_poly)",
+        "description": "LAWIS portal → export geometry data → betriebsansicht-bwe.zip"
+      },
+      "gelan": {
+        "label": "GELAN (BE, FR, SO)",
+        "description": "Export of the management units from GELAN"
+      },
+      "agis": {
+        "label": "AGIS / Agate cantons",
+        "description": "Usage area geodata of other cantons"
+      },
+      "geodienste": {
+        "label": "geodienste.ch – usage areas",
+        "description": "Public dataset of agricultural land use"
+      }
+    },
+    "documents": {
+      "finalStatement": "Final statement",
+      "mainStatement": "Main statement",
+      "advancePayment": "Advance payment",
+      "slopeList": "Area list slopes",
+      "cultureList": "Area list cultures",
+      "farmDataSheet": "Farm data sheet",
+      "geometry": {
+        "usages": "Geometry usage areas",
+        "units": "Geometry management units"
+      },
+      "statementSummary": "{{count}} detail blocks, {{language}}",
+      "languages": {
+        "de": "German",
+        "it": "Italian"
+      },
+      "usageCount_one": "{{count}} usage area",
+      "usageCount_other": "{{count}} usage areas",
+      "unitCount_one": "{{count}} management unit",
+      "unitCount_other": "{{count}} management units",
+      "cultureListSummary": "{{count}} entries incl. trees",
+      "farmDataSheetSummary": "{{animals}} animal categories, {{programs}} programmes registered"
+    },
+    "warnings": {
+      "missingCultureList": "Without the area list cultures, trees, cutting dates and contract periods are missing.",
+      "missingAreaList": "No area list added: payments cannot be spread over areas.",
+      "statementRowWithoutUsage": "{{block}}: {{unitNumber}} {{label}} ({{quantity}} a) without a matching usage area",
+      "missingSlopeList": "{{contribution}}: area list slopes missing, the payment stays at farm level.",
+      "organicSplitByArea": "Organic payment with several rates: spread by area.",
+      "totalMismatch": "Sum of the payments ({{computed}}) differs from the statement total ({{official}}).",
+      "usagesWithoutGeometry": "{{count}} usage areas without geometry (GeoID not in the export): {{geoIds}}",
+      "geometriesWithoutUsage": "{{count}} areas in the geometry export are missing from the lists (e.g. changes in the following year).",
+      "geometryYearMismatch": "The geometry export is for {{exportYears}}, the statement for {{statementYear}}. Areas changed since then are missing on the map."
+    },
+    "errors": {
+      "slopeListUnreadable": "Area list slopes: table could not be read.",
+      "cultureListUnreadable": "Area list cultures: table could not be read.",
+      "statementNotRecognized": "No main or final statement of direct payments recognised.",
+      "statementUnreadable": "Statement: overview or details not found.",
+      "advancePaymentUnreadable": "Advance payment: amount not found.",
+      "unsupportedProjection": "Only Swiss coordinates (LV95/LV03) are supported.",
+      "invalidShapefile": "Not a valid shapefile.",
+      "unsupportedShapeType": "Geometry type {{shapeType}} is not supported (polygons only).",
+      "shapefileRecordMismatch": "{{fileName}}: number of geometries and attributes does not match."
+    },
+    "problems": {
+      "notRecognized": "Document not recognised. Supported are the PDFs from the LAWIS portal.",
+      "unsupportedFileType": "File type not supported (PDF or shapefile ZIP).",
+      "unknownGeometryFormat": "Unknown geometry format.",
+      "incompleteShapefile": "No complete shapefile found (.shp and .dbf needed)."
+    },
+    "upload": {
+      "intro": "Analyse your direct payments by adding the PDFs and the geometry export from your cantonal agricultural portal.",
+      "privacyTitle": "Your data stays on your device.",
+      "privacyText": "The files are only read and analysed here in the browser. Nothing is sent to a server or stored; everything is gone when you leave the page.",
+      "providerTitle": "Your canton's agricultural portal",
+      "selected": "Selected",
+      "comingSoon": "Coming soon",
+      "providers": {
+        "lawis": {
+          "name": "LAWIS"
+        },
+        "gelan": {
+          "name": "GELAN"
+        },
+        "agis": {
+          "name": "AGIS / Agate"
+        }
+      },
+      "dropTitle": "Drag {{provider}} files here or choose them",
+      "dropHint": "PDFs and ZIPs, all at once is fine",
+      "reading": "Reading files …",
+      "requirementsTitle": "Documents from {{provider}}",
+      "optional": "(optional)",
+      "requirements": {
+        "statement": {
+          "label": "Final or main statement",
+          "hint": "Direct payments decision (PDF), December or November"
+        },
+        "slopeList": {
+          "label": "Area list slopes",
+          "hint": "LAWIS portal → areas → area list slopes (PDF)"
+        },
+        "cultureList": {
+          "label": "Area list cultures",
+          "hint": "LAWIS portal → areas → area list (PDF): trees, cutting dates, contract periods"
+        },
+        "usageGeometry": {
+          "label": "Geometry usage areas",
+          "hint": "LAWIS portal → export geometry data → betriebsansicht-kul.zip"
+        },
+        "unitGeometry": {
+          "label": "Geometry management units",
+          "hint": "betriebsansicht-bwe.zip, for the parcel outlines"
+        },
+        "farmDataSheet": {
+          "label": "Farm data sheet",
+          "hint": "LAWIS portal → farm data sheet (PDF): livestock and registered programmes"
+        },
+        "advancePayment": {
+          "label": "Advance payment",
+          "hint": "Advance payment decision (PDF), for the payout overview"
+        }
+      },
+      "testedHint": "So far only tested with documents from Grisons. Help us make this available for other cantons and agricultural portals: write to <mail>support@coltivio.ch</mail>."
+    },
+    "csv": {
+      "unit": "Parcel",
+      "localName": "Local name",
+      "municipality": "Municipality",
+      "areaManaged": "Ares managed",
+      "areaTotal": "Ares total",
+      "totalOnAreas": "Total per parcel",
+      "perAre": "CHF/a",
+      "farmLevelShare": "Share of farm-level payments (by area)",
+      "landRegisterParcels": "Land register parcels",
+      "zone": "Zone",
+      "code": "Code",
+      "usage": "Use",
+      "trees": "Trees",
+      "slope18to35": "Ares 18-35%",
+      "slope35to50": "Ares 35-50%",
+      "slopeAbove50": "Ares >50%",
+      "cuttingDate": "Cutting date",
+      "qualityLevelOneUntil": "QI until",
+      "qualityLevelTwoUntil": "QII until",
+      "networkUntil": "Networking until"
+    },
+    "units": {
+      "francsPerAre": "CHF/a",
+      "francs": "CHF"
+    },
+    "noticeCount_one": "{{count}} notice",
+    "noticeCount_other": "{{count}} notices",
+    "unitNotFound": "This parcel is not in the loaded files."
   }
 }
