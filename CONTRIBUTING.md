@@ -6,14 +6,13 @@ Thanks for your interest in contributing. Coltivio is built by a small team of f
 
 - For bug fixes and small improvements, open a PR directly.
 - For new features or larger changes, open an issue first to discuss the approach.
-- By contributing, you agree your work will be licensed under the same [AGPL-3.0 + Commons Clause](./LICENSE) terms as the rest of the project.
 
 ## Setup
 
 **Prerequisites:** Node.js 20+, pnpm 9+
 
 ```sh
-git clone https://github.com/coltivio/coltivio-web
+git clone https://github.com/agricoltivio/coltivio-web
 cd coltivio-web
 pnpm install
 ```
@@ -72,3 +71,19 @@ Translations are in `src/i18n/locales/{de,fr,it,en}.json`. Please add entries fo
 4. Open a PR with a clear description of what and why
 
 PRs are merged with **squash merge** — commit history on your branch doesn't matter, only the PR title and description do.
+
+## License
+
+Coltivio is published under the GNU Affero General Public License, version 3,
+with an additional app-store distribution permission and a trademark term. See
+[LICENSE](LICENSE) for the full terms and [LICENSE-AGPL](LICENSE-AGPL) for the
+AGPL text.
+
+Contributions are accepted under the Coltivio Contributor License Agreement,
+see [CLA.md](CLA.md). In short: you keep the copyright in your contribution, and
+you grant Verein AgriColtivio a perpetual, sublicensable license to distribute
+it, including under a future license adopted by the association's general
+assembly under Art. 15 of its statutes.
+
+The CLA has to be accepted once, on your first pull request. Contributions are
+voluntary and create no claim to remuneration.
