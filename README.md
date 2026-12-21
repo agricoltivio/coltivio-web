@@ -60,4 +60,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-[AGPL-3.0 with Commons Clause](./LICENSE) — free to use and self-host, not for resale.
+Licensed under the [GNU Affero General Public License v3.0](./LICENSE-AGPL) with an additional app-store distribution permission and a trademark term. The licensor is Verein AgriColtivio. See [LICENSE](./LICENSE) for the full terms and [CLA.md](./CLA.md) for contributions.
