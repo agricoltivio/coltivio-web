@@ -16,26 +16,26 @@ describe("LAWIS area lists", () => {
     );
     expect(totalArea).toBeCloseTo(4871.97, 2);
 
-    const forcaRocca = slopeList.usages.find(
+    const multiParcelUsage = slopeList.usages.find(
       (usage) => usage.geoId === "7033345",
     );
-    expect(forcaRocca?.landRegisterParcels).toEqual([
+    expect(multiParcelUsage?.landRegisterParcels).toEqual([
       "952",
       "956",
       "294",
       "299",
     ]);
-    expect(forcaRocca?.managed).toEqual({
+    expect(multiParcelUsage?.managed).toEqual({
       below18: 1.11,
       from18to35: 25.26,
       from35to50: 39.42,
       above50: 24.24,
     });
 
-    const scata = slopeList.usages.find(
+    const unmanagedUnit = slopeList.usages.find(
       (usage) => usage.unitNumber === "9303.898.0",
     );
-    expect(scata?.unmanaged).toEqual({
+    expect(unmanagedUnit?.unmanaged).toEqual({
       below18: 0,
       from18to35: 0,
       from35to50: 11.34,
@@ -77,10 +77,10 @@ describe("LAWIS area lists", () => {
       45,
     );
 
-    const calvari = cultureList.usages.find(
+    const contractUsage = cultureList.usages.find(
       (usage) => usage.geoId === "9636929461",
     );
-    expect(calvari).toMatchObject({
+    expect(contractUsage).toMatchObject({
       unitNumber: "9303.956.0",
       zoneCode: 53,
       usageCode: "0611",
@@ -90,10 +90,10 @@ describe("LAWIS area lists", () => {
       qualityLevelTwo: { quantity: 38.52, endYear: 2030 },
       network: { quantity: 38.52, endYear: 2030, codes: "9, Z1.2" },
     });
-    const forcaRocca = cultureList.usages.find(
+    const multiParcelUsage = cultureList.usages.find(
       (usage) => usage.geoId === "7033345",
     );
-    expect(forcaRocca?.landRegisterParcels).toEqual([
+    expect(multiParcelUsage?.landRegisterParcels).toEqual([
       "952",
       "956",
       "294",
@@ -109,9 +109,12 @@ describe("LAWIS area lists", () => {
       geoId: "566374",
       areaOutsideAgriculturalLand: 2460,
     });
-    const scata = cultureList.usages.find(
+    const unmanagedUnit = cultureList.usages.find(
       (usage) => usage.unitNumber === "9303.898.0",
     );
-    expect(scata).toMatchObject({ areaManaged: 0, areaUnmanaged: 18.75 });
+    expect(unmanagedUnit).toMatchObject({
+      areaManaged: 0,
+      areaUnmanaged: 18.75,
+    });
   });
 });

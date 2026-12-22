@@ -46,6 +46,18 @@ const FILL_LAYER = "direct-payment-areas-fill";
 
 type Bounds = [number, number, number, number];
 
+// Without the unit layer one unit is drawn as several usage polygons sharing its id, so a selection can match
+// several areas
+function selectedGeometries(
+  areas: MapArea[],
+  selectedId: string | null,
+): MultiPolygonGeometry[] {
+  if (selectedId === null) return [];
+  return areas
+    .filter((area) => area.id === selectedId)
+    .map((area) => area.geometry);
+}
+
 function boundsOf(geometries: MultiPolygonGeometry[]): Bounds | null {
   if (geometries.length === 0) return null;
   const [west, south, east, north] = turf.bbox(
@@ -61,6 +73,9 @@ function fillColorExpression(
 ): maplibregl.ExpressionSpecification | string {
   const [firstClass, ...otherClasses] = colorClasses;
   if (!firstClass) return NO_DATA_COLOR;
+  // "step" needs at least one stop; a single class (e.g. a flat rate per are) is one color
+  if (otherClasses.length === 0)
+    return ["case", ["has", "value"], firstClass.color, NO_DATA_COLOR];
   const steps: Array<string | number> = [];
   for (const colorClass of otherClasses)
     steps.push(colorClass.from, colorClass.color);
@@ -145,14 +160,12 @@ export function DirectPaymentsMap({
     bounds: Bounds | null;
     selected: boolean;
   }>(() => {
-    const selectedArea = areas.find((area) => area.id === selectedId);
+    const selected = selectedGeometries(areas, selectedId);
     return {
       bounds: boundsOf(
-        selectedArea
-          ? [selectedArea.geometry]
-          : areas.map((area) => area.geometry),
+        selected.length > 0 ? selected : areas.map((area) => area.geometry),
       ),
-      selected: selectedArea !== undefined,
+      selected: selected.length > 0,
     };
   });
 
@@ -243,12 +256,13 @@ export function DirectPaymentsMap({
     );
     map.removeFeatureState({ source: SOURCE_ID });
     hoveredIndexRef.current = null;
-    const selectedIndex = areas.findIndex((area) => area.id === selectedId);
-    if (selectedIndex >= 0)
-      map.setFeatureState(
-        { source: SOURCE_ID, id: selectedIndex },
-        { selected: true },
-      );
+    areas.forEach((area, index) => {
+      if (area.id === selectedId)
+        map.setFeatureState(
+          { source: SOURCE_ID, id: index },
+          { selected: true },
+        );
+    });
   }, [loaded, featureCollection, areas, colorClasses, selectedId]);
 
   // a focus request (search, "show on map") zooms to the selected area once it is on the map
@@ -256,11 +270,11 @@ export function DirectPaymentsMap({
   useEffect(() => {
     const map = mapRef.current?.getMap();
     if (!map || !loaded || focusRequest === handledFocusRef.current) return;
-    const selected = areas.find((area) => area.id === selectedId);
-    if (!selected) return;
+    const selected = selectedGeometries(areas, selectedId);
+    if (selected.length === 0) return;
     handledFocusRef.current = focusRequest;
     onFocusHandled?.(focusRequest);
-    const bounds = boundsOf([selected.geometry]);
+    const bounds = boundsOf(selected);
     if (bounds)
       map.fitBounds(bounds, { padding: 120, maxZoom: 17, duration: 700 });
   }, [loaded, focusRequest, areas, selectedId, onFocusHandled]);
@@ -276,9 +290,7 @@ export function DirectPaymentsMap({
     const map = mapRef.current?.getMap();
     if (!map || !loaded || selectedId === lastSelectedIdRef.current) return;
     lastSelectedIdRef.current = selectedId;
-    const selected = areasRef.current.find((area) => area.id === selectedId);
-    if (!selected) return;
-    const bounds = boundsOf([selected.geometry]);
+    const bounds = boundsOf(selectedGeometries(areasRef.current, selectedId));
     if (!bounds) return;
     const view = map.getBounds();
     const visible =

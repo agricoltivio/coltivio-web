@@ -31,35 +31,35 @@ describe("farm data sheet", () => {
       code: "1461",
       name: "Milchziegen",
       source: "tvd",
-      count: 23,
-      livestockUnits: 2.451,
-      summeringLivestockUnits: 2.0099,
+      count: 69,
+      livestockUnits: 7.353,
+      summeringLivestockUnits: 6.0297,
     });
     expect(
       sheet.animals.find((animal) => animal.code === "1262"),
     ).toMatchObject({
       name: "Pferdegattung: weibliche und kastrierte männliche Tiere, über 900 Tage alt, Widerristhöhe bis 148 cm",
-      count: 3,
-      livestockUnits: 1.3281,
+      count: 9,
+      livestockUnits: 3.9843,
       summeringLivestockUnits: null,
     });
     expect(
       sheet.animals.find((animal) => animal.code === "1356"),
-    ).toMatchObject({ count: null, livestockUnits: 0.0311 });
+    ).toMatchObject({ count: null, livestockUnits: 0.0933 });
     expect(
       sheet.animals.find((animal) => animal.code === "1753"),
     ).toMatchObject({
       source: "selfDeclared",
-      count: 7,
-      livestockUnits: 0.06,
+      count: 21,
+      livestockUnits: 0.18,
     });
 
     const figure = (label: string) =>
       sheet.keyFigures.find((keyFigure) => keyFigure.label === label)?.value;
-    expect(figure("Ziegen")).toBe(5.5724);
-    expect(figure("Ist GVE total")).toBe(7.4027);
-    expect(figure("GVE / ha düngbare Fläche")).toBe(0.7231);
-    expect(figure("MTB GMF (RGVE)")).toBe(3.436);
+    expect(figure("Ziegen")).toBe(16.7172);
+    expect(figure("Ist GVE total")).toBe(22.2081);
+    expect(figure("GVE / ha düngbare Fläche")).toBe(2.1693);
+    expect(figure("MTB GMF (RGVE)")).toBe(10.308);
     expect(figure("Düngbare Fläche")).toBe(2010.6);
     expect(figure("standortgerechte Einzelbäume")).toBe(13);
     expect(

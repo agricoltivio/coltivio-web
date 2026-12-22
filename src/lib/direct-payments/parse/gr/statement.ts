@@ -228,7 +228,8 @@ function parseSummary(lines: TextLine[]): {
         openSection = null;
       } else if (openSection && lastNumber.right <= ITEM_AMOUNT_MAX_RIGHT) {
         openSection.items.push({ label, amount });
-      } else if (GRAND_TOTAL_LABEL.test(label)) {
+      } else if (GRAND_TOTAL_LABEL.test(label) || grandTotals.length > 0) {
+        // after the grand total only totals follow (already paid, balance, clawback), never another section
         grandTotals.push({ label, amount });
       } else {
         // a section consisting of its title and amount only

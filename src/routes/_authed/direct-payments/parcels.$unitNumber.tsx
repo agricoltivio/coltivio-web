@@ -28,16 +28,25 @@ function DirectPaymentsParcelPage() {
     result.units.find((candidate) => candidate.unitNumber === unitNumber) ??
     null;
 
-  // colors over all usage areas of the farm, so parcels compare with each other
+  // colors over all usage areas of the farm, so parcels compare with each other; without the usage layer the
+  // page draws the unit outline, so the classes come from the units instead
   const colorClasses = useMemo(() => {
-    const values = result.usages
+    const perAre = (amounts: {
+      total: number;
+      farmLevelShare: number;
+      areaManaged: number;
+    }) =>
+      (amounts.total + (includeFarmLevel ? amounts.farmLevelShare : 0)) /
+      amounts.areaManaged;
+    const usageValues = result.usages
       .filter((usage) => usage.geometry && usage.areaManaged > 0)
-      .map(
-        (usage) =>
-          (usage.total + (includeFarmLevel ? usage.farmLevelShare : 0)) /
-          usage.areaManaged,
-      );
-    return niceClasses(values);
+      .map(perAre);
+    if (usageValues.length > 0) return niceClasses(usageValues);
+    return niceClasses(
+      result.units
+        .filter((candidate) => candidate.geometry && candidate.areaManaged > 0)
+        .map(perAre),
+    );
   }, [result, includeFarmLevel]);
 
   if (!unit)

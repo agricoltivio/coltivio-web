@@ -53,7 +53,7 @@ export function formatLivestockUnits(value: number): string {
   }).format(value);
 }
 
-// "3837.2080.0" (municipality, parcel, suffix) → "2080"; a non-zero suffix stays ("3837.2064.1" → "2064.1")
+// "9999.1080.0" (municipality, parcel, suffix) → "1080"; a non-zero suffix stays ("9999.1064.1" → "1064.1")
 export function shortUnitNumber(unitNumber: string): string {
   const parts = unitNumber.split(".");
   if (parts.length !== 3) return unitNumber;

@@ -495,7 +495,8 @@ export function calculate(input: CalculationInput): CalculationResult {
       for (const row of block.rows) {
         const rate = rowRate(row) ?? 0;
         if (/ohne|senza/i.test(row.label)) fullRate = rate;
-        else reducedRate = rate;
+        // other rows (e.g. open arable land on mixed farms) must not overwrite the biodiversity grassland rate
+        else if (/\b(BFF|SPB)\b/i.test(row.label)) reducedRate = rate;
       }
       for (const usage of eligibleAreaUsages) {
         if (!isPermanentGrassland(usage.usageCode)) continue;
@@ -510,10 +511,10 @@ export function calculate(input: CalculationInput): CalculationResult {
         const zoneCode = zoneCodeFromLabel(row.label);
         const rate = rowRate(row);
         if (zoneCode === null || rate === null) continue;
-        rates.set(
-          `${zoneCode}:${/ohne|senza/i.test(row.label) ? "full" : "reduced"}`,
-          rate,
-        );
+        // as for the base contribution: only grassland rows with or without biodiversity areas count
+        if (/ohne|senza/i.test(row.label)) rates.set(`${zoneCode}:full`, rate);
+        else if (/\b(BFF|SPB)\b/i.test(row.label))
+          rates.set(`${zoneCode}:reduced`, rate);
       }
       for (const usage of eligibleAreaUsages) {
         if (!isPermanentGrassland(usage.usageCode)) continue;

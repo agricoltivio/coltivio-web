@@ -15,10 +15,14 @@ export interface ShapefileDataset {
 }
 
 const POLYGON_TYPES = new Set([5, 15, 25]);
+// far above any farm, they only stop corrupt files from allocating without limit
+const MAX_RECORDS = 50_000;
+const MAX_PARTS_PER_SHAPE = 10_000;
+const MAX_POINTS_PER_SHAPE = 200_000;
 
 export function readShp(bytes: Uint8Array): Array<PlanarRing[][] | null> {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (view.getInt32(0, false) !== 9994)
+  if (bytes.byteLength < 100 || view.getInt32(0, false) !== 9994)
     throw new DirectPaymentsError("invalidShapefile");
   const shapes: Array<PlanarRing[][] | null> = [];
   let offset = 100;
@@ -26,12 +30,29 @@ export function readShp(bytes: Uint8Array): Array<PlanarRing[][] | null> {
     // record header is big endian, content length counted in 16 bit words
     const contentLength = view.getInt32(offset + 4, false) * 2;
     const contentStart = offset + 8;
+    // every record holds at least its shape type; a zero or negative length would never advance the offset
+    if (
+      contentLength < 4 ||
+      contentStart + contentLength > bytes.byteLength ||
+      shapes.length >= MAX_RECORDS
+    )
+      throw new DirectPaymentsError("invalidShapefile");
     const shapeType = view.getInt32(contentStart, true);
     if (shapeType === 0) {
       shapes.push(null);
     } else if (POLYGON_TYPES.has(shapeType)) {
+      if (contentLength < 44) throw new DirectPaymentsError("invalidShapefile");
       const partCount = view.getInt32(contentStart + 36, true);
       const pointCount = view.getInt32(contentStart + 40, true);
+      // the parts and points must fit into the record
+      if (
+        partCount < 0 ||
+        partCount > MAX_PARTS_PER_SHAPE ||
+        pointCount < 0 ||
+        pointCount > MAX_POINTS_PER_SHAPE ||
+        44 + partCount * 4 + pointCount * 16 > contentLength
+      )
+        throw new DirectPaymentsError("invalidShapefile");
       const partsStart = contentStart + 44;
       const pointsStart = partsStart + partCount * 4;
       const rings: PlanarRing[] = [];
@@ -41,6 +62,8 @@ export function readShp(bytes: Uint8Array): Array<PlanarRing[][] | null> {
           partIndex + 1 < partCount
             ? view.getInt32(partsStart + (partIndex + 1) * 4, true)
             : pointCount;
+        if (firstPoint < 0 || firstPoint > endPoint || endPoint > pointCount)
+          throw new DirectPaymentsError("invalidShapefile");
         const ring: PlanarRing = [];
         for (let pointIndex = firstPoint; pointIndex < endPoint; pointIndex++) {
           const pointOffset = pointsStart + pointIndex * 16;
@@ -111,10 +134,21 @@ export function readDbf(
   bytes: Uint8Array,
   encoding: string | null,
 ): { fieldNames: string[]; records: Array<Record<string, string>> } {
+  if (bytes.byteLength < 32) throw new DirectPaymentsError("invalidShapefile");
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const recordCount = view.getUint32(4, true);
   const headerLength = view.getUint16(8, true);
   const recordLength = view.getUint16(10, true);
+  // a header claiming more records than the file holds would loop over millions of empty records
+  if (
+    headerLength < 32 ||
+    headerLength > bytes.byteLength ||
+    recordCount > MAX_RECORDS ||
+    (recordCount > 0 &&
+      (recordLength < 1 ||
+        headerLength + recordCount * recordLength > bytes.byteLength))
+  )
+    throw new DirectPaymentsError("invalidShapefile");
   const fields: Array<{ name: string; length: number }> = [];
   const asciiDecoder = new TextDecoder("ascii");
   for (

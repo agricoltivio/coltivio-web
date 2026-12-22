@@ -3,7 +3,7 @@ import { isSwissNumber } from "../numbers";
 
 // Shared reader for the two LAWIS area lists ("Flächenverzeichnis: Kulturen" and "... Hang- und Steillagen").
 // Both are tables with one row per usage (Nutzung), grouped under a management unit header such as
-// "3837.2021.0 Motascia". Cells that do not fit wrap onto the following lines (GeoID, parcel numbers, codes).
+// "9999.1021.0 Flur 1". Cells that do not fit wrap onto the following lines (GeoID, parcel numbers, codes).
 
 export interface ColumnSpec {
   key: string;
