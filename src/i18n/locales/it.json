@@ -123,7 +123,9 @@
     "users": "Utenti",
     "sowings": "Semina",
     "seeds": "Sementi",
-    "journal": "Diario"
+    "journal": "Diario",
+    "directPayments": "Pagamenti diretti",
+    "beta": "Beta"
   },
   "animals": {
     "title": "Animali",
@@ -2244,5 +2246,350 @@
     "weightLoadFailed": "Non è stato possibile caricare il peso",
     "amountInvalid": "La quantità deve essere un numero maggiore o uguale a 0.",
     "calendarLoadFailed": "Non è stato possibile caricare il calendario."
+  },
+  "directPayments": {
+    "title": "Pagamenti diretti",
+    "titleWithYear": "Pagamenti diretti {{year}}",
+    "source": "Fonte: {{provider}}",
+    "addFiles": "Aggiungi file",
+    "allUnits": "Tutte le particelle",
+    "showOnMap": "Mostra sulla mappa",
+    "total": "Totale",
+    "perAre": "Per ara",
+    "area": "Superficie",
+    "usage": "Utilizzazione",
+    "noValue": "nessun valore",
+    "farmLevelShare": "Quota contributi aziendali",
+    "noAreaContributions": "Nessun contributo legato alla superficie.",
+    "contributionsTitle": "Contributi",
+    "unitNumber": "Particella {{number}}",
+    "managementUnit": "Unità di gestione {{number}}",
+    "landRegisterParcels_one": "Fondo {{parcels}}",
+    "landRegisterParcels_other": "Fondi {{parcels}}",
+    "trees_one": "{{count}} albero",
+    "trees_other": "{{count}} alberi",
+    "usageKicker": "Superficie utilizzata · codice {{code}}",
+    "matchedFromStatementOnly": "Trovato solo nel conteggio, senza voce nell'elenco delle superfici.",
+    "tabs": {
+      "map": "Mappa",
+      "table": "Particelle",
+      "animals": "Animali",
+      "payments": "Pagamenti",
+      "control": "Controllo"
+    },
+    "level": {
+      "units": "Particelle",
+      "usages": "Superfici utilizzate"
+    },
+    "contributions": {
+      "openLandscape": "Apertura del paesaggio",
+      "slope": "Contributo di declività",
+      "steepSlope": "Zone in forte pendenza",
+      "base": "Contributo di base",
+      "productionDifficulty": "Difficoltà di produzione",
+      "organic": "Agricoltura biologica",
+      "grasslandProduction": "PLCSI",
+      "qualityLevelOne": "SPB livello qualitativo I",
+      "qualityLevelTwo": "SPB livello qualitativo II",
+      "network": "Interconnessione"
+    },
+    "groups": {
+      "culturalLandscape": "Paesaggio rurale",
+      "supplySecurity": "Sicurezza dell'approvvigionamento",
+      "biodiversity": "Biodiversità",
+      "productionSystems": "Sistemi di produzione"
+    },
+    "zones": {
+      "31": "Zona di pianura",
+      "41": "Zona collinare",
+      "51": "Zona di montagna I",
+      "52": "Zona di montagna II",
+      "53": "Zona di montagna III",
+      "54": "Zona di montagna IV",
+      "other": "Zona {{code}}"
+    },
+    "slope": {
+      "from18to35": "Pendenza 18–35 %",
+      "from35to50": "Pendenza 35–50 %",
+      "above50": "Pendenza > 50 %",
+      "above35": "Pendenza > 35 %"
+    },
+    "contract": {
+      "title": "Contratti SPB",
+      "yes": "sì",
+      "until": "fino al {{year}}",
+      "qualityLevelOneShort": "QI",
+      "qualityLevelTwoShort": "QII"
+    },
+    "facts": {
+      "unit": "Unità di gestione",
+      "landRegisterParcels": "Fondi",
+      "zone": "Zona",
+      "area": "Superficie",
+      "areaManagedOf": "{{managed}} gestiti su {{total}}",
+      "cuttingDate": "Data di sfalcio",
+      "networkMeasures": "Misure di interconnessione"
+    },
+    "metrics": {
+      "perAre": "Contributi per ara",
+      "total": "Contributi totali",
+      "contractEnd": "Prossima scadenza di un contratto SPB",
+      "perAreOf": "{{contribution}} per ara"
+    },
+    "map": {
+      "colorBy": "Colora per",
+      "legend": "Legenda",
+      "from": "da {{value}}",
+      "geometryMissing": "Per la mappa aggiungi l'esportazione delle geometrie dal portale LAWIS (betriebsansicht-kul.zip e betriebsansicht-bwe.zip).",
+      "showMap": "Mostra mappa",
+      "showSatellite": "Mostra satellite",
+      "below": "meno di {{value}}"
+    },
+    "search": {
+      "placeholder": "Cerca particella o utilizzazione",
+      "noResults": "Nessun risultato"
+    },
+    "farmLevel": {
+      "toggle": "Ripartire i contributi aziendali sulle particelle",
+      "intro": "Non tutti i pagamenti diretti sono legati a una superficie. {{amount}} sono versati per l'intera azienda, p. es. contributi per gli animali, qualità del paesaggio o contributo di transizione.",
+      "offTitle": "Disattivato (predefinito):",
+      "off": "Mappa e tabella mostrano solo quanto il Cantone paga per ogni superficie. I contributi aziendali sono elencati a parte sotto «Pagamenti».",
+      "onTitle": "Attivato:",
+      "on": "I contributi aziendali vengono ripartiti su tutte le particelle in base alla superficie gestita, circa {{perAre}}. La somma delle particelle corrisponde così al totale del conteggio.",
+      "assumption": "La ripartizione in base alla superficie è un'ipotesi di Coltivio, non un'indicazione del Cantone."
+    },
+    "table": {
+      "summary": "{{units}} unità di gestione, {{usages}} superfici utilizzate e alberi. Importi in fr.",
+      "csvUnits": "CSV particelle",
+      "csvUsages": "CSV superfici utilizzate",
+      "unit": "Particella",
+      "localName": "Nome locale",
+      "area": "Superficie",
+      "totalWithShare": "Totale incl. quota",
+      "perAreUnit": "fr./a",
+      "toggleUsages": "Superfici utilizzate di {{unit}}"
+    },
+    "payments": {
+      "totalTitle": "Pagamenti diretti {{year}}",
+      "fromFinalStatement": "secondo il conteggio finale",
+      "fromMainStatement": "secondo il conteggio principale, senza contributo di transizione",
+      "onAreas": "Ripartito sulle particelle",
+      "onFarm": "Livello aziendale",
+      "onFarmExamples": "Animali, qualità del paesaggio, contributo di transizione, Cantone",
+      "shareOfTotal": "{{percent}} % del totale",
+      "sourcesTitle": "Da dove arrivano i soldi",
+      "deductions": "Deduzioni",
+      "timelineTitle": "Versamenti",
+      "timeline": {
+        "advance": "Acconto (giugno)",
+        "main": "Pagamento principale (novembre)",
+        "alreadyPaid": "Già versato",
+        "otherPayments": "Altri pagamenti",
+        "final": "Pagamento finale (dicembre)"
+      },
+      "timelineHint": "Aggiungi l'acconto e il conteggio principale per vedere tutti i versamenti dell'anno.",
+      "farmLevelTitle": "Contributi a livello aziendale",
+      "notAllocated": "non ripartito",
+      "farmFactsTitle": "Dati dell'azienda",
+      "detailsTitle": "Dettagli del conteggio",
+      "detailsDescription": "Tutti i calcoli del conteggio tranne i contributi per particella (vedi mappa e particelle).",
+      "otherDetails": "Altre indicazioni"
+    },
+    "animals": {
+      "payments": "Contributi per gli animali",
+      "livestockUnitsTotal": "UBG totale",
+      "roughageLivestockUnits": "UBG che consumano foraggio grezzo",
+      "minimumStocking": "Carico minimo di animali (UBGFG)",
+      "livestockUnitsPerHectare": "UBG per ha di superficie concimabile",
+      "species": "Specie",
+      "countJanuary": "Capi 1° gen.",
+      "livestockUnitsPreviousYear": "UBG Ø anno precedente",
+      "livestockUnitsSummering": "UBG estivazione",
+      "selfDeclared": "autodichiarazione",
+      "farmDataSheetHint": "Con la scheda dei dati aziendali qui appare l'intero effettivo con numero di capi e UBG.",
+      "byCategory": "Contributi per categoria di animali",
+      "blocks": {
+        "summering": "Contributo di alpeggio",
+        "bts": "SSRA",
+        "raus": "URA",
+        "pasture": "Contributo per il pascolo"
+      }
+    },
+    "control": {
+      "noticesTitle": "Avvisi",
+      "reconciliationTitle": "Confronto con il conteggio",
+      "reconciliationDescription": "Per ogni tipo di contributo la somma su tutte le superfici, confrontata con il totale del conteggio. Differenze di pochi centesimi derivano dall'arrotondamento per riga.",
+      "contribution": "Contributo",
+      "computed": "Calcolato",
+      "statement": "Conteggio",
+      "difference": "Differenza",
+      "statementTotal": "Totale conteggio",
+      "matches": "corrisponde",
+      "filesTitle": "File",
+      "filesDescription": "I file sono caricati solo in questa scheda del browser. Spariscono dopo aver ricaricato la pagina o essersi disconnessi.",
+      "reset": "Ricomincia (rimuovi tutti i file)",
+      "formatsTitle": "Formati delle geometrie"
+    },
+    "formats": {
+      "status": {
+        "supported": "supportato",
+        "planned": "previsto"
+      },
+      "lawis-kul": {
+        "label": "LAWIS – superfici utilizzate (kul_poly)",
+        "description": "Portale LAWIS → esporta geometrie → betriebsansicht-kul.zip"
+      },
+      "lawis-bwe": {
+        "label": "LAWIS – unità di gestione (bwe_poly)",
+        "description": "Portale LAWIS → esporta geometrie → betriebsansicht-bwe.zip"
+      },
+      "gelan": {
+        "label": "GELAN (BE, FR, SO)",
+        "description": "Esportazione delle unità di gestione da GELAN"
+      },
+      "agis": {
+        "label": "AGIS / Cantoni Agate",
+        "description": "Geodati delle superfici utilizzate di altri Cantoni"
+      },
+      "geodienste": {
+        "label": "geodienste.ch – superfici utilizzate",
+        "description": "Set di dati pubblico della gestione agricola"
+      }
+    },
+    "documents": {
+      "finalStatement": "Conteggio finale",
+      "mainStatement": "Conteggio principale",
+      "advancePayment": "Acconto",
+      "slopeList": "Elenco delle superfici in pendenza",
+      "cultureList": "Elenco delle superfici per coltura",
+      "farmDataSheet": "Scheda dei dati aziendali",
+      "geometry": {
+        "usages": "Geometria superfici utilizzate",
+        "units": "Geometria unità di gestione"
+      },
+      "statementSummary": "{{count}} blocchi di dettaglio, {{language}}",
+      "languages": {
+        "de": "tedesco",
+        "it": "italiano"
+      },
+      "usageCount_one": "{{count}} superficie utilizzata",
+      "usageCount_other": "{{count}} superfici utilizzate",
+      "unitCount_one": "{{count}} unità di gestione",
+      "unitCount_other": "{{count}} unità di gestione",
+      "cultureListSummary": "{{count}} voci, alberi compresi",
+      "farmDataSheetSummary": "{{animals}} categorie di animali, {{programs}} programmi annunciati"
+    },
+    "warnings": {
+      "missingCultureList": "Senza l'elenco delle superfici per coltura mancano alberi, date di sfalcio e durate dei contratti.",
+      "missingAreaList": "Nessun elenco delle superfici aggiunto: i contributi non possono essere ripartiti sulle superfici.",
+      "statementRowWithoutUsage": "{{block}}: {{unitNumber}} {{label}} ({{quantity}} a) senza superficie utilizzata corrispondente",
+      "missingSlopeList": "{{contribution}}: manca l'elenco delle superfici in pendenza, il contributo resta a livello aziendale.",
+      "organicSplitByArea": "Contributo bio con più aliquote: ripartito in base alla superficie.",
+      "totalMismatch": "La somma dei contributi ({{computed}}) differisce dal totale del conteggio ({{official}}).",
+      "usagesWithoutGeometry": "{{count}} superfici utilizzate senza geometria (GeoID non nell'esportazione): {{geoIds}}",
+      "geometriesWithoutUsage": "{{count}} superfici dell'esportazione delle geometrie mancano negli elenchi (p. es. modifiche nell'anno successivo).",
+      "geometryYearMismatch": "L'esportazione delle geometrie è per il {{exportYears}}, il conteggio per il {{statementYear}}. Le superfici modificate nel frattempo mancano sulla mappa."
+    },
+    "errors": {
+      "slopeListUnreadable": "Elenco delle superfici in pendenza: tabella non leggibile.",
+      "cultureListUnreadable": "Elenco delle superfici per coltura: tabella non leggibile.",
+      "statementNotRecognized": "Nessun conteggio principale o finale dei pagamenti diretti riconosciuto.",
+      "statementUnreadable": "Conteggio: panoramica o dettagli non trovati.",
+      "advancePaymentUnreadable": "Acconto: importo non trovato.",
+      "unsupportedProjection": "Sono supportate solo coordinate svizzere (MN95/MN03).",
+      "invalidShapefile": "File shapefile non valido.",
+      "unsupportedShapeType": "Il tipo di geometria {{shapeType}} non è supportato (solo poligoni).",
+      "shapefileRecordMismatch": "{{fileName}}: il numero di geometrie e attributi non corrisponde."
+    },
+    "problems": {
+      "notRecognized": "Documento non riconosciuto. Sono supportati i PDF del portale LAWIS.",
+      "unsupportedFileType": "Tipo di file non supportato (PDF o ZIP shapefile).",
+      "unknownGeometryFormat": "Formato di geometria sconosciuto.",
+      "incompleteShapefile": "Nessuno shapefile completo trovato (servono .shp e .dbf)."
+    },
+    "upload": {
+      "intro": "Analizza i tuoi pagamenti diretti aggiungendo i PDF e l'esportazione delle geometrie del tuo portale agricolo cantonale.",
+      "privacyTitle": "I tuoi dati restano sul tuo dispositivo.",
+      "privacyText": "I file vengono letti e analizzati solo qui nel browser. Nulla viene inviato a un server o salvato; dopo aver ricaricato la pagina o essersi disconnessi tutto sparisce.",
+      "providerTitle": "Portale agricolo del tuo Cantone",
+      "selected": "Selezionato",
+      "comingSoon": "Presto disponibile",
+      "providers": {
+        "lawis": {
+          "name": "LAWIS"
+        },
+        "gelan": {
+          "name": "GELAN"
+        },
+        "agis": {
+          "name": "AGIS / Agate"
+        }
+      },
+      "dropTitle": "Trascina qui i file {{provider}} o selezionali",
+      "dropHint": "PDF e ZIP, anche tutti insieme",
+      "reading": "Lettura dei file …",
+      "requirementsTitle": "Documenti da {{provider}}",
+      "optional": "(facoltativo)",
+      "requirements": {
+        "statement": {
+          "label": "Conteggio finale o principale",
+          "hint": "Decisione sui pagamenti diretti (PDF), dicembre o novembre"
+        },
+        "slopeList": {
+          "label": "Elenco delle superfici in pendenza",
+          "hint": "Portale LAWIS → superfici → elenco superfici in pendenza (PDF)"
+        },
+        "cultureList": {
+          "label": "Elenco delle superfici per coltura",
+          "hint": "Portale LAWIS → superfici → elenco superfici (PDF): alberi, date di sfalcio, durate dei contratti"
+        },
+        "usageGeometry": {
+          "label": "Geometria superfici utilizzate",
+          "hint": "Portale LAWIS → esporta geometrie → betriebsansicht-kul.zip"
+        },
+        "unitGeometry": {
+          "label": "Geometria unità di gestione",
+          "hint": "betriebsansicht-bwe.zip, per i contorni delle particelle"
+        },
+        "farmDataSheet": {
+          "label": "Scheda dei dati aziendali",
+          "hint": "Portale LAWIS → scheda dei dati (PDF): effettivo e programmi annunciati"
+        },
+        "advancePayment": {
+          "label": "Acconto",
+          "hint": "Decisione sull'acconto (PDF), per la panoramica dei versamenti"
+        }
+      },
+      "testedHint": "Finora testato solo con documenti dei Grigioni. Aiutaci a rendere l'analisi disponibile anche per altri Cantoni e portali agricoli: scrivici a <mail>support@coltivio.ch</mail>."
+    },
+    "csv": {
+      "unit": "Particella",
+      "localName": "Nome locale",
+      "municipality": "Comune",
+      "areaManaged": "Are gestite",
+      "areaTotal": "Are totali",
+      "totalOnAreas": "Totale legato alle particelle",
+      "perAre": "fr./a",
+      "farmLevelShare": "Quota contributi aziendali (secondo la superficie)",
+      "landRegisterParcels": "Fondi",
+      "zone": "Zona",
+      "code": "Codice",
+      "usage": "Utilizzazione",
+      "trees": "Alberi",
+      "slope18to35": "Are 18-35%",
+      "slope35to50": "Are 35-50%",
+      "slopeAbove50": "Are >50%",
+      "cuttingDate": "Data di sfalcio",
+      "qualityLevelOneUntil": "QI fino al",
+      "qualityLevelTwoUntil": "QII fino al",
+      "networkUntil": "Interconnessione fino al"
+    },
+    "units": {
+      "francsPerAre": "fr./a",
+      "francs": "fr."
+    },
+    "noticeCount_one": "{{count}} avviso",
+    "noticeCount_other": "{{count}} avvisi",
+    "unitNotFound": "Questa particella non è presente nei file caricati."
   }
 }

@@ -123,7 +123,9 @@
     "users": "Benutzer",
     "sowings": "Saat",
     "seeds": "Saatgut",
-    "journal": "Tagebuch"
+    "journal": "Tagebuch",
+    "directPayments": "Direktzahlungen",
+    "beta": "Beta"
   },
   "animals": {
     "title": "Tiere",
@@ -2244,5 +2246,350 @@
     "weightLoadFailed": "Gewicht konnte nicht geladen werden",
     "amountInvalid": "Die Menge muss eine Zahl ab 0 sein.",
     "calendarLoadFailed": "Der Kalender konnte nicht geladen werden."
+  },
+  "directPayments": {
+    "title": "Direktzahlungen",
+    "titleWithYear": "Direktzahlungen {{year}}",
+    "source": "Quelle: {{provider}}",
+    "addFiles": "Dateien hinzufügen",
+    "allUnits": "Alle Parzellen",
+    "showOnMap": "Auf der Karte zeigen",
+    "total": "Total",
+    "perAre": "Pro Are",
+    "area": "Fläche",
+    "usage": "Nutzung",
+    "noValue": "kein Wert",
+    "farmLevelShare": "Anteil Betriebsbeiträge",
+    "noAreaContributions": "Keine flächenbezogenen Beiträge.",
+    "contributionsTitle": "Beiträge",
+    "unitNumber": "Parzelle {{number}}",
+    "managementUnit": "Bewirtschaftungseinheit {{number}}",
+    "landRegisterParcels_one": "Grundstück {{parcels}}",
+    "landRegisterParcels_other": "Grundstücke {{parcels}}",
+    "trees_one": "{{count}} Baum",
+    "trees_other": "{{count}} Bäume",
+    "usageKicker": "Nutzungsfläche · Code {{code}}",
+    "matchedFromStatementOnly": "Nur in der Abrechnung gefunden, ohne Eintrag im Flächenverzeichnis.",
+    "tabs": {
+      "map": "Karte",
+      "table": "Parzellen",
+      "animals": "Tiere",
+      "payments": "Zahlungen",
+      "control": "Kontrolle"
+    },
+    "level": {
+      "units": "Parzellen",
+      "usages": "Nutzungsflächen"
+    },
+    "contributions": {
+      "openLandscape": "Offenhaltung",
+      "slope": "Hangbeitrag",
+      "steepSlope": "Steillagen",
+      "base": "Basisbeitrag",
+      "productionDifficulty": "Produktionserschwernis",
+      "organic": "Biolandbau",
+      "grasslandProduction": "GMF",
+      "qualityLevelOne": "BFF Qualitätsstufe I",
+      "qualityLevelTwo": "BFF Qualitätsstufe II",
+      "network": "Vernetzung"
+    },
+    "groups": {
+      "culturalLandscape": "Kulturlandschaft",
+      "supplySecurity": "Versorgungssicherheit",
+      "biodiversity": "Biodiversität",
+      "productionSystems": "Produktionssysteme"
+    },
+    "zones": {
+      "31": "Talzone",
+      "41": "Hügelzone",
+      "51": "Bergzone I",
+      "52": "Bergzone II",
+      "53": "Bergzone III",
+      "54": "Bergzone IV",
+      "other": "Zone {{code}}"
+    },
+    "slope": {
+      "from18to35": "Hang 18–35 %",
+      "from35to50": "Hang 35–50 %",
+      "above50": "Hang > 50 %",
+      "above35": "Hang > 35 %"
+    },
+    "contract": {
+      "title": "BFF-Verträge",
+      "yes": "ja",
+      "until": "bis {{year}}",
+      "qualityLevelOneShort": "QI",
+      "qualityLevelTwoShort": "QII"
+    },
+    "facts": {
+      "unit": "Bewirtschaftungseinheit",
+      "landRegisterParcels": "Grundstücke",
+      "zone": "Zone",
+      "area": "Fläche",
+      "areaManagedOf": "{{managed}} bewirtschaftet von {{total}}",
+      "cuttingDate": "Schnittzeitpunkt",
+      "networkMeasures": "Vernetzungsmassnahmen"
+    },
+    "metrics": {
+      "perAre": "Beiträge pro Are",
+      "total": "Beiträge total",
+      "contractEnd": "Nächstes Ende eines BFF-Vertrags",
+      "perAreOf": "{{contribution}} pro Are"
+    },
+    "map": {
+      "colorBy": "Einfärben nach",
+      "legend": "Legende",
+      "from": "ab {{value}}",
+      "geometryMissing": "Für die Karte den Geometrie-Export aus dem LAWIS-Portal hinzufügen (betriebsansicht-kul.zip und betriebsansicht-bwe.zip).",
+      "showMap": "Karte anzeigen",
+      "showSatellite": "Satellit anzeigen",
+      "below": "unter {{value}}"
+    },
+    "search": {
+      "placeholder": "Parzelle oder Nutzung suchen",
+      "noResults": "Keine Treffer"
+    },
+    "farmLevel": {
+      "toggle": "Betriebsbeiträge auf Parzellen verteilen",
+      "intro": "Nicht alle Direktzahlungen hängen an einer Fläche. {{amount}} werden für den ganzen Betrieb ausbezahlt, z. B. Tierbeiträge, Landschaftsqualität oder der Übergangsbeitrag.",
+      "offTitle": "Aus (Standard):",
+      "off": "Karte und Tabelle zeigen nur, was der Kanton für die einzelne Fläche bezahlt. Die Betriebsbeiträge stehen separat unter „Zahlungen“.",
+      "onTitle": "Ein:",
+      "on": "Die Betriebsbeiträge werden nach bewirtschafteter Fläche auf alle Parzellen verteilt, rund {{perAre}}. So ergibt die Summe aller Parzellen das Total der Abrechnung.",
+      "assumption": "Die Verteilung nach Fläche ist eine Annahme von Coltivio, keine Angabe des Kantons."
+    },
+    "table": {
+      "summary": "{{units}} Bewirtschaftungseinheiten, {{usages}} Nutzungsflächen und Bäume. Beträge in Fr.",
+      "csvUnits": "CSV Parzellen",
+      "csvUsages": "CSV Nutzungsflächen",
+      "unit": "Parzelle",
+      "localName": "Lokalname",
+      "area": "Fläche",
+      "totalWithShare": "Total inkl. Anteil",
+      "perAreUnit": "Fr./a",
+      "toggleUsages": "Nutzungsflächen von {{unit}}"
+    },
+    "payments": {
+      "totalTitle": "Direktzahlungen {{year}}",
+      "fromFinalStatement": "gemäss Schlussabrechnung",
+      "fromMainStatement": "gemäss Hauptabrechnung, ohne Übergangsbeitrag",
+      "onAreas": "Auf Parzellen verteilt",
+      "onFarm": "Betriebsebene",
+      "onFarmExamples": "Tiere, Landschaftsqualität, Übergangsbeitrag, Kanton",
+      "shareOfTotal": "{{percent}} % des Totals",
+      "sourcesTitle": "Woher das Geld kommt",
+      "deductions": "Abzüge",
+      "timelineTitle": "Auszahlungen",
+      "timeline": {
+        "advance": "Akontozahlung (Juni)",
+        "main": "Hauptzahlung (November)",
+        "alreadyPaid": "Bereits ausbezahlt",
+        "otherPayments": "Weitere Zahlungen",
+        "final": "Schlusszahlung (Dezember)"
+      },
+      "timelineHint": "Mit Akonto- und Hauptabrechnung zusätzlich werden alle Auszahlungen des Jahres aufgeführt.",
+      "farmLevelTitle": "Beiträge auf Betriebsebene",
+      "notAllocated": "nicht verteilt",
+      "farmFactsTitle": "Angaben zum Betrieb",
+      "detailsTitle": "Details der Abrechnung",
+      "detailsDescription": "Alle Berechnungen der Abrechnung ausser den Beiträgen pro Parzelle (siehe Karte und Parzellen).",
+      "otherDetails": "Weitere Angaben"
+    },
+    "animals": {
+      "payments": "Tierbeiträge",
+      "livestockUnitsTotal": "GVE total",
+      "roughageLivestockUnits": "Raufutter verzehrende GVE",
+      "minimumStocking": "Mindesttierbesatz (RGVE)",
+      "livestockUnitsPerHectare": "GVE pro ha düngbare Fläche",
+      "species": "Tierart",
+      "countJanuary": "Stück 1. Jan.",
+      "livestockUnitsPreviousYear": "GVE Ø Vorjahr",
+      "livestockUnitsSummering": "GVE Sömmerung",
+      "selfDeclared": "Selbstdeklaration",
+      "farmDataSheetHint": "Mit dem Betriebsdatenblatt erscheint hier der ganze Tierbestand mit Stückzahlen und GVE.",
+      "byCategory": "Beiträge nach Tierkategorie",
+      "blocks": {
+        "summering": "Alpungsbeitrag",
+        "bts": "BTS",
+        "raus": "RAUS",
+        "pasture": "Weidebeitrag"
+      }
+    },
+    "control": {
+      "noticesTitle": "Hinweise",
+      "reconciliationTitle": "Abgleich mit der Abrechnung",
+      "reconciliationDescription": "Pro Beitragsart die Summe über alle Flächen, verglichen mit dem Total der Abrechnung. Abweichungen von wenigen Rappen kommen von der Rundung pro Zeile.",
+      "contribution": "Beitrag",
+      "computed": "Berechnet",
+      "statement": "Abrechnung",
+      "difference": "Differenz",
+      "statementTotal": "Total Abrechnung",
+      "matches": "stimmt",
+      "filesTitle": "Dateien",
+      "filesDescription": "Die Dateien sind nur in diesem Browser-Tab geladen. Nach dem Neuladen der Seite oder dem Abmelden sind sie weg.",
+      "reset": "Neu beginnen (alle Dateien entfernen)",
+      "formatsTitle": "Geometrie-Formate"
+    },
+    "formats": {
+      "status": {
+        "supported": "unterstützt",
+        "planned": "geplant"
+      },
+      "lawis-kul": {
+        "label": "LAWIS – Nutzungsflächen (kul_poly)",
+        "description": "LAWIS-Portal → Geometriedaten exportieren → betriebsansicht-kul.zip"
+      },
+      "lawis-bwe": {
+        "label": "LAWIS – Bewirtschaftungseinheiten (bwe_poly)",
+        "description": "LAWIS-Portal → Geometriedaten exportieren → betriebsansicht-bwe.zip"
+      },
+      "gelan": {
+        "label": "GELAN (BE, FR, SO)",
+        "description": "Export der Bewirtschaftungseinheiten aus GELAN"
+      },
+      "agis": {
+        "label": "AGIS / Agate-Kantone",
+        "description": "Geodaten der Nutzungsflächen anderer Kantone"
+      },
+      "geodienste": {
+        "label": "geodienste.ch – Nutzungsflächen",
+        "description": "Öffentlicher Datensatz der landwirtschaftlichen Bewirtschaftung"
+      }
+    },
+    "documents": {
+      "finalStatement": "Schlussabrechnung",
+      "mainStatement": "Hauptabrechnung",
+      "advancePayment": "Akontozahlung",
+      "slopeList": "Flächenverzeichnis Hang- und Steillagen",
+      "cultureList": "Flächenverzeichnis Kulturen",
+      "farmDataSheet": "Betriebsdatenblatt",
+      "geometry": {
+        "usages": "Geometrie Nutzungsflächen",
+        "units": "Geometrie Bewirtschaftungseinheiten"
+      },
+      "statementSummary": "{{count}} Detailblöcke, {{language}}",
+      "languages": {
+        "de": "deutsch",
+        "it": "italienisch"
+      },
+      "usageCount_one": "{{count}} Nutzungsfläche",
+      "usageCount_other": "{{count}} Nutzungsflächen",
+      "unitCount_one": "{{count}} Bewirtschaftungseinheit",
+      "unitCount_other": "{{count}} Bewirtschaftungseinheiten",
+      "cultureListSummary": "{{count}} Einträge inkl. Bäume",
+      "farmDataSheetSummary": "{{animals}} Tierkategorien, {{programs}} Programme angemeldet"
+    },
+    "warnings": {
+      "missingCultureList": "Ohne Flächenverzeichnis Kulturen fehlen Bäume, Schnittzeitpunkte und Vertragsdauern.",
+      "missingAreaList": "Kein Flächenverzeichnis hinzugefügt: Beiträge lassen sich nicht auf Flächen verteilen.",
+      "statementRowWithoutUsage": "{{block}}: {{unitNumber}} {{label}} ({{quantity}} a) ohne passende Nutzungsfläche",
+      "missingSlopeList": "{{contribution}}: Flächenverzeichnis Hang- und Steillagen fehlt, Beitrag bleibt auf Betriebsebene.",
+      "organicSplitByArea": "Biobeitrag mit mehreren Ansätzen: nach Fläche verteilt.",
+      "totalMismatch": "Summe der Beiträge ({{computed}}) weicht vom Total der Abrechnung ({{official}}) ab.",
+      "usagesWithoutGeometry": "{{count}} Nutzungsflächen ohne Geometrie (GeoID nicht im Export): {{geoIds}}",
+      "geometriesWithoutUsage": "{{count}} Flächen im Geometrie-Export fehlen in den Verzeichnissen (z. B. Änderungen im Folgejahr).",
+      "geometryYearMismatch": "Der Geometrie-Export ist für {{exportYears}}, die Abrechnung für {{statementYear}}. Flächen, die seither geändert wurden, fehlen auf der Karte."
+    },
+    "errors": {
+      "slopeListUnreadable": "Flächenverzeichnis Hang- und Steillagen: Tabelle nicht lesbar.",
+      "cultureListUnreadable": "Flächenverzeichnis Kulturen: Tabelle nicht lesbar.",
+      "statementNotRecognized": "Keine Haupt- oder Schlussabrechnung der Direktzahlungen erkannt.",
+      "statementUnreadable": "Abrechnung: Übersicht oder Details nicht gefunden.",
+      "advancePaymentUnreadable": "Akontozahlung: Betrag nicht gefunden.",
+      "unsupportedProjection": "Nur Schweizer Koordinaten (LV95/LV03) werden unterstützt.",
+      "invalidShapefile": "Keine gültige Shapefile-Datei.",
+      "unsupportedShapeType": "Geometrietyp {{shapeType}} wird nicht unterstützt (nur Polygone).",
+      "shapefileRecordMismatch": "{{fileName}}: Anzahl Geometrien und Attribute stimmt nicht überein."
+    },
+    "problems": {
+      "notRecognized": "Dokument nicht erkannt. Unterstützt sind die PDFs aus dem LAWIS-Portal.",
+      "unsupportedFileType": "Dateityp wird nicht unterstützt (PDF oder Shapefile-ZIP).",
+      "unknownGeometryFormat": "Unbekanntes Geometrie-Format.",
+      "incompleteShapefile": "Kein vollständiges Shapefile gefunden (.shp und .dbf nötig)."
+    },
+    "upload": {
+      "intro": "Analysiere deine Direktzahlungen, indem du die PDFs und den Geometrie-Export deines kantonalen Agrarportals hinzufügst.",
+      "privacyTitle": "Deine Daten bleiben auf deinem Gerät.",
+      "privacyText": "Die Dateien werden nur hier im Browser gelesen und ausgewertet. Nichts wird an einen Server gesendet oder gespeichert; nach dem Neuladen der Seite oder dem Abmelden ist alles wieder weg.",
+      "providerTitle": "Agrarportal deines Kantons",
+      "selected": "Ausgewählt",
+      "comingSoon": "Bald verfügbar",
+      "providers": {
+        "lawis": {
+          "name": "LAWIS"
+        },
+        "gelan": {
+          "name": "GELAN"
+        },
+        "agis": {
+          "name": "AGIS / Agate"
+        }
+      },
+      "dropTitle": "{{provider}}-Dateien hierher ziehen oder auswählen",
+      "dropHint": "PDFs und ZIPs, alle auf einmal möglich",
+      "reading": "Dateien werden gelesen …",
+      "requirementsTitle": "Dokumente aus {{provider}}",
+      "optional": "(optional)",
+      "requirements": {
+        "statement": {
+          "label": "Schluss- oder Hauptabrechnung",
+          "hint": "Direktzahlungsentscheid (PDF), Dezember bzw. November"
+        },
+        "slopeList": {
+          "label": "Flächenverzeichnis Hang- und Steillagen",
+          "hint": "LAWIS-Portal → Flächen → Flächenverzeichnis Hang (PDF)"
+        },
+        "cultureList": {
+          "label": "Flächenverzeichnis Kulturen",
+          "hint": "LAWIS-Portal → Flächen → Flächenverzeichnis (PDF): Bäume, Schnittzeitpunkte, Vertragsdauern"
+        },
+        "usageGeometry": {
+          "label": "Geometrie Nutzungsflächen",
+          "hint": "LAWIS-Portal → Geometriedaten exportieren → betriebsansicht-kul.zip"
+        },
+        "unitGeometry": {
+          "label": "Geometrie Bewirtschaftungseinheiten",
+          "hint": "betriebsansicht-bwe.zip, für die Umrisse der Parzellen"
+        },
+        "farmDataSheet": {
+          "label": "Betriebsdatenblatt",
+          "hint": "LAWIS-Portal → Betriebsdatenblatt (PDF): Tierbestand und angemeldete Programme"
+        },
+        "advancePayment": {
+          "label": "Akontozahlung",
+          "hint": "Direktzahlungsentscheid Akonto (PDF), für die Übersicht der Auszahlungen"
+        }
+      },
+      "testedHint": "Bisher nur mit Dokumenten aus Graubünden getestet. Hilf uns, die Auswertung auch für andere Kantone und Agrarportale verfügbar zu machen: Schreib uns an <mail>support@coltivio.ch</mail>."
+    },
+    "csv": {
+      "unit": "Parzelle",
+      "localName": "Lokalname",
+      "municipality": "Gemeinde",
+      "areaManaged": "Aren bew.",
+      "areaTotal": "Aren total",
+      "totalOnAreas": "Total parzellenbezogen",
+      "perAre": "Fr./a",
+      "farmLevelShare": "Anteil Betriebsbeiträge (nach Fläche)",
+      "landRegisterParcels": "Grundstücke",
+      "zone": "Zone",
+      "code": "Code",
+      "usage": "Nutzung",
+      "trees": "Bäume",
+      "slope18to35": "Aren 18-35%",
+      "slope35to50": "Aren 35-50%",
+      "slopeAbove50": "Aren >50%",
+      "cuttingDate": "Schnittzeitpunkt",
+      "qualityLevelOneUntil": "QI bis",
+      "qualityLevelTwoUntil": "QII bis",
+      "networkUntil": "Vernetzung bis"
+    },
+    "units": {
+      "francsPerAre": "Fr./a",
+      "francs": "Fr."
+    },
+    "noticeCount_one": "{{count}} Hinweis",
+    "noticeCount_other": "{{count}} Hinweise",
+    "unitNotFound": "Diese Parzelle ist in den geladenen Dateien nicht vorhanden."
   }
 }
