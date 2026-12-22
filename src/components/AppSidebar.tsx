@@ -283,10 +283,7 @@ export function AppSidebar() {
                         <Icon className="size-4" />
                         <span>{label}</span>
                         {section.beta && (
-                          <Badge
-                            variant="outline"
-                            className="ml-auto px-1.5 py-0 text-[10px] font-medium uppercase group-data-[collapsible=icon]:hidden"
-                          >
+                          <Badge className="ml-auto border-transparent bg-primary/15 px-1.5 py-0 text-[10px] font-semibold uppercase text-primary group-data-[collapsible=icon]:hidden">
                             {t("nav.beta")}
                           </Badge>
                         )}

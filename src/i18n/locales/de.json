@@ -2426,7 +2426,7 @@
       "statementTotal": "Total Abrechnung",
       "matches": "stimmt",
       "filesTitle": "Dateien",
-      "filesDescription": "Die Dateien sind nur auf dieser Seite geladen. Beim Verlassen der Seite sind sie weg.",
+      "filesDescription": "Die Dateien sind nur in diesem Browser-Tab geladen. Nach dem Neuladen der Seite oder dem Abmelden sind sie weg.",
       "reset": "Neu beginnen (alle Dateien entfernen)",
       "formatsTitle": "Geometrie-Formate"
     },
@@ -2510,7 +2510,7 @@
     "upload": {
       "intro": "Analysiere deine Direktzahlungen, indem du die PDFs und den Geometrie-Export deines kantonalen Agrarportals hinzufügst.",
       "privacyTitle": "Deine Daten bleiben auf deinem Gerät.",
-      "privacyText": "Die Dateien werden nur hier im Browser gelesen und ausgewertet. Nichts wird an einen Server gesendet oder gespeichert; beim Verlassen der Seite ist alles wieder weg.",
+      "privacyText": "Die Dateien werden nur hier im Browser gelesen und ausgewertet. Nichts wird an einen Server gesendet oder gespeichert; nach dem Neuladen der Seite oder dem Abmelden ist alles wieder weg.",
       "providerTitle": "Agrarportal deines Kantons",
       "selected": "Ausgewählt",
       "comingSoon": "Bald verfügbar",

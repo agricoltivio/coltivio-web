@@ -2426,7 +2426,7 @@
       "statementTotal": "Totale conteggio",
       "matches": "corrisponde",
       "filesTitle": "File",
-      "filesDescription": "I file sono caricati solo in questa pagina. Spariscono quando la lasci.",
+      "filesDescription": "I file sono caricati solo in questa scheda del browser. Spariscono dopo aver ricaricato la pagina o essersi disconnessi.",
       "reset": "Ricomincia (rimuovi tutti i file)",
       "formatsTitle": "Formati delle geometrie"
     },
@@ -2510,7 +2510,7 @@
     "upload": {
       "intro": "Analizza i tuoi pagamenti diretti aggiungendo i PDF e l'esportazione delle geometrie del tuo portale agricolo cantonale.",
       "privacyTitle": "I tuoi dati restano sul tuo dispositivo.",
-      "privacyText": "I file vengono letti e analizzati solo qui nel browser. Nulla viene inviato a un server o salvato; lasciando la pagina tutto sparisce.",
+      "privacyText": "I file vengono letti e analizzati solo qui nel browser. Nulla viene inviato a un server o salvato; dopo aver ricaricato la pagina o essersi disconnessi tutto sparisce.",
       "providerTitle": "Portale agricolo del tuo Cantone",
       "selected": "Selezionato",
       "comingSoon": "Presto disponibile",

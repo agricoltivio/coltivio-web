@@ -2426,7 +2426,7 @@
       "statementTotal": "Statement total",
       "matches": "matches",
       "filesTitle": "Files",
-      "filesDescription": "The files are only loaded on this page. They are gone when you leave it.",
+      "filesDescription": "The files are only loaded in this browser tab. They are gone after reloading the page or logging out.",
       "reset": "Start over (remove all files)",
       "formatsTitle": "Geometry formats"
     },
@@ -2510,7 +2510,7 @@
     "upload": {
       "intro": "Analyse your direct payments by adding the PDFs and the geometry export from your cantonal agricultural portal.",
       "privacyTitle": "Your data stays on your device.",
-      "privacyText": "The files are only read and analysed here in the browser. Nothing is sent to a server or stored; everything is gone when you leave the page.",
+      "privacyText": "The files are only read and analysed here in the browser. Nothing is sent to a server or stored; everything is gone after reloading the page or logging out.",
       "providerTitle": "Your canton's agricultural portal",
       "selected": "Selected",
       "comingSoon": "Coming soon",

@@ -286,7 +286,7 @@ function DirectPaymentsMapPage() {
                       className="flex items-center gap-1.5 tabular-nums"
                     >
                       <span
-                        className="size-2.5 rounded-sm"
+                        className="size-2.5 rounded-sm ring-1 ring-foreground/30"
                         style={{ background: colorClass.color }}
                       />
                       {legendText(index)}
@@ -294,7 +294,7 @@ function DirectPaymentsMapPage() {
                   ))}
                   <li className="flex items-center gap-1.5 text-muted-foreground">
                     <span
-                      className="size-2.5 rounded-sm"
+                      className="size-2.5 rounded-sm ring-1 ring-foreground/30"
                       style={{ background: colorFor(null, colorClasses) }}
                     />
                     {t("directPayments.noValue")}

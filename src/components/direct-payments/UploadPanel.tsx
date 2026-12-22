@@ -110,9 +110,12 @@ export function UploadPanel({
                 ) : (
                   <Circle className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
                 )}
-                <span className="flex flex-col gap-0.5">
-                  <span className="flex items-center gap-2 font-medium">
+                {/* name and badge stacked, so longer names like "AGIS / Agate" don't wrap next to the badge */}
+                <span className="flex flex-col items-start gap-1.5">
+                  <span className="font-medium">
                     {t(`directPayments.upload.providers.${candidate.id}.name`)}
+                  </span>
+                  <span className="flex">
                     {selected && (
                       <Badge>{t("directPayments.upload.selected")}</Badge>
                     )}

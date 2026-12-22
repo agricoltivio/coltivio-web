@@ -200,6 +200,7 @@ export function AreaTable({
                   <TableCell>
                     <button
                       type="button"
+                      className="flex items-center"
                       aria-expanded={expanded.has(unit.unitNumber)}
                       aria-label={t("directPayments.table.toggleUsages", {
                         unit: unit.unitNumber,

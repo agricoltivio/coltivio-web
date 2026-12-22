@@ -63,7 +63,7 @@ function SourceChart({ bars }: { bars: SourceBar[] }) {
         {bars.map((bar) => (
           <li
             key={bar.title}
-            className="grid grid-cols-[minmax(0,12rem)_1fr_auto] items-center gap-3 text-sm"
+            className="grid grid-cols-[minmax(0,14rem)_1fr_6.5rem] items-center gap-3 text-sm"
             title={`${bar.title}\n${t("directPayments.payments.onAreas")}: ${formatFrancs(bar.onAreas)}\n${t("directPayments.payments.onFarm")}: ${formatFrancs(bar.onFarm)}`}
           >
             <span className="truncate">{bar.title}</span>
@@ -81,7 +81,7 @@ function SourceChart({ bars }: { bars: SourceBar[] }) {
                 />
               )}
             </span>
-            <span className="tabular-nums">
+            <span className="text-right tabular-nums">
               {formatWholeFrancs(bar.onAreas + bar.onFarm)}
             </span>
           </li>
@@ -229,134 +229,139 @@ export function PaymentsOverview({
         ))}
       </div>
 
-      {/* the cards flow into two columns instead of one column per side, so a short card leaves no empty column */}
+      {/* two independent stacks, so a short card doesn't leave a gap next to a long one */}
       <div className="grid items-start gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("directPayments.payments.sourcesTitle")}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <SourceChart bars={bars} />
-            {deductions.length > 0 && (
-              <div>
-                <h3 className="mb-1 text-sm font-medium">
-                  {t("directPayments.payments.deductions")}
-                </h3>
-                <ul className="flex flex-col text-sm">
-                  {deductions.map((item) => (
-                    <li
-                      key={item.label}
-                      className="flex justify-between gap-2 py-0.5"
-                    >
-                      <span>{item.label}</span>
-                      <span className="tabular-nums">
-                        {formatFrancs(item.amount)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("directPayments.payments.timelineTitle")}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
-            <ul className="flex flex-col gap-2">
-              {result.timeline.map((entry) => (
-                <li
-                  key={entry.kind}
-                  className="grid grid-cols-[minmax(0,12rem)_1fr_auto] items-center gap-3 text-sm"
-                >
-                  <span>
-                    {t(`directPayments.payments.timeline.${entry.kind}`)}
-                  </span>
-                  <span className="flex h-3 overflow-hidden rounded-sm bg-muted">
-                    <span
-                      className="bg-primary"
-                      style={{
-                        width: `${(Math.max(entry.amount, 0) / timelineMaximum) * 100}%`,
-                      }}
-                    />
-                  </span>
-                  <span className="tabular-nums">
-                    {formatFrancs(entry.amount)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            {result.timeline.length < 3 && (
-              <p className="text-xs text-muted-foreground">
-                {t("directPayments.payments.timelineHint")}
-              </p>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("directPayments.payments.farmLevelTitle")}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="flex flex-col text-sm">
-              {result.farmLevelPayments.map((payment) => (
-                <li
-                  key={`${payment.category}-${payment.label}`}
-                  className="flex justify-between gap-2 py-1"
-                >
-                  <span>
-                    {payment.label}
-                    {payment.unallocated && (
-                      <Badge variant="outline" className="ml-2">
-                        {t("directPayments.payments.notAllocated")}
-                      </Badge>
-                    )}
-                    <span className="block text-xs text-muted-foreground">
-                      {payment.category}
-                    </span>
-                  </span>
-                  <span className="tabular-nums">
-                    {formatFrancs(payment.amount)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-
-        {statement.facts.length > 0 && (
+        <div className="flex flex-col gap-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t("directPayments.payments.sourcesTitle")}</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-4">
+              <SourceChart bars={bars} />
+              {deductions.length > 0 && (
+                <div>
+                  <h3 className="mb-1 text-sm font-medium">
+                    {t("directPayments.payments.deductions")}
+                  </h3>
+                  <ul className="flex flex-col text-sm">
+                    {deductions.map((item) => (
+                      <li
+                        key={item.label}
+                        className="flex justify-between gap-2 py-0.5"
+                      >
+                        <span>{item.label}</span>
+                        <span className="tabular-nums">
+                          {formatFrancs(item.amount)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader>
               <CardTitle>
-                {t("directPayments.payments.farmFactsTitle")}
+                {t("directPayments.payments.farmLevelTitle")}
               </CardTitle>
             </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              {farmDataSheet && (
-                <div className="flex flex-wrap gap-1">
-                  {farmDataSheet.applications
-                    .filter((application) => application.requested)
-                    .map((application) => (
-                      <Badge key={application.label} variant="secondary">
-                        {application.label}
-                      </Badge>
-                    ))}
-                </div>
-              )}
-              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-                {statement.facts.map((fact) => (
-                  <div key={fact.label} className="contents">
-                    <dt className="text-muted-foreground">{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
+            <CardContent>
+              <ul className="flex flex-col text-sm">
+                {result.farmLevelPayments.map((payment) => (
+                  <li
+                    key={`${payment.category}-${payment.label}`}
+                    className="flex justify-between gap-2 py-1"
+                  >
+                    <span>
+                      {payment.label}
+                      {payment.unallocated && (
+                        <Badge variant="outline" className="ml-2">
+                          {t("directPayments.payments.notAllocated")}
+                        </Badge>
+                      )}
+                      <span className="block text-xs text-muted-foreground">
+                        {payment.category}
+                      </span>
+                    </span>
+                    <span className="tabular-nums">
+                      {formatFrancs(payment.amount)}
+                    </span>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </CardContent>
           </Card>
-        )}
+        </div>
+        <div className="flex flex-col gap-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                {t("directPayments.payments.timelineTitle")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-2">
+              <ul className="flex flex-col gap-2">
+                {result.timeline.map((entry) => (
+                  <li
+                    key={entry.kind}
+                    className="grid grid-cols-[minmax(0,14rem)_1fr_6.5rem] items-center gap-3 text-sm"
+                  >
+                    <span>
+                      {t(`directPayments.payments.timeline.${entry.kind}`)}
+                    </span>
+                    <span className="flex h-3 overflow-hidden rounded-sm bg-muted">
+                      <span
+                        className="bg-primary"
+                        style={{
+                          width: `${(Math.max(entry.amount, 0) / timelineMaximum) * 100}%`,
+                        }}
+                      />
+                    </span>
+                    <span className="text-right tabular-nums">
+                      {formatFrancs(entry.amount)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {result.timeline.length < 3 && (
+                <p className="text-xs text-muted-foreground">
+                  {t("directPayments.payments.timelineHint")}
+                </p>
+              )}
+            </CardContent>
+          </Card>
+          {statement.facts.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>
+                  {t("directPayments.payments.farmFactsTitle")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                {farmDataSheet && (
+                  <div className="flex flex-wrap gap-1">
+                    {farmDataSheet.applications
+                      .filter((application) => application.requested)
+                      .map((application) => (
+                        <Badge key={application.label} variant="secondary">
+                          {application.label}
+                        </Badge>
+                      ))}
+                  </div>
+                )}
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                  {statement.facts.map((fact) => (
+                    <div key={fact.label} className="contents">
+                      <dt className="text-muted-foreground">{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </CardContent>
+            </Card>
+          )}
+        </div>
       </div>
 
       <Card>

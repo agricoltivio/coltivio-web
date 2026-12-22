@@ -267,15 +267,16 @@ export function UsageDetail({
         farmLevelShare={usage.farmLevelShare}
         includeFarmLevel={includeFarmLevel}
       />
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+      {/* label above value: the panel is narrow and labels like "Bewirtschaftungseinheit" are long */}
+      <dl className="flex flex-col gap-2 text-sm">
         {facts
           .filter(
             (fact): fact is [string, string] =>
               fact[1] !== null && fact[1] !== "",
           )
           .map(([label, value]) => (
-            <div key={label} className="contents">
-              <dt className="text-muted-foreground">{label}</dt>
+            <div key={label}>
+              <dt className="text-xs text-muted-foreground">{label}</dt>
               <dd>{value}</dd>
             </div>
           ))}

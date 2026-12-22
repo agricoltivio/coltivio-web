@@ -274,7 +274,7 @@ export function UnitDetailPage({
                         )
                       }
                     >
-                      <TableCell className="whitespace-normal">
+                      <TableCell className="min-w-64 whitespace-normal">
                         {usage.usageCode} {usage.usageName}
                         {usage.geoId && (
                           <span className="text-xs text-muted-foreground">

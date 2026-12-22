@@ -2426,7 +2426,7 @@
       "statementTotal": "Total du décompte",
       "matches": "correct",
       "filesTitle": "Fichiers",
-      "filesDescription": "Les fichiers sont chargés uniquement sur cette page. Ils disparaissent quand vous la quittez.",
+      "filesDescription": "Les fichiers sont chargés uniquement dans cet onglet. Ils disparaissent après le rechargement de la page ou la déconnexion.",
       "reset": "Recommencer (retirer tous les fichiers)",
       "formatsTitle": "Formats de géométrie"
     },
@@ -2510,7 +2510,7 @@
     "upload": {
       "intro": "Analysez vos paiements directs en ajoutant les PDF et l'export des géométries de votre portail agricole cantonal.",
       "privacyTitle": "Vos données restent sur votre appareil.",
-      "privacyText": "Les fichiers sont lus et analysés uniquement ici dans le navigateur. Rien n'est envoyé à un serveur ni enregistré ; tout disparaît quand vous quittez la page.",
+      "privacyText": "Les fichiers sont lus et analysés uniquement ici dans le navigateur. Rien n'est envoyé à un serveur ni enregistré ; tout disparaît après le rechargement de la page ou la déconnexion.",
       "providerTitle": "Portail agricole de votre canton",
       "selected": "Sélectionné",
       "comingSoon": "Bientôt disponible",

@@ -163,7 +163,7 @@ export function AnimalsOverview({
                   );
                   return (
                     <TableRow key={`${animal.source}-${animal.code}`}>
-                      <TableCell className="whitespace-normal">
+                      <TableCell className="min-w-64 whitespace-normal">
                         {animal.name}
                         {animal.source === "selfDeclared" && (
                           <span className="text-xs text-muted-foreground">
