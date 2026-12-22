@@ -124,7 +124,8 @@
     "sowings": "Semis",
     "seeds": "Semences",
     "journal": "Carnet",
-    "directPayments": "Paiements directs"
+    "directPayments": "Paiements directs",
+    "beta": "Beta"
   },
   "animals": {
     "title": "Animaux",

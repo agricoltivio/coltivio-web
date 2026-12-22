@@ -63,6 +63,7 @@ import { useActiveFarm } from "@/context/ActiveFarmContext";
 import { cn } from "@/lib/utils";
 import type { FarmPermissionFeature } from "@/api/types";
 import { SECTIONS, findActiveSection } from "@/components/navigation/navConfig";
+import { Badge } from "@/components/ui/badge";
 
 const LANGUAGES = [
   { code: "de", label: "Deutsch" },
@@ -281,6 +282,14 @@ export function AppSidebar() {
                       <Link to={section.to}>
                         <Icon className="size-4" />
                         <span>{label}</span>
+                        {section.beta && (
+                          <Badge
+                            variant="outline"
+                            className="ml-auto px-1.5 py-0 text-[10px] font-medium uppercase group-data-[collapsible=icon]:hidden"
+                          >
+                            {t("nav.beta")}
+                          </Badge>
+                        )}
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

@@ -124,7 +124,8 @@
     "sowings": "Saat",
     "seeds": "Saatgut",
     "journal": "Tagebuch",
-    "directPayments": "Direktzahlungen"
+    "directPayments": "Direktzahlungen",
+    "beta": "Beta"
   },
   "animals": {
     "title": "Tiere",

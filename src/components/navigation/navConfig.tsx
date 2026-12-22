@@ -43,6 +43,8 @@ export interface NavSection {
   requiresFarm?: boolean;
   /** only visible to farm owners */
   ownerOnly?: boolean;
+  /** shows a "Beta" badge next to the label */
+  beta?: boolean;
   /** ordered subnav groups; omit for a flat list */
   groups?: readonly { key: string; labelKey: string }[];
   items: readonly NavSubItem[];
@@ -153,6 +155,7 @@ export const SECTIONS: readonly NavSection[] = [
     icon: Landmark,
     to: "/direct-payments",
     match: ["/direct-payments"],
+    beta: true,
     items: [
       { labelKey: "directPayments.tabs.map", to: "/direct-payments" },
       { labelKey: "directPayments.tabs.table", to: "/direct-payments/parcels" },
