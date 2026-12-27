@@ -9,6 +9,7 @@ import {
   FERTILIZER_UNITS,
   type FertilizerType,
   type FertilizerUnit,
+  formatFertilizerUnit,
 } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export const Route = createFileRoute(
   "/_authed/field-calendar/fertilizers_/$fertilizerId_/edit",
@@ -39,6 +41,7 @@ type FertilizerFormData = {
   type: FertilizerType;
   unit: FertilizerUnit;
   description: string;
+  registrationNumber: string;
 };
 
 function EditFertilizerPage() {
@@ -49,13 +52,14 @@ function EditFertilizerPage() {
 
   const fertilizer = useQuery(fertilizerQueryOptions(fertilizerId)).data!;
 
-  const { register, handleSubmit, setValue, watch } =
+  const { register, handleSubmit, setValue, watch, formState: { isDirty } } =
     useForm<FertilizerFormData>({
       defaultValues: {
         name: fertilizer.name,
         type: fertilizer.type,
         unit: fertilizer.unit,
         description: fertilizer.description ?? "",
+      registrationNumber: fertilizer.registrationNumber ?? "",
       },
     });
 
@@ -70,6 +74,8 @@ function EditFertilizerPage() {
             type: data.type,
             unit: data.unit,
             description: data.description || undefined,
+          // An emptied field clears the number
+          registrationNumber: data.registrationNumber.trim() || null,
           },
         },
       );
@@ -103,15 +109,15 @@ function EditFertilizerPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("fertilizers.name")} *</Label>
+          <Label htmlFor="name">{t("fertilizers.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("fertilizers.type")} *</Label>
+          <Label>{t("fertilizers.type")}</Label>
           <Select
             value={watch("type")}
-            onValueChange={(val) => setValue("type", val as FertilizerType)}
+            onValueChange={(val) => setValue("type", val as FertilizerType, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue />
@@ -127,10 +133,10 @@ function EditFertilizerPage() {
         </div>
 
         <div className="space-y-1">
-          <Label>{t("fertilizers.unit")} *</Label>
+          <Label>{t("fertilizers.unit")}</Label>
           <Select
             value={watch("unit")}
-            onValueChange={(val) => setValue("unit", val as FertilizerUnit)}
+            onValueChange={(val) => setValue("unit", val as FertilizerUnit, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue />
@@ -138,7 +144,7 @@ function EditFertilizerPage() {
             <SelectContent>
               {FERTILIZER_UNITS.map((unit) => (
                 <SelectItem key={unit} value={unit}>
-                  {unit}
+                  {formatFertilizerUnit(unit)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -146,8 +152,13 @@ function EditFertilizerPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="description">{t("fertilizers.description")}</Label>
+          <Label htmlFor="description" optional>{t("fertilizers.description")}</Label>
           <Textarea id="description" {...register("description")} />
+        </div>
+
+        <div className="space-y-1">
+          <Label htmlFor="registrationNumber" optional>{t("common.registrationNumber")}</Label>
+          <Input id="registrationNumber" {...register("registrationNumber")} />
         </div>
 
         <div className="flex gap-2 pt-2">
@@ -168,6 +179,7 @@ function EditFertilizerPage() {
           </Button>
         </div>
       </form>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
   );
 }

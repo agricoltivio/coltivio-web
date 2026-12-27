@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export const Route = createFileRoute("/_authed/orders/$orderId/edit")({
   loader: ({ params, context: { queryClient } }) => {
@@ -30,7 +31,7 @@ function EditOrder() {
 
   const order = useQuery(orderQueryOptions(orderId)).data!;
 
-  const { register, handleSubmit } = useForm<EditOrderFormData>({
+  const { register, handleSubmit, formState: { isDirty } } = useForm<EditOrderFormData>({
     defaultValues: {
       shippingDate: order.shippingDate?.split("T")[0] || null,
       notes: order.notes,
@@ -69,7 +70,7 @@ function EditOrder() {
         {/* Shipping date */}
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="shippingDate">
+            <FieldLabel htmlFor="shippingDate" optional>
               {t("orders.shippingDate")}
             </FieldLabel>
             <Input id="shippingDate" type="date" {...register("shippingDate")} />
@@ -79,7 +80,7 @@ function EditOrder() {
         {/* Notes */}
         <FieldGroup className="mt-7">
           <Field>
-            <FieldLabel htmlFor="notes">{t("orders.notes")}</FieldLabel>
+            <FieldLabel htmlFor="notes" optional>{t("orders.notes")}</FieldLabel>
             <Textarea id="notes" rows={3} {...register("notes")} />
           </Field>
         </FieldGroup>
@@ -91,6 +92,7 @@ function EditOrder() {
           </Button>
         </div>
       </form>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
   );
 }

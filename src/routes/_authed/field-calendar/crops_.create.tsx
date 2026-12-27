@@ -18,6 +18,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
+import { UsageCombobox } from "@/components/UsageCombobox";
 
 const searchSchema = z.object({ returnTo: z.string().optional() });
 
@@ -35,6 +37,8 @@ type CropFormData = {
   variety: string;
   waitingTimeInYears: string;
   familyId: string;
+  // "" = no usage code
+  usage: string;
   additionalNotes: string;
 };
 
@@ -46,13 +50,14 @@ function CreateCropPage() {
   const { returnTo } = Route.useSearch();
   const familiesQuery = useQuery(cropFamiliesQueryOptions());
 
-  const { register, handleSubmit, setValue, watch } = useForm<CropFormData>({
+  const { register, handleSubmit, setValue, watch, formState: { isDirty } } = useForm<CropFormData>({
     defaultValues: {
       name: "",
       category: "grain",
       variety: "",
       waitingTimeInYears: "",
       familyId: "",
+      usage: "",
       additionalNotes: "",
     },
   });
@@ -69,7 +74,7 @@ function CreateCropPage() {
             : undefined,
           familyId: data.familyId || undefined,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
+          usage: data.usage ? Number(data.usage) : undefined,
         },
       });
       if (response.error) {
@@ -100,15 +105,15 @@ function CreateCropPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("crops.name")} *</Label>
+          <Label htmlFor="name">{t("crops.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("crops.category")} *</Label>
+          <Label>{t("crops.category")}</Label>
           <Select
             value={watch("category")}
-            onValueChange={(val) => setValue("category", val as CropCategory)}
+            onValueChange={(val) => setValue("category", val as CropCategory, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue />
@@ -124,15 +129,15 @@ function CreateCropPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="variety">{t("crops.variety")}</Label>
+          <Label htmlFor="variety" optional>{t("crops.variety")}</Label>
           <Input id="variety" {...register("variety")} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("crops.family")}</Label>
+          <Label optional>{t("crops.family")}</Label>
           <Select
             value={watch("familyId") || "__none__"}
-            onValueChange={(val) => setValue("familyId", val === "__none__" ? "" : val)}
+            onValueChange={(val) => setValue("familyId", val === "__none__" ? "" : val, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue placeholder={t("common.noSelection")} />
@@ -148,8 +153,15 @@ function CreateCropPage() {
           </Select>
         </div>
 
+        <UsageCombobox
+          value={watch("usage")}
+          onChange={(value) => setValue("usage", value, { shouldDirty: true })}
+          label={t("crops.usage")}
+          hint={t("crops.usageHint")}
+        />
+
         <div className="space-y-1">
-          <Label htmlFor="waitingTimeInYears">
+          <Label htmlFor="waitingTimeInYears" optional>
             {t("crops.waitingTimeInYears")}
           </Label>
           <Input
@@ -161,7 +173,7 @@ function CreateCropPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="additionalNotes">{t("crops.additionalNotes")}</Label>
+          <Label htmlFor="additionalNotes" optional>{t("crops.additionalNotes")}</Label>
           <Textarea id="additionalNotes" {...register("additionalNotes")} />
         </div>
 
@@ -178,6 +190,7 @@ function CreateCropPage() {
           </Button>
         </div>
       </form>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
   );
 }

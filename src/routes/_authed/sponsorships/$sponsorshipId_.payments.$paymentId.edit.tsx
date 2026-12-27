@@ -4,6 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { sponsorshipPaymentQueryOptions } from "@/api/payments.queries";
 import { apiClient } from "@/api/client";
+import { sponsorshipQueryOptions } from "@/api/sponsorships.queries";
+import { periodContaining, periodSelectOptions, selectablePeriods } from "@/lib/sponsorshipPeriods";
+import { toLocalDateString } from "@/lib/utils";
 import { PageContent } from "@/components/PageContent";
 import {
   ScopedPaymentForm,
@@ -14,9 +17,12 @@ export const Route = createFileRoute(
   "/_authed/sponsorships/$sponsorshipId_/payments/$paymentId/edit",
 )({
   loader: ({ params, context: { queryClient } }) => {
-    return queryClient.ensureQueryData(
-      sponsorshipPaymentQueryOptions(params.sponsorshipId, params.paymentId),
-    );
+    return Promise.all([
+      queryClient.ensureQueryData(
+        sponsorshipPaymentQueryOptions(params.sponsorshipId, params.paymentId),
+      ),
+      queryClient.ensureQueryData(sponsorshipQueryOptions(params.sponsorshipId)),
+    ]);
   },
   component: EditSponsorshipPayment,
 });
@@ -31,6 +37,24 @@ function EditSponsorshipPayment() {
   const payment = useQuery(
     sponsorshipPaymentQueryOptions(sponsorshipId, paymentId),
   ).data!;
+  const sponsorship = useQuery(sponsorshipQueryOptions(sponsorshipId)).data;
+  const today = toLocalDateString(new Date());
+  const periodOptions = sponsorship
+    ? periodSelectOptions(
+        sponsorship,
+        today,
+        {
+          previous: t("sponsorships.previousPeriod"),
+          current: t("sponsorships.currentPeriod"),
+          next: t("sponsorships.nextPeriod"),
+        },
+        payment.periodStart ?? periodContaining(sponsorship, payment.date)?.start,
+      )
+    : undefined;
+  // Older payments without a period: preselect the period their date falls in
+  const defaultPeriodStart = sponsorship
+    ? (periodContaining(sponsorship, payment.date)?.start ?? selectablePeriods(sponsorship, today).current.start)
+    : undefined;
 
   const updateMutation = useMutation({
     mutationFn: async (data: ScopedPaymentFormData) => {
@@ -44,6 +68,7 @@ function EditSponsorshipPayment() {
             currency: data.currency,
             method: data.method,
             notes: data.notes || undefined,
+            periodStart: data.periodStart ?? undefined,
           },
         },
       );
@@ -89,6 +114,8 @@ function EditSponsorshipPayment() {
     >
       <ScopedPaymentForm
         payment={payment}
+        periodOptions={periodOptions}
+        defaultPeriodStart={defaultPeriodStart}
         onSubmit={(data) => updateMutation.mutate(data)}
         isSubmitting={updateMutation.isPending}
       />

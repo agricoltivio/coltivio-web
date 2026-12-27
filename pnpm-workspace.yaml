@@ -15,3 +15,6 @@ allowBuilds:
   esbuild: false
   sharp: false
   workerd: false
+
+# Refuse to install on a Node or pnpm version outside `engines`.
+engineStrict: true

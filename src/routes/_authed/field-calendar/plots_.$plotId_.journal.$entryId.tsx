@@ -1,4 +1,6 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { z } from "zod";
+import { plotQueryOptions } from "@/api/plots.queries";
 import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -21,6 +23,8 @@ import {
 export const Route = createFileRoute(
   "/_authed/field-calendar/plots_/$plotId_/journal/$entryId",
 )({
+  // from: "diary" when opened from the diary: back returns there, the plot name links to the plot
+  validateSearch: z.object({ from: z.enum(["diary"]).optional() }),
   loader: ({ context: { queryClient }, params: { entryId } }) => {
     queryClient.ensureQueryData(plotJournalEntryQueryOptions(entryId));
   },
@@ -34,8 +38,16 @@ function PlotJournalEntryPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  const { from } = Route.useSearch();
+  const fromDiary = from === "diary";
+  const plotName = useQuery(plotQueryOptions(plotId)).data?.name;
   const entryQuery = useQuery(plotJournalEntryQueryOptions(entryId));
   const entry = entryQuery.data;
+
+  function backToList() {
+    if (fromDiary) navigate({ to: "/journal" });
+    else navigate({ to: "/field-calendar/plots/$plotId/journal", params: { plotId } });
+  }
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
@@ -47,16 +59,15 @@ function PlotJournalEntryPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["plotJournal", plotId] });
-      navigate({
-        to: "/field-calendar/plots/$plotId/journal",
-        params: { plotId },
-      });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
+      backToList();
     },
   });
 
   if (entryQuery.isLoading || !entry) {
     return (
-      <PageContent title={t("common.loading")} showBackButton backTo={() => navigate({ to: "/field-calendar/plots/$plotId/journal", params: { plotId } })}>
+      <PageContent title={t("common.loading")} showBackButton backTo={backToList}>
         <div className="py-8 text-center text-muted-foreground">{t("common.loading")}</div>
       </PageContent>
     );
@@ -65,14 +76,25 @@ function PlotJournalEntryPage() {
   return (
     <PageContent
       title={entry.title}
-      description={new Date(entry.date).toLocaleDateString()}
-      showBackButton
-      backTo={() =>
-        navigate({
-          to: "/field-calendar/plots/$plotId/journal",
-          params: { plotId },
-        })
+      description={
+        <>
+          {new Date(entry.date).toLocaleDateString()}
+          {plotName && (
+            <>
+              {" · "}
+              {fromDiary ? (
+                <Link to="/field-calendar/plots/$plotId" params={{ plotId }} className="text-primary hover:underline">
+                  {plotName}
+                </Link>
+              ) : (
+                plotName
+              )}
+            </>
+          )}
+        </>
       }
+      showBackButton
+      backTo={backToList}
       actions={
         canWritePlots && <>
           <Button
@@ -81,6 +103,7 @@ function PlotJournalEntryPage() {
               navigate({
                 to: "/field-calendar/plots/$plotId/journal/$entryId/edit",
                 params: { plotId, entryId },
+                search: { from },
               })
             }
           >

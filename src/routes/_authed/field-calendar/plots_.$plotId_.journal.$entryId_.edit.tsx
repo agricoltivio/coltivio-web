@@ -1,4 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { z } from "zod";
+import { plotQueryOptions } from "@/api/plots.queries";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
@@ -15,6 +17,8 @@ import {
 export const Route = createFileRoute(
   "/_authed/field-calendar/plots_/$plotId_/journal/$entryId_/edit",
 )({
+  // from: "diary" when the entry was opened from the diary, passed back to the entry page
+  validateSearch: z.object({ from: z.enum(["diary"]).optional() }),
   loader: ({ context: { queryClient }, params: { entryId } }) => {
     queryClient.ensureQueryData(plotJournalEntryQueryOptions(entryId));
   },
@@ -27,6 +31,8 @@ function PlotJournalEditPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  const { from } = Route.useSearch();
+  const plotName = useQuery(plotQueryOptions(plotId)).data?.name;
   const entryQuery = useQuery(plotJournalEntryQueryOptions(entryId));
   const entry = entryQuery.data;
 
@@ -48,12 +54,15 @@ function PlotJournalEditPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["plotJournal", plotId] });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
       queryClient.invalidateQueries({
         queryKey: ["plotJournal", "entry", entryId],
       });
       navigate({
         to: "/field-calendar/plots/$plotId/journal/$entryId",
         params: { plotId, entryId },
+        search: { from },
       });
     },
   });
@@ -85,6 +94,7 @@ function PlotJournalEditPage() {
           navigate({
             to: "/field-calendar/plots/$plotId/journal/$entryId",
             params: { plotId, entryId },
+            search: { from },
           })
         }
       >
@@ -98,11 +108,13 @@ function PlotJournalEditPage() {
   return (
     <PageContent
       title={t("common.edit")}
+      description={plotName}
       showBackButton
       backTo={() =>
         navigate({
           to: "/field-calendar/plots/$plotId/journal/$entryId",
           params: { plotId, entryId },
+          search: { from },
         })
       }
     >
@@ -116,6 +128,7 @@ function PlotJournalEditPage() {
           navigate({
             to: "/field-calendar/plots/$plotId/journal/$entryId",
             params: { plotId, entryId },
+            search: { from },
           })
         }
         isSubmitting={updateMutation.isPending}

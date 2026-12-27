@@ -1,4 +1,4 @@
-import { toLocalDateString } from "@/lib/utils";
+import { toLocalDateString, round2 } from "@/lib/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
@@ -20,8 +20,10 @@ import {
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
+import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
 import { PlotDivideSection, sumDivided } from "@/components/PlotDivideSection";
-import { WizardNav, WizardProgress } from "@/components/wizard/WizardShell";
+import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
 import {
   Dialog,
   DialogContent,
@@ -39,6 +41,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useConfirmDelete } from "@/components/useConfirmDelete";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 type HarvestUnit = Harvest["unit"];
 type ConservationMethod = NonNullable<Harvest["conservationMethod"]>;
@@ -106,12 +110,10 @@ type CropModalFormData = {
   additionalNotes: string;
 };
 
-function round2(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
-}
 
 function CreateHarvest() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { confirmDelete, confirmDeleteDialog } = useConfirmDelete();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { plotId: defaultPlotId, returnTo } = Route.useSearch();
@@ -126,6 +128,8 @@ function CreateHarvest() {
   }
 
   const [step, setStep] = useState<WizardStep>("crop");
+  // parts of plots selected by drawing on the map, keyed by plot id
+  const [drawnAreas, setDrawnAreas] = useState<Record<string, DrawnArea>>({});
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
   const [savePresetOpen, setSavePresetOpen] = useState(false);
   const [managePresetsOpen, setManagePresetsOpen] = useState(false);
@@ -139,7 +143,7 @@ function CreateHarvest() {
   const presetsQuery = useQuery(harvestPresetsQueryOptions());
   const familiesQuery = useQuery(cropFamiliesQueryOptions());
 
-  const { register, setValue, watch, getValues } = useForm<FormData>({
+  const { register, setValue, watch, getValues, formState: { isDirty } } = useForm<FormData>({
     defaultValues: {
       plotIds: defaultPlotId ? [defaultPlotId] : [],
       cropId: "",
@@ -165,9 +169,7 @@ function CreateHarvest() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const selectedPlots = data.plotIds
-        .map((plotId) => plots.find((p) => p.id === plotId))
-        .filter((p): p is Plot => p != null);
+      // the same list as the plots/summary steps show (drawn areas applied)
       if (selectedPlots.length === 0) throw new Error("Plot not found");
 
       const kilosPerUnit = parseFloat(data.kilosPerUnit) || 0;
@@ -260,7 +262,6 @@ function CreateHarvest() {
             : undefined,
           familyId: data.familyId || undefined,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
         },
       });
       if (response.error) throw new Error("Failed to create crop");
@@ -271,7 +272,7 @@ function CreateHarvest() {
         if (!old) return old;
         return { ...old, result: [...old.result, newCrop] };
       });
-      setValue("cropId", newCrop.id);
+      setValue("cropId", newCrop.id, { shouldDirty: true });
       setCreateCropOpen(false);
       cropForm.reset();
     },
@@ -299,7 +300,9 @@ function CreateHarvest() {
   const selectedCrop = crops.find((c) => c.id === watchedCropId);
   const selectedPlots = watchedPlotIds
     .map((plotId) => plots.find((p) => p.id === plotId))
-    .filter((p): p is Plot => p != null);
+    .filter((p): p is Plot => p != null)
+    // drawn areas replace the geometry and size of partly covered plots
+    .map((plot) => withDrawnArea(plot, drawnAreas));
   const isMultiPlot = selectedPlots.length > 1;
   const isFixedAmountUnit = watchedUnit === "total_amount";
 
@@ -356,9 +359,9 @@ function CreateHarvest() {
     const preset = presets.find((p) => p.id === presetId);
     if (!preset) return;
     setSelectedPresetId(presetId);
-    setValue("unit", preset.unit);
-    setValue("kilosPerUnit", preset.kilosPerUnit.toString());
-    setValue("conservationMethod", preset.conservationMethod ?? "");
+    setValue("unit", preset.unit, { shouldDirty: true });
+    setValue("kilosPerUnit", preset.kilosPerUnit.toString(), { shouldDirty: true });
+    setValue("conservationMethod", preset.conservationMethod ?? "", { shouldDirty: true });
   }
 
   const kilosPerUnitLabel =
@@ -377,6 +380,21 @@ function CreateHarvest() {
           stepIndex={stepIndex}
           total={steps.length}
           label={t(`fieldCalendar.harvests.wizard.steps.${activeStep}`)}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={activeStep === "summary"}
+              canAdvance={
+                activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
+              }
+              saving={createMutation.isPending}
+              onBack={goBack}
+              onCancel={goToOverview}
+              onNext={goNext}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {/* Step: crop + date */}
@@ -389,7 +407,7 @@ function CreateHarvest() {
                   <Select
                     value={watchedCropId}
                     onValueChange={(v) => {
-                      if (v) setValue("cropId", v);
+                      if (v) setValue("cropId", v, { shouldDirty: true });
                     }}
                   >
                     <SelectTrigger className="w-full">
@@ -478,7 +496,7 @@ function CreateHarvest() {
                   <Label>{t("fieldCalendar.harvests.unit")}</Label>
                   <Select
                     value={watchedUnit}
-                    onValueChange={(v) => setValue("unit", v as HarvestUnit)}
+                    onValueChange={(v) => setValue("unit", v as HarvestUnit, { shouldDirty: true })}
                   >
                     <SelectTrigger>
                       <SelectValue />
@@ -495,11 +513,11 @@ function CreateHarvest() {
               </div>
 
               <div className="space-y-1">
-                <Label>{t("fieldCalendar.harvests.conservationMethod")}</Label>
+                <Label optional>{t("fieldCalendar.harvests.conservationMethod")}</Label>
                 <Select
                   value={watchedConservation}
                   onValueChange={(v) =>
-                    setValue("conservationMethod", v as ConservationMethod | "")
+                    setValue("conservationMethod", v as ConservationMethod | "", { shouldDirty: true })
                   }
                 >
                   <SelectTrigger>
@@ -553,7 +571,9 @@ function CreateHarvest() {
             <MultiPlotPicker
               plots={plots}
               value={watchedPlotIds}
-              onChange={(ids) => setValue("plotIds", ids)}
+              onChange={(ids) => setValue("plotIds", ids, { shouldDirty: true })}
+              drawnAreas={drawnAreas}
+              onDrawnAreasChange={setDrawnAreas}
             />
           </div>
         )}
@@ -574,6 +594,21 @@ function CreateHarvest() {
         {/* Step: summary */}
         {activeStep === "summary" && (
           <div className="space-y-4">
+            <SelectedPlotsMap
+              plots={selectedPlots}
+              amountLabels={Object.fromEntries(
+                selectedPlots.map((plot) => {
+                  // a single plot gets the whole amount, several plots their split from the divide step
+                  const plotKilos = isMultiPlot
+                    ? parseFloat(unitsByPlot[plot.id] ?? "") || 0
+                    : roundedTotal;
+                  return [
+                    plot.id,
+                    `${plotKilos.toLocaleString(i18n.language, { maximumFractionDigits: 1 })} kg`,
+                  ];
+                }),
+              )}
+            />
             <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
                 label={t("fieldCalendar.harvests.crop")}
@@ -628,24 +663,12 @@ function CreateHarvest() {
             </dl>
 
             <div className="space-y-1">
-              <Label>{t("fieldCalendar.tillages.notes")}</Label>
+              <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
               <Textarea {...register("additionalNotes")} rows={3} />
             </div>
           </div>
         )}
 
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={activeStep === "summary"}
-          canAdvance={
-            activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
-          }
-          saving={createMutation.isPending}
-          onBack={goBack}
-          onCancel={goToOverview}
-          onNext={goNext}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
 
       {/* Save as preset dialog */}
@@ -704,7 +727,7 @@ function CreateHarvest() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    onClick={() => deletePresetMutation.mutate(preset.id)}
+                    onClick={() => confirmDelete(() => deletePresetMutation.mutate(preset.id))}
                     disabled={deletePresetMutation.isPending}
                   >
                     <Trash2Icon className="size-4 text-destructive" />
@@ -735,11 +758,11 @@ function CreateHarvest() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">
-              <Label>{t("crops.name")} *</Label>
+              <Label>{t("crops.name")}</Label>
               <Input {...cropForm.register("name", { required: true })} />
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.category")} *</Label>
+              <Label>{t("crops.category")}</Label>
               <Select
                 value={cropForm.watch("category")}
                 onValueChange={(v) =>
@@ -759,11 +782,11 @@ function CreateHarvest() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.variety")}</Label>
+              <Label optional>{t("crops.variety")}</Label>
               <Input {...cropForm.register("variety")} />
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.family")}</Label>
+              <Label optional>{t("crops.family")}</Label>
               <Select
                 value={cropForm.watch("familyId") || "__none__"}
                 onValueChange={(v) =>
@@ -786,7 +809,7 @@ function CreateHarvest() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.waitingTimeInYears")}</Label>
+              <Label optional>{t("crops.waitingTimeInYears")}</Label>
               <Input
                 type="number"
                 min="0"
@@ -794,7 +817,7 @@ function CreateHarvest() {
               />
             </div>
             <div className="space-y-1">
-              <Label>{t("crops.additionalNotes")}</Label>
+              <Label optional>{t("crops.additionalNotes")}</Label>
               <Textarea {...cropForm.register("additionalNotes")} />
             </div>
           </div>
@@ -819,21 +842,8 @@ function CreateHarvest() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {confirmDeleteDialog}
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
-  );
-}
-
-function SummaryRow({
-  label,
-  value,
-}: {
-  label: string;
-  value: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-start justify-between gap-4 px-3 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right">{value}</dd>
-    </div>
   );
 }

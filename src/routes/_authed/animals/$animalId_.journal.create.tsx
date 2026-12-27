@@ -1,5 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
+import { animalQueryOptions } from "@/api/animals.queries";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiClient } from "@/api/client";
 import { uploadAnimalJournalImage } from "@/api/animalJournal.queries";
@@ -12,13 +14,22 @@ import {
 export const Route = createFileRoute(
   "/_authed/animals/$animalId_/journal/create",
 )({
+  // from: "diary" when started from the diary: back and saving return there
+  validateSearch: z.object({ from: z.enum(["diary"]).optional() }),
   component: AnimalJournalCreatePage,
 });
 
 function AnimalJournalCreatePage() {
   const { t } = useTranslation();
   const { animalId } = Route.useParams();
+  const { from } = Route.useSearch();
+  const animalName = useQuery(animalQueryOptions(animalId)).data?.name;
   const navigate = useNavigate();
+
+  function backToList() {
+    if (from === "diary") navigate({ to: "/journal" });
+    else navigate({ to: "/animals/$animalId/journal", params: { animalId } });
+  }
   const queryClient = useQueryClient();
 
   const createMutation = useMutation({
@@ -55,28 +66,24 @@ function AnimalJournalCreatePage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["animalJournal", animalId] });
-      navigate({
-        to: "/animals/$animalId/journal",
-        params: { animalId },
-      });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: ["journal"] });
+      backToList();
     },
   });
 
   return (
     <PageContent
       title={t("journal.add")}
+      description={animalName}
       showBackButton
-      backTo={() =>
-        navigate({ to: "/animals/$animalId/journal", params: { animalId } })
-      }
+      backTo={backToList}
     >
       <JournalEntryForm
         onSubmit={(data, pendingFiles) =>
           createMutation.mutate({ data, pendingFiles })
         }
-        onCancel={() =>
-          navigate({ to: "/animals/$animalId/journal", params: { animalId } })
-        }
+        onCancel={backToList}
         isSubmitting={createMutation.isPending}
       />
     </PageContent>

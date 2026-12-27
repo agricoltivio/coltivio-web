@@ -3,6 +3,7 @@ import {
   BookOpen,
   Contact,
   HeartHandshake,
+  Landmark,
   LayoutDashboard,
   ListTodo,
   MessagesSquare,
@@ -42,6 +43,8 @@ export interface NavSection {
   requiresFarm?: boolean;
   /** only visible to farm owners */
   ownerOnly?: boolean;
+  /** shows a "Beta" badge next to the label */
+  beta?: boolean;
   /** ordered subnav groups; omit for a flat list */
   groups?: readonly { key: string; labelKey: string }[];
   items: readonly NavSubItem[];
@@ -107,6 +110,7 @@ export const SECTIONS: readonly NavSection[] = [
       { labelKey: "nav.earTags", to: "/animals/ear-tags", groupKey: "registry" },
       { labelKey: "nav.herds", to: "/animals/herds", groupKey: "registry" },
       { labelKey: "nav.turnoutJournal", to: "/animals/turnout-journal", groupKey: "registry" },
+      { labelKey: "breeding.calendarTitle", to: "/animals/breeding-calendar", groupKey: "registry" },
       { labelKey: "nav.tvdImport", to: "/animals/import", groupKey: "registry" },
       { labelKey: "treatments.title", to: "/animals/treatments-journal", groupKey: "health" },
       { labelKey: "nav.drugs", to: "/drugs", groupKey: "health" },
@@ -134,13 +138,30 @@ export const SECTIONS: readonly NavSection[] = [
       { labelKey: "nav.crops", to: "/field-calendar/crops", groupKey: "crops" },
       { labelKey: "nav.cropFamilies", to: "/field-calendar/crop-families", groupKey: "crops" },
       { labelKey: "nav.cropRotations", to: "/field-calendar/crop-rotations", groupKey: "crops" },
+      { labelKey: "nav.sowings", to: "/field-calendar/sowings", groupKey: "measures" },
       { labelKey: "nav.tillages", to: "/field-calendar/tillages", groupKey: "measures" },
       { labelKey: "nav.fertilizerApplications", to: "/field-calendar/fertilizer-applications", groupKey: "measures" },
       { labelKey: "nav.cropProtectionApplications", to: "/field-calendar/crop-protection-applications", groupKey: "measures" },
       { labelKey: "nav.harvests", to: "/field-calendar/harvests", groupKey: "measures" },
+      { labelKey: "nav.seeds", to: "/field-calendar/seeds", groupKey: "inputs" },
       { labelKey: "nav.fertilizers", to: "/field-calendar/fertilizers", groupKey: "inputs" },
       { labelKey: "nav.cropProtectionProducts", to: "/field-calendar/crop-protection-products", groupKey: "inputs" },
       { labelKey: "nav.fieldCalendarExport", to: "/field-calendar/export", groupKey: "analysis" },
+    ],
+  },
+  {
+    id: "directPayments",
+    labelKey: "nav.directPayments",
+    icon: Landmark,
+    to: "/direct-payments",
+    match: ["/direct-payments"],
+    beta: true,
+    items: [
+      { labelKey: "directPayments.tabs.map", to: "/direct-payments" },
+      { labelKey: "directPayments.tabs.table", to: "/direct-payments/parcels" },
+      { labelKey: "directPayments.tabs.animals", to: "/direct-payments/animals" },
+      { labelKey: "directPayments.tabs.payments", to: "/direct-payments/payments" },
+      { labelKey: "directPayments.tabs.control", to: "/direct-payments/check" },
     ],
   },
   {
@@ -182,12 +203,11 @@ export const SECTIONS: readonly NavSection[] = [
   },
   {
     id: "journal",
-    labelKey: "nav.farmJournal",
+    labelKey: "nav.journal",
     icon: NotebookPen,
     to: "/journal",
     match: ["/journal"],
     requiresFarm: true,
-    ownerOnly: true,
     items: [],
   },
   {

@@ -20,6 +20,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/journal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1Journal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1Journal"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/precipitation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1Precipitation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1Precipitation"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/precipitation/byDate/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["PutV1PrecipitationByDateDate"];
+        post?: never;
+        delete: operations["DeleteV1PrecipitationByDateDate"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/precipitation/stations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1PrecipitationStations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1PrecipitationStations"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/precipitation/station": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1PrecipitationStation"];
+        put: operations["PutV1PrecipitationStation"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1PrecipitationStation"];
+        patch?: never;
+        trace?: never;
+    };
     "/v1/layers/plots/bbox": {
         parameters: {
             query?: never;
@@ -580,6 +660,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/plots/cropForUsageCode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1PlotsCropForUsageCode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1PlotsCropForUsageCode"];
+        patch?: never;
+        trace?: never;
+    };
     "/v1/plots/import/preview": {
         parameters: {
             query?: never;
@@ -753,6 +849,38 @@ export interface paths {
         delete?: never;
         options?: never;
         head: operations["HeadV1PlotsByIdPlotIdHarvestSummary"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plots/byId/{plotId}/sowings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1PlotsByIdPlotIdSowings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1PlotsByIdPlotIdSowings"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/plots/byId/{plotId}/sowingSummary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1PlotsByIdPlotIdSowingSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1PlotsByIdPlotIdSowingSummary"];
         patch?: never;
         trace?: never;
     };
@@ -1652,6 +1780,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/seeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1Seeds"];
+        put?: never;
+        post: operations["PostV1Seeds"];
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1Seeds"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/seeds/byId/{seedId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1SeedsByIdSeedId"];
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1SeedsByIdSeedId"];
+        options?: never;
+        head: operations["HeadV1SeedsByIdSeedId"];
+        patch: operations["PatchV1SeedsByIdSeedId"];
+        trace?: never;
+    };
+    "/v1/seeds/byId/{seedId}/inUse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1SeedsByIdSeedIdInUse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1SeedsByIdSeedIdInUse"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sowings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1Sowings"];
+        put?: never;
+        post: operations["PostV1Sowings"];
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1Sowings"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sowings/byId/{sowingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1SowingsByIdSowingId"];
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1SowingsByIdSowingId"];
+        options?: never;
+        head: operations["HeadV1SowingsByIdSowingId"];
+        patch: operations["PatchV1SowingsByIdSowingId"];
+        trace?: never;
+    };
+    "/v1/sowings/summaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1SowingsSummaries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1SowingsSummaries"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sowings/units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1SowingsUnits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1SowingsUnits"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sowings/presets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1SowingsPresets"];
+        put?: never;
+        post: operations["PostV1SowingsPresets"];
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1SowingsPresets"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sowings/presets/byId/{presetId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1SowingsPresetsByIdPresetId"];
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1SowingsPresetsByIdPresetId"];
+        options?: never;
+        head: operations["HeadV1SowingsPresetsByIdPresetId"];
+        patch: operations["PatchV1SowingsPresetsByIdPresetId"];
+        trace?: never;
+    };
     "/v1/reports/fieldcalendar/email": {
         parameters: {
             query?: never;
@@ -1710,6 +1982,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["PostV1ReportsOutdoorjournalDownload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/journal/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1ReportsJournalDownload"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1924,6 +2212,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/animals/byId/{animalId}/weights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1AnimalsByIdAnimalIdWeights"];
+        put?: never;
+        post: operations["PostV1AnimalsByIdAnimalIdWeights"];
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1AnimalsByIdAnimalIdWeights"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/animals/byId/{animalId}/heats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1AnimalsByIdAnimalIdHeats"];
+        put?: never;
+        post: operations["PostV1AnimalsByIdAnimalIdHeats"];
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1AnimalsByIdAnimalIdHeats"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/animals/weights/byId/{weightId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1AnimalsWeightsByIdWeightId"];
+        options?: never;
+        head?: never;
+        patch: operations["PatchV1AnimalsWeightsByIdWeightId"];
+        trace?: never;
+    };
+    "/v1/animals/heats/batch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1AnimalsHeatsBatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/animals/heats/byId/{heatId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1AnimalsHeatsByIdHeatId"];
+        options?: never;
+        head?: never;
+        patch: operations["PatchV1AnimalsHeatsByIdHeatId"];
+        trace?: never;
+    };
+    "/v1/animals/breedingCalendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1AnimalsBreedingCalendar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1AnimalsBreedingCalendar"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/animals/breedingCalendar/gestationSettings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1AnimalsBreedingCalendarGestationSettings"];
+        put: operations["PutV1AnimalsBreedingCalendarGestationSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1AnimalsBreedingCalendarGestationSettings"];
+        patch?: never;
+        trace?: never;
+    };
     "/v1/animals/journal/byId/{entryId}": {
         parameters: {
             query?: never;
@@ -2068,6 +2468,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/animals/herds/byId/{herdId}/outdoorScheduleOverrides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverrides"];
+        put?: never;
+        post: operations["PostV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverrides"];
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverrides"];
+        patch?: never;
+        trace?: never;
+    };
     "/v1/animals/herds/outdoorSchedules/byId/{outdoorScheduleId}": {
         parameters: {
             query?: never;
@@ -2082,6 +2498,22 @@ export interface paths {
         options?: never;
         head: operations["HeadV1AnimalsHerdsOutdoorSchedulesByIdOutdoorScheduleId"];
         patch: operations["PatchV1AnimalsHerdsOutdoorSchedulesByIdOutdoorScheduleId"];
+        trace?: never;
+    };
+    "/v1/animals/herds/outdoorScheduleOverrides/byId/{outdoorScheduleOverrideId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId"];
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId"];
+        options?: never;
+        head: operations["HeadV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId"];
+        patch: operations["PatchV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId"];
         trace?: never;
     };
     "/v1/earTags": {
@@ -2130,6 +2562,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/earTags/byId/{earTagId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1EarTagsByIdEarTagId"];
+        options?: never;
+        head?: never;
+        patch: operations["PatchV1EarTagsByIdEarTagId"];
         trace?: never;
     };
     "/v1/drugs": {
@@ -2676,6 +3124,38 @@ export interface paths {
         patch: operations["PatchV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentId"];
         trace?: never;
     };
+    "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1SponsorshipsByIdSponsorshipIdPaidPeriods"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods/byId/{paidPeriodId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/wiki": {
         parameters: {
             query?: never;
@@ -2863,6 +3343,102 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["DeleteV1WikiImagesByIdImageId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/signedUrl": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachmentsSignedUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachments"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetV1WikiAttachmentsPending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head: operations["HeadV1WikiAttachmentsPending"];
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/byId/{attachmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1WikiAttachmentsByIdAttachmentId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/byId/{attachmentId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachmentsByIdAttachmentIdApprove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/wiki/attachments/byId/{attachmentId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1WikiAttachmentsByIdAttachmentIdReject"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -3476,6 +4052,38 @@ export interface paths {
         patch: operations["PatchV1ForumRepliesByIdReplyId"];
         trace?: never;
     };
+    "/v1/forum/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PostV1ForumImages"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/forum/images/byId/{imageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DeleteV1ForumImagesByIdImageId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3494,7 +4102,156 @@ export interface components {
                 message: string;
             };
         };
-        GetV1LayersPlotsBboxParameterXmin: string;
+        /** Format: array (preprocessed) */
+        GetV1JournalParameterTypes: unknown;
+        /**
+         * Format: date-time
+         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+         */
+        GetV1JournalParameterFromDate: string;
+        GetV1JournalParameterSearch: string;
+        /** Format: array (preprocessed) */
+        GetV1JournalParameterPlotIds: unknown;
+        /** @default 50 */
+        GetV1JournalParameterLimit: number;
+        /** @default 0 */
+        GetV1JournalParameterOffset: number;
+        GetV1JournalPositiveResponse: {
+            data: {
+                entries: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "farm" | "plot" | "animal";
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    title: string;
+                    content: string | null;
+                    plotId: string | null;
+                    plotName: string | null;
+                    animalId: string | null;
+                    animalName: string | null;
+                    earTagNumber: string | null;
+                    imageCount: number;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                }[];
+                hasMore: boolean;
+                readableTypes: ("farm" | "plot" | "animal")[];
+            };
+        };
+        GetV1JournalNegativeResponse: {
+            error: string;
+            /** @enum {string} */
+            code?: "invalid_geometry" | "sowing_unit_mismatch" | "seed_not_found" | "sowing_crop_mismatch" | "sowing_crop_required" | "crop_not_found" | "plot_not_found" | "seed_default_amount_without_unit" | "ear_tag_range_conflict" | "invalid_ear_tag_range" | "ear_tag_assigned" | "ear_tag_number_taken" | "invalid_sire" | "invalid_parent" | "invalid_date_range" | "crop_rotation_overlap" | "crop_rotation_recurrence_overlap" | "invalid_attachment" | "too_many_attachments" | "wiki_entry_of_other_farm" | "outdoor_schedule_overlap" | "outdoor_schedule_override_overlap" | "invalid_image" | "invalid_image_reference" | "too_many_pending_images" | "invalid_reference" | "farm_location_missing" | "unknown_weather_station" | "imported_value";
+        };
+        GetV1PrecipitationPositiveResponse: {
+            data: {
+                measurements: {
+                    id: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    amountMm: number;
+                    note: string | null;
+                    /** @enum {string} */
+                    source: "manual" | "meteoswiss";
+                    stationAbbr: string | null;
+                    createdBy: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    updatedAt: string;
+                }[];
+                monthlyTotals: {
+                    year: number;
+                    month: number;
+                    amountMm: number;
+                }[];
+            };
+        };
+        PutV1PrecipitationByDateDatePositiveResponse: {
+            data: {
+                id: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                date: string;
+                amountMm: number;
+                note: string | null;
+                /** @enum {string} */
+                source: "manual" | "meteoswiss";
+                stationAbbr: string | null;
+                createdBy: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                updatedAt: string;
+            };
+        };
+        PutV1PrecipitationByDateDateRequestBody: {
+            amountMm: number;
+            note?: string | null;
+        };
+        DeleteV1PrecipitationByDateDatePositiveResponse: {
+            data: Record<string, never>;
+        };
+        GetV1PrecipitationStationsPositiveResponse: {
+            data: {
+                stations: {
+                    abbr: string;
+                    name: string;
+                    canton: string;
+                    altitudeM: number | null;
+                    distanceKm: number | null;
+                }[];
+            };
+        };
+        GetV1PrecipitationStationPositiveResponse: {
+            data: {
+                station: {
+                    abbr: string;
+                    name: string;
+                    canton: string;
+                    altitudeM: number | null;
+                    distanceKm: number | null;
+                } | null;
+            };
+        };
+        PutV1PrecipitationStationPositiveResponse: {
+            data: {
+                station: {
+                    abbr: string;
+                    name: string;
+                    canton: string;
+                    altitudeM: number | null;
+                    distanceKm: number | null;
+                } | null;
+            };
+        };
+        PutV1PrecipitationStationRequestBody: {
+            stationAbbr: string | null;
+        };
         GetV1LayersPlotsBboxPositiveResponse: {
             data: {
                 result: {
@@ -3523,9 +4280,6 @@ export interface components {
                     number
                 ];
             };
-        };
-        GetV1LayersPlotsBboxNegativeResponse: {
-            error: string;
         };
         GetV1LayersPlotsFarmsFederalFarmIdOnlyPositiveResponse: {
             data: {
@@ -3804,7 +4558,7 @@ export interface components {
                     plotId: string;
                     plotName: string;
                     /** @enum {string} */
-                    type: "harvest" | "fertilizerApplication" | "cropProtectionApplication" | "tillage";
+                    type: "harvest" | "fertilizerApplication" | "cropProtectionApplication" | "tillage" | "sowing";
                     action: string;
                 }[];
             };
@@ -4143,12 +4897,16 @@ export interface components {
                 isWikiModerator: boolean;
                 isForumModerator: boolean;
                 taskPushNotifications: boolean;
+                breedingReminderDaysBefore1?: number | null;
+                breedingReminderDaysBefore2?: number | null;
             };
         };
         PatchV1MeRequestBody: {
             fullName?: string;
             newsletterConsent?: boolean;
             taskPushNotifications?: boolean;
+            breedingReminderDaysBefore1?: number | null;
+            breedingReminderDaysBefore2?: number | null;
         };
         GetV1MePositiveResponse: {
             data: {
@@ -4168,6 +4926,8 @@ export interface components {
                     access: "none" | "read" | "write";
                 }[];
                 taskPushNotifications: boolean;
+                breedingReminderDaysBefore1?: number | null;
+                breedingReminderDaysBefore2?: number | null;
             };
         };
         PostV1MeVerificationEmailPositiveResponse: {
@@ -4326,11 +5086,6 @@ export interface components {
         DeleteV1MeadowsByIdMeadowIdPositiveResponse: {
             data: Record<string, never>;
         };
-        /**
-         * Format: date-time
-         * @description YYYY-MM-DDTHH:mm:ss.sssZ
-         */
-        GetV1MeadowsByIdMeadowIdUsageParameterFromDate: string;
         GetV1MeadowsByIdMeadowIdUsagePositiveResponse: {
             data: {
                 result: {
@@ -4340,7 +5095,7 @@ export interface components {
                     herdId: string;
                     herdName: string;
                     /** @enum {string} */
-                    type: "pasture" | "exercise_yard";
+                    type: "pasture" | "exercise_yard" | "stable";
                     /**
                      * Format: date-time
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
@@ -4403,6 +5158,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -4411,7 +5167,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -4471,6 +5227,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -4479,7 +5236,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -4497,6 +5254,34 @@ export interface components {
             name: string;
             localId?: string;
             usage?: number;
+            cropRotation?: {
+                cropId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                fromDate: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                toDate: string;
+                usage?: number | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                sowingDate?: string;
+                recurrence?: {
+                    /** @default 1 */
+                    interval: number;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    until?: string;
+                };
+            };
             additionalUsages?: string;
             /**
              * Format: date-time
@@ -4510,6 +5295,12 @@ export interface components {
             };
             size: number;
             additionalNotes?: string;
+        };
+        GetV1PlotsCropForUsageCodeParameterUsage: number;
+        GetV1PlotsCropForUsageCodePositiveResponse: {
+            data: {
+                cropId: string | null;
+            };
         };
         PostV1PlotsImportPreviewPositiveResponse: {
             data: {
@@ -4579,6 +5370,34 @@ export interface components {
                 name: string;
                 localId?: string;
                 usage?: number;
+                cropRotation?: {
+                    cropId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    fromDate: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    toDate: string;
+                    usage?: number | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    sowingDate?: string;
+                    recurrence?: {
+                        /** @default 1 */
+                        interval: number;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        until?: string;
+                    };
+                };
                 additionalUsages?: string;
                 /**
                  * Format: date-time
@@ -4652,6 +5471,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -4660,7 +5480,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -4721,6 +5541,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -4729,7 +5550,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -4784,6 +5605,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -4792,7 +5614,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -4889,6 +5711,7 @@ export interface components {
                         /** @enum {string} */
                         unit: "ml" | "l" | "g" | "kg";
                         description: string | null;
+                        registrationNumber: string | null;
                     };
                     plot: {
                         id: string;
@@ -4933,7 +5756,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     numberOfUnits: number;
                     fertilizerId: string;
@@ -4952,7 +5775,8 @@ export interface components {
                         /** @enum {string} */
                         type: "mineral" | "organic";
                         /** @enum {string} */
-                        unit: "l" | "kg" | "dt" | "t";
+                        unit: "l" | "kg" | "dt" | "t" | "m3";
+                        registrationNumber: string | null;
                     };
                 }[];
                 count: number;
@@ -4968,7 +5792,7 @@ export interface components {
                         totalProducedUnits: number;
                         fertilizerName: string;
                         /** @enum {string} */
-                        unit: "l" | "kg" | "dt" | "t";
+                        unit: "l" | "kg" | "dt" | "t" | "m3";
                     }[];
                 }[];
             };
@@ -5005,7 +5829,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -5035,6 +5859,85 @@ export interface components {
                             totalAmountInKilos: number;
                             totalProducedUnits: number;
                         }[];
+                    }[];
+                }[];
+            };
+        };
+        GetV1PlotsByIdPlotIdSowingsPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    createdBy: string | null;
+                    plotId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    cropId: string;
+                    crop: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        /** @enum {string} */
+                        category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                        familyId: string | null;
+                        variety: string | null;
+                        usage: number | null;
+                        waitingTimeInYears: number | null;
+                        additionalNotes: string | null;
+                    };
+                    seedId: string | null;
+                    seed: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        description: string | null;
+                        cropId: string;
+                        /** @enum {string} */
+                        quantityKind: "weight" | "count";
+                        defaultAmount: number | null;
+                        /** @enum {string|null} */
+                        defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                    } | null;
+                    /** @enum {string} */
+                    unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                    amount: number;
+                    totalBaseAmount: number;
+                    baseAmountPerHectare: number;
+                    geometry: {
+                        /** @constant */
+                        type: "MultiPolygon";
+                        coordinates: number[][][][];
+                    };
+                    size: number;
+                    additionalNotes: string | null;
+                }[];
+                count: number;
+            };
+        };
+        GetV1PlotsByIdPlotIdSowingSummaryPositiveResponse: {
+            data: {
+                monthlySowings: {
+                    year: number;
+                    month: number;
+                    sownSeeds: {
+                        cropId: string;
+                        cropName: string;
+                        seedId: string | null;
+                        seedName: string | null;
+                        /** @enum {string} */
+                        quantityKind: "weight" | "count";
+                        /** @enum {string|null} */
+                        countUnit: "seeds" | "plants" | null;
+                        totalBaseAmount: number;
+                        totalSize: number;
                     }[];
                 }[];
             };
@@ -5084,6 +5987,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -5092,7 +5996,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -5113,6 +6017,7 @@ export interface components {
             /** @constant */
             strategy: "keep_reference";
             originalPlotName?: string;
+            archiveReference?: boolean;
             subPlots: {
                 geometry: {
                     /** @constant */
@@ -5344,6 +6249,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -5352,7 +6258,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -5371,9 +6277,11 @@ export interface components {
         } & (Record<string, never> & Record<string, never> & Record<string, never> & Record<string, never> & Omit<{
             /** @constant */
             strategy: "keep_reference";
+            archiveReference?: boolean;
             plotIds: string[];
             name: string;
             localId?: string;
+            primaryPlotId?: string;
             usage?: number;
             additionalUsages?: string;
             /**
@@ -5388,6 +6296,7 @@ export interface components {
             plotIds: string[];
             name: string;
             localId?: string;
+            primaryPlotId?: string;
             usage?: number;
             additionalUsages?: string;
             /**
@@ -5411,7 +6320,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -5434,7 +6343,7 @@ export interface components {
                 category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                 familyId: string | null;
                 variety: string | null;
-                usageCodes: number[];
+                usage: number | null;
                 waitingTimeInYears: number | null;
                 additionalNotes: string | null;
                 family: {
@@ -5451,8 +6360,7 @@ export interface components {
             /** @enum {string} */
             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
             variety?: string;
-            /** @default [] */
-            usageCodes: number[];
+            usage?: number;
             waitingTimeInYears?: number;
             familyId?: string;
             additionalNotes?: string;
@@ -5466,7 +6374,7 @@ export interface components {
                 category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                 familyId: string | null;
                 variety: string | null;
-                usageCodes: number[];
+                usage: number | null;
                 waitingTimeInYears: number | null;
                 additionalNotes: string | null;
                 family: {
@@ -5490,7 +6398,7 @@ export interface components {
                 category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                 familyId: string | null;
                 variety: string | null;
-                usageCodes: number[];
+                usage: number | null;
                 waitingTimeInYears: number | null;
                 additionalNotes: string | null;
                 family: {
@@ -5507,8 +6415,7 @@ export interface components {
             /** @enum {string} */
             category?: "grass" | "grain" | "vegetable" | "fruit" | "other";
             variety?: string;
-            /** @default [] */
-            usageCodes: number[];
+            usage?: number | null;
             waitingTimeInYears?: number | null;
             familyId?: string | null;
             additionalNotes?: string;
@@ -5586,6 +6493,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "ml" | "l" | "g" | "kg";
                     description: string | null;
+                    registrationNumber: string | null;
                 }[];
                 count: number;
             };
@@ -5598,6 +6506,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "ml" | "l" | "g" | "kg";
                 description: string | null;
+                registrationNumber: string | null;
             };
         };
         PostV1CropProtectionProductsRequestBody: {
@@ -5605,6 +6514,7 @@ export interface components {
             /** @enum {string} */
             unit: "ml" | "l" | "g" | "kg";
             description?: string;
+            registrationNumber?: string | null;
             defaultEquipmentId?: string;
         };
         GetV1CropProtectionProductsByIdCropProtectionProductIdPositiveResponse: {
@@ -5615,6 +6525,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "ml" | "l" | "g" | "kg";
                 description: string | null;
+                registrationNumber: string | null;
             };
         };
         PatchV1CropProtectionProductsByIdCropProtectionProductIdPositiveResponse: {
@@ -5625,6 +6536,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "ml" | "l" | "g" | "kg";
                 description: string | null;
+                registrationNumber: string | null;
             };
         };
         PatchV1CropProtectionProductsByIdCropProtectionProductIdRequestBody: {
@@ -5632,6 +6544,7 @@ export interface components {
             /** @enum {string} */
             unit?: "ml" | "l" | "g" | "kg";
             description?: string;
+            registrationNumber?: string | null;
             defaultEquipmentId?: string;
         };
         DeleteV1CropProtectionProductsByIdCropProtectionProductIdPositiveResponse: {
@@ -5679,6 +6592,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "ml" | "l" | "g" | "kg";
                     description: string | null;
+                    registrationNumber: string | null;
                 };
                 plot: {
                     id: string;
@@ -5746,6 +6660,7 @@ export interface components {
                         /** @enum {string} */
                         unit: "ml" | "l" | "g" | "kg";
                         description: string | null;
+                        registrationNumber: string | null;
                     };
                     plot: {
                         id: string;
@@ -5793,6 +6708,7 @@ export interface components {
                         /** @enum {string} */
                         unit: "ml" | "l" | "g" | "kg";
                         description: string | null;
+                        registrationNumber: string | null;
                     };
                     plot: {
                         id: string;
@@ -5864,6 +6780,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "ml" | "l" | "g" | "kg";
                     description: string | null;
+                    registrationNumber: string | null;
                 };
                 plot: {
                     id: string;
@@ -5911,6 +6828,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "ml" | "l" | "g" | "kg";
                     description: string | null;
+                    registrationNumber: string | null;
                 };
                 plot: {
                     id: string;
@@ -6334,6 +7252,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -6342,7 +7261,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -6390,6 +7309,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage: number | null;
                 crop: {
                     id: string;
                     farmId: string;
@@ -6398,7 +7318,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -6429,6 +7349,7 @@ export interface components {
              * @description YYYY-MM-DDTHH:mm:ss.sssZ
              */
             toDate: string;
+            usage?: number | null;
             recurrence?: {
                 /** @default 1 */
                 interval: number;
@@ -6461,6 +7382,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -6469,7 +7391,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -6504,6 +7426,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage?: number | null;
                     recurrence?: {
                         /** @default 1 */
                         interval: number;
@@ -6538,6 +7461,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -6546,7 +7470,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -6581,6 +7505,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage?: number | null;
                 recurrence?: {
                     /** @default 1 */
                     interval: number;
@@ -6614,6 +7539,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -6622,7 +7548,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -6656,6 +7582,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage?: number | null;
                 recurrence?: {
                     /** @default 1 */
                     interval: number;
@@ -6691,6 +7618,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -6699,7 +7627,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -6744,6 +7672,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage: number | null;
                 crop: {
                     id: string;
                     farmId: string;
@@ -6752,7 +7681,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -6798,6 +7727,7 @@ export interface components {
                  * @description YYYY-MM-DDTHH:mm:ss.sssZ
                  */
                 toDate: string;
+                usage: number | null;
                 crop: {
                     id: string;
                     farmId: string;
@@ -6806,7 +7736,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                     family: {
@@ -6836,6 +7766,7 @@ export interface components {
              * @description YYYY-MM-DDTHH:mm:ss.sssZ
              */
             toDate?: string;
+            usage?: number | null;
             recurrence?: {
                 /** @default 1 */
                 interval: number;
@@ -6910,6 +7841,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -6918,7 +7850,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -6969,6 +7901,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     recurrenceUntil?: string;
+                    usage?: number | null;
                 }[];
             }[];
         };
@@ -7010,6 +7943,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -7018,7 +7952,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -7080,6 +8014,7 @@ export interface components {
                          * @description YYYY-MM-DDTHH:mm:ss.sssZ
                          */
                         toDate: string;
+                        usage: number | null;
                         crop: {
                             id: string;
                             farmId: string;
@@ -7088,7 +8023,7 @@ export interface components {
                             category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                             familyId: string | null;
                             variety: string | null;
-                            usageCodes: number[];
+                            usage: number | null;
                             waitingTimeInYears: number | null;
                             additionalNotes: string | null;
                             family: {
@@ -7139,6 +8074,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     recurrenceUntil?: string;
+                    usage?: number | null;
                 }[];
             }[];
         };
@@ -7167,6 +8103,7 @@ export interface components {
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
                      */
                     toDate: string;
+                    usage: number | null;
                     crop: {
                         id: string;
                         farmId: string;
@@ -7175,7 +8112,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                         family: {
@@ -7223,7 +8160,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -7275,7 +8212,7 @@ export interface components {
                         category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                         familyId: string | null;
                         variety: string | null;
-                        usageCodes: number[];
+                        usage: number | null;
                         waitingTimeInYears: number | null;
                         additionalNotes: string | null;
                     };
@@ -7351,7 +8288,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -7403,7 +8340,7 @@ export interface components {
                     category: "grass" | "grain" | "vegetable" | "fruit" | "other";
                     familyId: string | null;
                     variety: string | null;
-                    usageCodes: number[];
+                    usage: number | null;
                     waitingTimeInYears: number | null;
                     additionalNotes: string | null;
                 };
@@ -7551,7 +8488,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     numberOfUnits: number;
                     fertilizerId: string;
@@ -7574,7 +8511,8 @@ export interface components {
                         /** @enum {string} */
                         type: "mineral" | "organic";
                         /** @enum {string} */
-                        unit: "l" | "kg" | "dt" | "t";
+                        unit: "l" | "kg" | "dt" | "t" | "m3";
+                        registrationNumber: string | null;
                     };
                 }[];
                 count: number;
@@ -7600,7 +8538,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     numberOfUnits: number;
                     fertilizerId: string;
@@ -7623,7 +8561,8 @@ export interface components {
                         /** @enum {string} */
                         type: "mineral" | "organic";
                         /** @enum {string} */
-                        unit: "l" | "kg" | "dt" | "t";
+                        unit: "l" | "kg" | "dt" | "t" | "m3";
+                        registrationNumber: string | null;
                     };
                 }[];
                 count: number;
@@ -7638,7 +8577,7 @@ export interface components {
             /** @enum {string} */
             unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string} */
-            method?: "spray" | "spread" | "other";
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection";
             amountPerUnit: number;
             fertilizerId: string;
             additionalNotes?: string;
@@ -7672,7 +8611,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 numberOfUnits: number;
                 fertilizerId: string;
@@ -7695,7 +8634,8 @@ export interface components {
                     /** @enum {string} */
                     type: "mineral" | "organic";
                     /** @enum {string} */
-                    unit: "l" | "kg" | "dt" | "t";
+                    unit: "l" | "kg" | "dt" | "t" | "m3";
+                    registrationNumber: string | null;
                 };
             };
         };
@@ -7721,7 +8661,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 numberOfUnits: number;
                 fertilizerId: string;
@@ -7744,7 +8684,8 @@ export interface components {
                     /** @enum {string} */
                     type: "mineral" | "organic";
                     /** @enum {string} */
-                    unit: "l" | "kg" | "dt" | "t";
+                    unit: "l" | "kg" | "dt" | "t" | "m3";
+                    registrationNumber: string | null;
                 };
             };
         };
@@ -7757,7 +8698,7 @@ export interface components {
             /** @enum {string} */
             unit?: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string|null} */
-            method?: "spray" | "spread" | "other" | null;
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
             amountPerUnit?: number;
             numberOfUnits?: number;
             fertilizerId?: string;
@@ -7773,7 +8714,7 @@ export interface components {
                         totalProducedUnits: number;
                         fertilizerName: string;
                         /** @enum {string} */
-                        unit: "l" | "kg" | "dt" | "t";
+                        unit: "l" | "kg" | "dt" | "t" | "m3";
                     }[];
                 }[];
             };
@@ -7794,7 +8735,7 @@ export interface components {
                     /** @enum {string} */
                     unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                     /** @enum {string|null} */
-                    method: "spray" | "spread" | "other" | null;
+                    method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                     amountPerUnit: number;
                     fertilizer: {
                         id: string;
@@ -7804,7 +8745,8 @@ export interface components {
                         /** @enum {string} */
                         type: "mineral" | "organic";
                         /** @enum {string} */
-                        unit: "l" | "kg" | "dt" | "t";
+                        unit: "l" | "kg" | "dt" | "t" | "m3";
+                        registrationNumber: string | null;
                     };
                 }[];
                 count: number;
@@ -7819,7 +8761,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 fertilizer: {
                     id: string;
@@ -7829,7 +8771,8 @@ export interface components {
                     /** @enum {string} */
                     type: "mineral" | "organic";
                     /** @enum {string} */
-                    unit: "l" | "kg" | "dt" | "t";
+                    unit: "l" | "kg" | "dt" | "t" | "m3";
+                    registrationNumber: string | null;
                 };
             };
         };
@@ -7839,7 +8782,7 @@ export interface components {
             /** @enum {string} */
             unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string} */
-            method?: "spray" | "spread" | "other";
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection";
             amountPerUnit: number;
         };
         GetV1FertilizerApplicationsPresetsByIdPresetIdPositiveResponse: {
@@ -7851,7 +8794,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 fertilizer: {
                     id: string;
@@ -7861,7 +8804,8 @@ export interface components {
                     /** @enum {string} */
                     type: "mineral" | "organic";
                     /** @enum {string} */
-                    unit: "l" | "kg" | "dt" | "t";
+                    unit: "l" | "kg" | "dt" | "t" | "m3";
+                    registrationNumber: string | null;
                 };
             };
         };
@@ -7874,7 +8818,7 @@ export interface components {
                 /** @enum {string} */
                 unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
                 /** @enum {string|null} */
-                method: "spray" | "spread" | "other" | null;
+                method: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
                 amountPerUnit: number;
                 fertilizer: {
                     id: string;
@@ -7884,7 +8828,8 @@ export interface components {
                     /** @enum {string} */
                     type: "mineral" | "organic";
                     /** @enum {string} */
-                    unit: "l" | "kg" | "dt" | "t";
+                    unit: "l" | "kg" | "dt" | "t" | "m3";
+                    registrationNumber: string | null;
                 };
             };
         };
@@ -7894,7 +8839,7 @@ export interface components {
             /** @enum {string} */
             unit?: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
             /** @enum {string|null} */
-            method?: "spray" | "spread" | "other" | null;
+            method?: "spray" | "spread" | "other" | "trailing_hose" | "trailing_shoe" | "splash_plate" | "injection" | null;
             amountPerUnit?: number;
         };
         DeleteV1FertilizerApplicationsPresetsByIdPresetIdPositiveResponse: {
@@ -7910,7 +8855,8 @@ export interface components {
                     /** @enum {string} */
                     type: "mineral" | "organic";
                     /** @enum {string} */
-                    unit: "l" | "kg" | "dt" | "t";
+                    unit: "l" | "kg" | "dt" | "t" | "m3";
+                    registrationNumber: string | null;
                 }[];
                 count: number;
             };
@@ -7924,7 +8870,8 @@ export interface components {
                 /** @enum {string} */
                 type: "mineral" | "organic";
                 /** @enum {string} */
-                unit: "l" | "kg" | "dt" | "t";
+                unit: "l" | "kg" | "dt" | "t" | "m3";
+                registrationNumber: string | null;
             };
         };
         PostV1FertilizersRequestBody: {
@@ -7933,7 +8880,8 @@ export interface components {
             /** @enum {string} */
             type: "mineral" | "organic";
             /** @enum {string} */
-            unit: "l" | "kg" | "dt" | "t";
+            unit: "l" | "kg" | "dt" | "t" | "m3";
+            registrationNumber?: string | null;
             defaultSpreaderId?: string;
         };
         GetV1FertilizersByIdFertilizerIdPositiveResponse: {
@@ -7945,7 +8893,8 @@ export interface components {
                 /** @enum {string} */
                 type: "mineral" | "organic";
                 /** @enum {string} */
-                unit: "l" | "kg" | "dt" | "t";
+                unit: "l" | "kg" | "dt" | "t" | "m3";
+                registrationNumber: string | null;
             };
         };
         PatchV1FertilizersByIdFertilizerIdPositiveResponse: {
@@ -7957,7 +8906,8 @@ export interface components {
                 /** @enum {string} */
                 type: "mineral" | "organic";
                 /** @enum {string} */
-                unit: "l" | "kg" | "dt" | "t";
+                unit: "l" | "kg" | "dt" | "t" | "m3";
+                registrationNumber: string | null;
             };
         };
         PatchV1FertilizersByIdFertilizerIdRequestBody: {
@@ -7966,7 +8916,8 @@ export interface components {
             /** @enum {string} */
             type?: "mineral" | "organic";
             /** @enum {string} */
-            unit?: "l" | "kg" | "dt" | "t";
+            unit?: "l" | "kg" | "dt" | "t" | "m3";
+            registrationNumber?: string | null;
             defaultSpreaderId?: string;
         };
         DeleteV1FertilizersByIdFertilizerIdPositiveResponse: {
@@ -7976,6 +8927,623 @@ export interface components {
             data: {
                 inUse: boolean;
             };
+        };
+        GetV1SeedsPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    description: string | null;
+                    cropId: string;
+                    crop: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        /** @enum {string} */
+                        category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                        familyId: string | null;
+                        variety: string | null;
+                        usage: number | null;
+                        waitingTimeInYears: number | null;
+                        additionalNotes: string | null;
+                    };
+                    /** @enum {string} */
+                    quantityKind: "weight" | "count";
+                    defaultAmount: number | null;
+                    /** @enum {string|null} */
+                    defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                }[];
+                count: number;
+            };
+        };
+        PostV1SeedsPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                name: string;
+                description: string | null;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                /** @enum {string} */
+                quantityKind: "weight" | "count";
+                defaultAmount: number | null;
+                /** @enum {string|null} */
+                defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+            };
+        };
+        PostV1SeedsRequestBody: {
+            name: string;
+            description?: string;
+            cropId: string;
+            /** @enum {string} */
+            quantityKind: "weight" | "count";
+            defaultAmount?: number;
+            /** @enum {string} */
+            defaultUnit?: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+        };
+        GetV1SeedsByIdSeedIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                name: string;
+                description: string | null;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                /** @enum {string} */
+                quantityKind: "weight" | "count";
+                defaultAmount: number | null;
+                /** @enum {string|null} */
+                defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+            };
+        };
+        PatchV1SeedsByIdSeedIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                name: string;
+                description: string | null;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                /** @enum {string} */
+                quantityKind: "weight" | "count";
+                defaultAmount: number | null;
+                /** @enum {string|null} */
+                defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+            };
+        };
+        PatchV1SeedsByIdSeedIdRequestBody: {
+            name?: string;
+            description?: string | null;
+            cropId?: string;
+            defaultAmount?: number | null;
+            /** @enum {string|null} */
+            defaultUnit?: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+        };
+        DeleteV1SeedsByIdSeedIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        GetV1SeedsByIdSeedIdInUsePositiveResponse: {
+            data: {
+                inUse: boolean;
+            };
+        };
+        GetV1SowingsPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    createdBy: string | null;
+                    plotId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    cropId: string;
+                    crop: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        /** @enum {string} */
+                        category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                        familyId: string | null;
+                        variety: string | null;
+                        usage: number | null;
+                        waitingTimeInYears: number | null;
+                        additionalNotes: string | null;
+                    };
+                    seedId: string | null;
+                    seed: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        description: string | null;
+                        cropId: string;
+                        /** @enum {string} */
+                        quantityKind: "weight" | "count";
+                        defaultAmount: number | null;
+                        /** @enum {string|null} */
+                        defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                    } | null;
+                    /** @enum {string} */
+                    unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                    amount: number;
+                    totalBaseAmount: number;
+                    baseAmountPerHectare: number;
+                    geometry: {
+                        /** @constant */
+                        type: "MultiPolygon";
+                        coordinates: number[][][][];
+                    };
+                    size: number;
+                    additionalNotes: string | null;
+                    plot: {
+                        id: string;
+                        name: string;
+                    };
+                }[];
+                count: number;
+            };
+        };
+        PostV1SowingsPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    createdBy: string | null;
+                    plotId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    cropId: string;
+                    crop: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        /** @enum {string} */
+                        category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                        familyId: string | null;
+                        variety: string | null;
+                        usage: number | null;
+                        waitingTimeInYears: number | null;
+                        additionalNotes: string | null;
+                    };
+                    seedId: string | null;
+                    seed: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        description: string | null;
+                        cropId: string;
+                        /** @enum {string} */
+                        quantityKind: "weight" | "count";
+                        defaultAmount: number | null;
+                        /** @enum {string|null} */
+                        defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                    } | null;
+                    /** @enum {string} */
+                    unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                    amount: number;
+                    totalBaseAmount: number;
+                    baseAmountPerHectare: number;
+                    geometry: {
+                        /** @constant */
+                        type: "MultiPolygon";
+                        coordinates: number[][][][];
+                    };
+                    size: number;
+                    additionalNotes: string | null;
+                    plot: {
+                        id: string;
+                        name: string;
+                    };
+                }[];
+                count: number;
+            };
+        };
+        PostV1SowingsRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            date: string;
+            cropId?: string;
+            seedId?: string;
+            /** @enum {string} */
+            unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+            additionalNotes?: string;
+            plots: {
+                plotId: string;
+                amount: number;
+                geometry: {
+                    /** @constant */
+                    type: "MultiPolygon";
+                    coordinates: number[][][][];
+                };
+                size: number;
+            }[];
+        };
+        GetV1SowingsByIdSowingIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+                createdBy: string | null;
+                plotId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                date: string;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                seedId: string | null;
+                seed: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    description: string | null;
+                    cropId: string;
+                    /** @enum {string} */
+                    quantityKind: "weight" | "count";
+                    defaultAmount: number | null;
+                    /** @enum {string|null} */
+                    defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                } | null;
+                /** @enum {string} */
+                unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                amount: number;
+                totalBaseAmount: number;
+                baseAmountPerHectare: number;
+                geometry: {
+                    /** @constant */
+                    type: "MultiPolygon";
+                    coordinates: number[][][][];
+                };
+                size: number;
+                additionalNotes: string | null;
+                plot: {
+                    id: string;
+                    name: string;
+                };
+            };
+        };
+        DeleteV1SowingsByIdSowingIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PatchV1SowingsByIdSowingIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+                createdBy: string | null;
+                plotId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                date: string;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                seedId: string | null;
+                seed: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    description: string | null;
+                    cropId: string;
+                    /** @enum {string} */
+                    quantityKind: "weight" | "count";
+                    defaultAmount: number | null;
+                    /** @enum {string|null} */
+                    defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                } | null;
+                /** @enum {string} */
+                unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                amount: number;
+                totalBaseAmount: number;
+                baseAmountPerHectare: number;
+                geometry: {
+                    /** @constant */
+                    type: "MultiPolygon";
+                    coordinates: number[][][][];
+                };
+                size: number;
+                additionalNotes: string | null;
+                plot: {
+                    id: string;
+                    name: string;
+                };
+            };
+        };
+        PatchV1SowingsByIdSowingIdRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            date?: string;
+            cropId?: string;
+            seedId?: string | null;
+            /** @enum {string} */
+            unit?: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+            amount?: number;
+            additionalNotes?: string | null;
+        };
+        GetV1SowingsSummariesPositiveResponse: {
+            data: {
+                monthlySowings: {
+                    year: number;
+                    month: number;
+                    sownSeeds: {
+                        cropId: string;
+                        cropName: string;
+                        seedId: string | null;
+                        seedName: string | null;
+                        /** @enum {string} */
+                        quantityKind: "weight" | "count";
+                        /** @enum {string|null} */
+                        countUnit: "seeds" | "plants" | null;
+                        totalBaseAmount: number;
+                        totalSize: number;
+                    }[];
+                }[];
+            };
+        };
+        GetV1SowingsUnitsPositiveResponse: {
+            data: {
+                result: {
+                    /** @enum {string} */
+                    unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                    /** @enum {string} */
+                    quantityKind: "weight" | "count";
+                    /** @enum {string|null} */
+                    countUnit: "seeds" | "plants" | null;
+                    perArea: boolean;
+                }[];
+                count: number;
+            };
+        };
+        GetV1SowingsPresetsPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    cropId: string;
+                    crop: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        /** @enum {string} */
+                        category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                        familyId: string | null;
+                        variety: string | null;
+                        usage: number | null;
+                        waitingTimeInYears: number | null;
+                        additionalNotes: string | null;
+                    };
+                    seedId: string | null;
+                    seed: {
+                        id: string;
+                        farmId: string;
+                        name: string;
+                        description: string | null;
+                        cropId: string;
+                        /** @enum {string} */
+                        quantityKind: "weight" | "count";
+                        defaultAmount: number | null;
+                        /** @enum {string|null} */
+                        defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                    } | null;
+                    /** @enum {string} */
+                    unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                    amount: number;
+                }[];
+                count: number;
+            };
+        };
+        PostV1SowingsPresetsPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                name: string;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                seedId: string | null;
+                seed: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    description: string | null;
+                    cropId: string;
+                    /** @enum {string} */
+                    quantityKind: "weight" | "count";
+                    defaultAmount: number | null;
+                    /** @enum {string|null} */
+                    defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                } | null;
+                /** @enum {string} */
+                unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                amount: number;
+            };
+        };
+        PostV1SowingsPresetsRequestBody: {
+            name: string;
+            cropId?: string;
+            seedId?: string;
+            /** @enum {string} */
+            unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+            amount: number;
+        };
+        GetV1SowingsPresetsByIdPresetIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                name: string;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                seedId: string | null;
+                seed: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    description: string | null;
+                    cropId: string;
+                    /** @enum {string} */
+                    quantityKind: "weight" | "count";
+                    defaultAmount: number | null;
+                    /** @enum {string|null} */
+                    defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                } | null;
+                /** @enum {string} */
+                unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                amount: number;
+            };
+        };
+        PatchV1SowingsPresetsByIdPresetIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                name: string;
+                cropId: string;
+                crop: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "grass" | "grain" | "vegetable" | "fruit" | "other";
+                    familyId: string | null;
+                    variety: string | null;
+                    usage: number | null;
+                    waitingTimeInYears: number | null;
+                    additionalNotes: string | null;
+                };
+                seedId: string | null;
+                seed: {
+                    id: string;
+                    farmId: string;
+                    name: string;
+                    description: string | null;
+                    cropId: string;
+                    /** @enum {string} */
+                    quantityKind: "weight" | "count";
+                    defaultAmount: number | null;
+                    /** @enum {string|null} */
+                    defaultUnit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants" | null;
+                } | null;
+                /** @enum {string} */
+                unit: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+                amount: number;
+            };
+        };
+        PatchV1SowingsPresetsByIdPresetIdRequestBody: {
+            name?: string;
+            cropId?: string;
+            seedId?: string | null;
+            /** @enum {string} */
+            unit?: "kg_per_ha" | "g_per_m2" | "seeds_per_ha" | "seeds_per_m2" | "plants_per_ha" | "plants_per_m2" | "kg" | "g" | "seeds" | "plants";
+            amount?: number;
+        };
+        DeleteV1SowingsPresetsByIdPresetIdPositiveResponse: {
+            data: Record<string, never>;
         };
         PostV1ReportsFieldcalendarEmailPositiveResponse: {
             data: Record<string, never>;
@@ -7996,6 +9564,8 @@ export interface components {
             generateFertilizerApplications: boolean;
             generateCropProtectionApplications: boolean;
             generateHarvests: boolean;
+            /** @default false */
+            generateSowings: boolean;
         };
         PostV1ReportsFieldcalendarDownloadPositiveResponse: {
             data: {
@@ -8019,6 +9589,8 @@ export interface components {
             generateFertilizerApplications: boolean;
             generateCropProtectionApplications: boolean;
             generateHarvests: boolean;
+            /** @default false */
+            generateSowings: boolean;
         };
         PostV1ReportsTreatmentsDownloadPositiveResponse: {
             data: {
@@ -8056,6 +9628,29 @@ export interface components {
              * @description YYYY-MM-DDTHH:mm:ss.sssZ
              */
             toDate: string;
+        };
+        PostV1ReportsJournalDownloadPositiveResponse: {
+            data: {
+                base64: string;
+                fileName: string;
+            };
+        };
+        PostV1ReportsJournalDownloadRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            fromDate: string;
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            toDate: string;
+            types?: ("farm" | "plot" | "animal")[];
+            /** @default true */
+            includeImages: boolean;
+            /** @default true */
+            includePrecipitation: boolean;
         };
         PostV1ReportsAnimalsDownloadPositiveResponse: {
             data: {
@@ -8114,7 +9709,20 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                     milkAndMeatUsable: boolean;
+                    latestWeight?: {
+                        id: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        date: string;
+                        weightKg: number;
+                    } | null;
                 }[];
                 count: number;
             };
@@ -8152,6 +9760,10 @@ export interface components {
                 /** @enum {string|null} */
                 deathReason: "died" | "slaughtered" | null;
                 herdId: string | null;
+                color: string | null;
+                notes: string | null;
+                external: boolean;
+                originFarm: string | null;
             };
         };
         PostV1AnimalsRequestBody: {
@@ -8179,11 +9791,15 @@ export interface components {
             /** @enum {string|null} */
             deathReason?: "died" | "slaughtered" | null;
             herdId?: string | null;
+            color?: string | null;
+            notes?: string | null;
             /**
              * Format: date-time
              * @description YYYY-MM-DDTHH:mm:ss.sssZ
              */
             herdEffectiveDate?: string | null;
+            external?: boolean;
+            originFarm?: string | null;
         };
         DeleteV1AnimalsParameterAnimalIds: string[];
         DeleteV1AnimalsPositiveResponse: {
@@ -8223,6 +9839,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 }[];
                 count: number;
             };
@@ -8242,8 +9862,8 @@ export interface components {
                 dateOfDeath?: string;
                 /** @enum {string} */
                 deathReason?: "died" | "slaughtered";
-                motherId?: string;
-                fatherId?: string;
+                motherId?: string | null;
+                fatherId?: string | null;
             };
         };
         /** @enum {string} */
@@ -8266,6 +9886,7 @@ export interface components {
                     dateOfDeath: string | null;
                     /** @enum {string} */
                     sex: "male" | "female";
+                    external: boolean;
                 }[];
                 edges: {
                     parentId: string;
@@ -8405,6 +10026,19 @@ export interface components {
                 /** @enum {string|null} */
                 deathReason: "died" | "slaughtered" | null;
                 herdId: string | null;
+                color: string | null;
+                notes: string | null;
+                external: boolean;
+                originFarm: string | null;
+                latestWeight?: {
+                    id: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    weightKg: number;
+                } | null;
                 mother: {
                     id: string;
                     farmId: string;
@@ -8437,6 +10071,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 } | null;
                 father: {
                     id: string;
@@ -8470,6 +10108,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 } | null;
                 childrenAsMother: {
                     id: string;
@@ -8503,6 +10145,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 }[];
                 childrenAsFather: {
                     id: string;
@@ -8536,6 +10182,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 }[];
                 treatments: {
                     id: string;
@@ -8641,6 +10291,10 @@ export interface components {
                 /** @enum {string|null} */
                 deathReason: "died" | "slaughtered" | null;
                 herdId: string | null;
+                color: string | null;
+                notes: string | null;
+                external: boolean;
+                originFarm: string | null;
             };
         };
         PatchV1AnimalsByIdAnimalIdRequestBody: {
@@ -8668,11 +10322,15 @@ export interface components {
             /** @enum {string|null} */
             deathReason?: "died" | "slaughtered" | null;
             herdId?: string | null;
+            color?: string | null;
+            notes?: string | null;
             /**
              * Format: date-time
              * @description YYYY-MM-DDTHH:mm:ss.sssZ
              */
             herdEffectiveDate?: string | null;
+            external?: boolean;
+            originFarm?: string | null;
         };
         DeleteV1AnimalsByIdAnimalIdPositiveResponse: {
             data: Record<string, never>;
@@ -8711,6 +10369,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 }[];
                 count: number;
             };
@@ -8768,6 +10430,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     sponsorshipProgram: {
                         id: string;
@@ -8776,6 +10443,38 @@ export interface components {
                         description: string | null;
                         yearlyCost: number;
                     };
+                    /** @description Sponsorship years marked as paid by hand */
+                    paidPeriods: {
+                        id: string;
+                        farmId: string;
+                        sponsorshipId: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string;
+                        notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        createdAt: string;
+                    }[];
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodStart: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodEnd: string | null;
+                    /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                    currentPeriodPaidAmount: number;
+                    paidCurrentPeriod: boolean;
+                    /** @description Deprecated: same value as paidCurrentPeriod */
+                    paidThisYear: boolean;
                 }[];
                 count: number;
             };
@@ -8925,6 +10624,292 @@ export interface components {
                     drugName: string | null;
                 }[];
             };
+        };
+        GetV1AnimalsByIdAnimalIdWeightsPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    animalId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    weightKg: number;
+                    notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    createdBy: string | null;
+                }[];
+            };
+        };
+        PostV1AnimalsByIdAnimalIdWeightsPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                animalId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                date: string;
+                weightKg: number;
+                notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+                createdBy: string | null;
+            };
+        };
+        PostV1AnimalsByIdAnimalIdWeightsRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            date: string;
+            weightKg: number;
+            notes?: string | null;
+        };
+        GetV1AnimalsByIdAnimalIdHeatsPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    animalId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    mated: boolean;
+                    sireId: string | null;
+                    sireName: string | null;
+                    notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    createdBy: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    expectedBirthDate?: string | null;
+                    conceptionFailed?: boolean;
+                }[];
+            };
+        };
+        PostV1AnimalsByIdAnimalIdHeatsPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                animalId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                date: string;
+                mated: boolean;
+                sireId: string | null;
+                sireName: string | null;
+                notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+                createdBy: string | null;
+            };
+        };
+        PostV1AnimalsByIdAnimalIdHeatsRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            date: string;
+            mated?: boolean;
+            sireId?: string | null;
+            sireName?: string | null;
+            notes?: string | null;
+        };
+        PatchV1AnimalsWeightsByIdWeightIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                animalId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                date: string;
+                weightKg: number;
+                notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+                createdBy: string | null;
+            };
+        };
+        PatchV1AnimalsWeightsByIdWeightIdRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            date?: string;
+            weightKg?: number;
+            notes?: string | null;
+        };
+        DeleteV1AnimalsWeightsByIdWeightIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1AnimalsHeatsBatchPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    animalId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    mated: boolean;
+                    sireId: string | null;
+                    sireName: string | null;
+                    notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    createdBy: string | null;
+                }[];
+            };
+        };
+        PostV1AnimalsHeatsBatchRequestBody: {
+            animalIds: string[];
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            date: string;
+            mated?: boolean;
+            sireId?: string | null;
+            sireName?: string | null;
+            notes?: string | null;
+        };
+        PatchV1AnimalsHeatsByIdHeatIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                animalId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                date: string;
+                mated: boolean;
+                sireId: string | null;
+                sireName: string | null;
+                notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+                createdBy: string | null;
+            };
+        };
+        PatchV1AnimalsHeatsByIdHeatIdRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            date?: string;
+            mated?: boolean;
+            sireId?: string | null;
+            sireName?: string | null;
+            notes?: string | null;
+        };
+        DeleteV1AnimalsHeatsByIdHeatIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        GetV1AnimalsBreedingCalendarPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    animalId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    date: string;
+                    mated: boolean;
+                    sireId: string | null;
+                    sireName: string | null;
+                    notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                    createdBy: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    expectedBirthDate: string | null;
+                    conceptionFailed: boolean;
+                    animal: {
+                        id: string;
+                        name: string;
+                        /** @enum {string} */
+                        type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+                        earTagNumber: string | null;
+                    };
+                    sire: {
+                        id: string;
+                        name: string;
+                    } | null;
+                }[];
+            };
+        };
+        GetV1AnimalsBreedingCalendarGestationSettingsPositiveResponse: {
+            data: {
+                result: {
+                    /** @enum {string} */
+                    animalType: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+                    gestationDays: number;
+                    isDefault: boolean;
+                }[];
+            };
+        };
+        PutV1AnimalsBreedingCalendarGestationSettingsPositiveResponse: {
+            data: {
+                result: {
+                    /** @enum {string} */
+                    animalType: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+                    gestationDays: number;
+                    isDefault: boolean;
+                }[];
+            };
+        };
+        PutV1AnimalsBreedingCalendarGestationSettingsRequestBody: {
+            settings: {
+                /** @enum {string} */
+                animalType: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+                gestationDays: number | null;
+            }[];
         };
         GetV1AnimalsJournalByIdEntryIdPositiveResponse: {
             data: {
@@ -9078,6 +11063,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 }[];
                 meadowEntries?: {
                     meadowId: string;
@@ -9086,7 +11075,7 @@ export interface components {
                     herdId: string;
                     herdName: string;
                     /** @enum {string} */
-                    type: "pasture" | "exercise_yard";
+                    type: "pasture" | "exercise_yard" | "stable";
                     /**
                      * Format: date-time
                      * @description YYYY-MM-DDTHH:mm:ss.sssZ
@@ -9142,6 +11131,10 @@ export interface components {
                         /** @enum {string|null} */
                         deathReason: "died" | "slaughtered" | null;
                         herdId: string | null;
+                        color: string | null;
+                        notes: string | null;
+                        external: boolean;
+                        originFarm: string | null;
                     }[];
                     outdoorSchedules: {
                         id: string;
@@ -9164,7 +11157,7 @@ export interface components {
                          */
                         endDate: string | null;
                         /** @enum {string} */
-                        type: "pasture" | "exercise_yard";
+                        type: "pasture" | "exercise_yard" | "stable";
                         notes: string | null;
                         recurrence: {
                             id: string;
@@ -9176,6 +11169,30 @@ export interface components {
                             until: string | null;
                             count: number | null;
                         } | null;
+                    }[];
+                    outdoorScheduleOverrides?: {
+                        id: string;
+                        farmId: string;
+                        herdId: string;
+                        meadowId: string | null;
+                        meadow?: {
+                            id: string;
+                            name: string;
+                            size: number;
+                        } | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        startDate: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        endDate: string;
+                        /** @enum {string} */
+                        type: "pasture" | "exercise_yard" | "stable";
+                        notes: string | null;
                     }[];
                 }[];
                 count: number;
@@ -9203,7 +11220,7 @@ export interface components {
                  */
                 endDate?: string | null;
                 /** @enum {string} */
-                type: "pasture" | "exercise_yard";
+                type: "pasture" | "exercise_yard" | "stable";
                 notes?: string | null;
                 meadowId?: string | null;
                 recurrence?: {
@@ -9273,6 +11290,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 }[];
                 outdoorSchedules: {
                     id: string;
@@ -9295,7 +11316,7 @@ export interface components {
                      */
                     endDate: string | null;
                     /** @enum {string} */
-                    type: "pasture" | "exercise_yard";
+                    type: "pasture" | "exercise_yard" | "stable";
                     notes: string | null;
                     recurrence: {
                         id: string;
@@ -9307,6 +11328,30 @@ export interface components {
                         until: string | null;
                         count: number | null;
                     } | null;
+                }[];
+                outdoorScheduleOverrides?: {
+                    id: string;
+                    farmId: string;
+                    herdId: string;
+                    meadowId: string | null;
+                    meadow?: {
+                        id: string;
+                        name: string;
+                        size: number;
+                    } | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    startDate: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    endDate: string;
+                    /** @enum {string} */
+                    type: "pasture" | "exercise_yard" | "stable";
+                    notes: string | null;
                 }[];
             };
         };
@@ -9332,7 +11377,7 @@ export interface components {
                  */
                 endDate?: string | null;
                 /** @enum {string} */
-                type: "pasture" | "exercise_yard";
+                type: "pasture" | "exercise_yard" | "stable";
                 notes?: string | null;
                 meadowId?: string | null;
                 recurrence?: {
@@ -9377,7 +11422,7 @@ export interface components {
                      */
                     endDate: string | null;
                     /** @enum {string} */
-                    type: "pasture" | "exercise_yard";
+                    type: "pasture" | "exercise_yard" | "stable";
                     notes: string | null;
                     recurrence: {
                         id: string;
@@ -9415,7 +11460,7 @@ export interface components {
                  */
                 endDate: string | null;
                 /** @enum {string} */
-                type: "pasture" | "exercise_yard";
+                type: "pasture" | "exercise_yard" | "stable";
                 notes: string | null;
                 recurrence: {
                     id: string;
@@ -9441,7 +11486,7 @@ export interface components {
              */
             endDate?: string | null;
             /** @enum {string} */
-            type: "pasture" | "exercise_yard";
+            type: "pasture" | "exercise_yard" | "stable";
             notes?: string | null;
             meadowId?: string | null;
             recurrence?: {
@@ -9453,6 +11498,77 @@ export interface components {
                 until?: string | null;
                 count?: number | null;
             } | null;
+        };
+        GetV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverridesPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    farmId: string;
+                    herdId: string;
+                    meadowId: string | null;
+                    meadow?: {
+                        id: string;
+                        name: string;
+                        size: number;
+                    } | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    startDate: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    endDate: string;
+                    /** @enum {string} */
+                    type: "pasture" | "exercise_yard" | "stable";
+                    notes: string | null;
+                }[];
+                count: number;
+            };
+        };
+        PostV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverridesPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                herdId: string;
+                meadowId: string | null;
+                meadow?: {
+                    id: string;
+                    name: string;
+                    size: number;
+                } | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                startDate: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                endDate: string;
+                /** @enum {string} */
+                type: "pasture" | "exercise_yard" | "stable";
+                notes: string | null;
+            };
+        };
+        PostV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverridesRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            startDate: string;
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            endDate: string;
+            /** @enum {string} */
+            type: "pasture" | "exercise_yard" | "stable";
+            notes?: string | null;
+            meadowId?: string | null;
         };
         GetV1AnimalsHerdsOutdoorSchedulesByIdOutdoorScheduleIdPositiveResponse: {
             data: {
@@ -9476,7 +11592,7 @@ export interface components {
                  */
                 endDate: string | null;
                 /** @enum {string} */
-                type: "pasture" | "exercise_yard";
+                type: "pasture" | "exercise_yard" | "stable";
                 notes: string | null;
                 recurrence: {
                     id: string;
@@ -9512,7 +11628,7 @@ export interface components {
                  */
                 endDate: string | null;
                 /** @enum {string} */
-                type: "pasture" | "exercise_yard";
+                type: "pasture" | "exercise_yard" | "stable";
                 notes: string | null;
                 recurrence: {
                     id: string;
@@ -9538,7 +11654,7 @@ export interface components {
              */
             endDate?: string | null;
             /** @enum {string} */
-            type?: "pasture" | "exercise_yard";
+            type?: "pasture" | "exercise_yard" | "stable";
             notes?: string | null;
             meadowId?: string | null;
             recurrence?: {
@@ -9552,6 +11668,77 @@ export interface components {
             } | null;
         };
         DeleteV1AnimalsHerdsOutdoorSchedulesByIdOutdoorScheduleIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        GetV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                herdId: string;
+                meadowId: string | null;
+                meadow?: {
+                    id: string;
+                    name: string;
+                    size: number;
+                } | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                startDate: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                endDate: string;
+                /** @enum {string} */
+                type: "pasture" | "exercise_yard" | "stable";
+                notes: string | null;
+            };
+        };
+        PatchV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                herdId: string;
+                meadowId: string | null;
+                meadow?: {
+                    id: string;
+                    name: string;
+                    size: number;
+                } | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                startDate: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                endDate: string;
+                /** @enum {string} */
+                type: "pasture" | "exercise_yard" | "stable";
+                notes: string | null;
+            };
+        };
+        PatchV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            startDate?: string;
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            endDate?: string;
+            /** @enum {string} */
+            type?: "pasture" | "exercise_yard" | "stable";
+            notes?: string | null;
+            meadowId?: string | null;
+        };
+        DeleteV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdPositiveResponse: {
             data: Record<string, never>;
         };
         GetV1EarTagsPositiveResponse: {
@@ -9592,6 +11779,10 @@ export interface components {
                         /** @enum {string|null} */
                         deathReason: "died" | "slaughtered" | null;
                         herdId: string | null;
+                        color: string | null;
+                        notes: string | null;
+                        external: boolean;
+                        originFarm: string | null;
                     } | null;
                 }[];
                 count: number;
@@ -9620,6 +11811,7 @@ export interface components {
         PostV1EarTagsRangeRequestBody: {
             fromNumber: string;
             toNumber: string;
+            prefix?: string;
         };
         DeleteV1EarTagsRangeParameterFromNumber: string;
         DeleteV1EarTagsRangePositiveResponse: {
@@ -9627,6 +11819,19 @@ export interface components {
                 deletedCount: number;
                 skippedAssigned: string[];
             };
+        };
+        PatchV1EarTagsByIdEarTagIdPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                number: string;
+            };
+        };
+        PatchV1EarTagsByIdEarTagIdRequestBody: {
+            number: string;
+        };
+        DeleteV1EarTagsByIdEarTagIdPositiveResponse: {
+            data: Record<string, never>;
         };
         GetV1DrugsPositiveResponse: {
             data: {
@@ -10494,6 +12699,11 @@ export interface components {
                      */
                     createdAt: string;
                     createdBy: string | null;
+                    animalDoses?: {
+                        animalId: string;
+                        animalWeightKg: number | null;
+                        effectiveDoseValue: number | null;
+                    }[];
                     animals: {
                         id: string;
                         farmId: string;
@@ -10526,6 +12736,10 @@ export interface components {
                         /** @enum {string|null} */
                         deathReason: "died" | "slaughtered" | null;
                         herdId: string | null;
+                        color: string | null;
+                        notes: string | null;
+                        external: boolean;
+                        originFarm: string | null;
                     }[];
                     drug: {
                         id: string;
@@ -10643,6 +12857,14 @@ export interface components {
             isAntibiotic: boolean;
             criticalAntibiotic: boolean;
             antibiogramAvailable: boolean;
+            animalWeights?: {
+                animalId: string;
+                weightKg: number | null;
+            }[];
+            effectiveDoseOverrides?: {
+                animalId: string;
+                effectiveDoseValue: number | null;
+            }[];
         };
         GetV1TreatmentsByIdTreatmentIdPositiveResponse: {
             data: {
@@ -10691,6 +12913,11 @@ export interface components {
                  */
                 createdAt: string;
                 createdBy: string | null;
+                animalDoses?: {
+                    animalId: string;
+                    animalWeightKg: number | null;
+                    effectiveDoseValue: number | null;
+                }[];
                 animals: {
                     id: string;
                     farmId: string;
@@ -10723,6 +12950,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 }[];
                 drug: {
                     id: string;
@@ -10834,10 +13065,17 @@ export interface components {
             drugDosePerUnit?: "kg" | "animal" | "day" | "total_amount" | null;
             drugDoseValue?: number | null;
             drugReceivedFrom?: string | null;
-            /** @default false */
-            isAntibiotic: boolean;
+            isAntibiotic?: boolean;
             criticalAntibiotic?: boolean;
             antibiogramAvailable?: boolean;
+            animalWeights?: {
+                animalId: string;
+                weightKg: number | null;
+            }[];
+            effectiveDoseOverrides?: {
+                animalId: string;
+                effectiveDoseValue: number | null;
+            }[];
         };
         DeleteV1TreatmentsByIdTreatmentIdPositiveResponse: {
             data: Record<string, never>;
@@ -10920,6 +13158,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
                 sponsorships: {
                     id: string;
@@ -10967,6 +13210,10 @@ export interface components {
                         /** @enum {string|null} */
                         deathReason: "died" | "slaughtered" | null;
                         herdId: string | null;
+                        color: string | null;
+                        notes: string | null;
+                        external: boolean;
+                        originFarm: string | null;
                     };
                     sponsorshipProgram: {
                         id: string;
@@ -11076,6 +13323,10 @@ export interface components {
                         /** @enum {string|null} */
                         deathReason: "died" | "slaughtered" | null;
                         herdId: string | null;
+                        color: string | null;
+                        notes: string | null;
+                        external: boolean;
+                        originFarm: string | null;
                     };
                     payments: {
                         id: string;
@@ -11093,6 +13344,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     sponsorshipProgram: {
                         id: string;
@@ -11101,6 +13357,38 @@ export interface components {
                         description: string | null;
                         yearlyCost: number;
                     };
+                    /** @description Sponsorship years marked as paid by hand */
+                    paidPeriods: {
+                        id: string;
+                        farmId: string;
+                        sponsorshipId: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string;
+                        notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        createdAt: string;
+                    }[];
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodStart: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodEnd: string | null;
+                    /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                    currentPeriodPaidAmount: number;
+                    paidCurrentPeriod: boolean;
+                    /** @description Deprecated: same value as paidCurrentPeriod */
+                    paidThisYear: boolean;
                 }[];
                 count: number;
             };
@@ -11298,6 +13586,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     paidInFull: boolean;
                 }[];
@@ -11372,6 +13665,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
             };
         };
@@ -11610,6 +13908,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
             };
         };
@@ -11789,6 +14092,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PostV1OrdersByIdOrderIdPaymentsRequestBody: {
@@ -11821,6 +14129,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1OrdersByIdOrderIdPaymentsByIdPaymentIdPositiveResponse: {
@@ -11840,6 +14153,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1OrdersByIdOrderIdPaymentsByIdPaymentIdRequestBody: {
@@ -11972,6 +14290,10 @@ export interface components {
                         /** @enum {string|null} */
                         deathReason: "died" | "slaughtered" | null;
                         herdId: string | null;
+                        color: string | null;
+                        notes: string | null;
+                        external: boolean;
+                        originFarm: string | null;
                     };
                     payments: {
                         id: string;
@@ -11989,6 +14311,11 @@ export interface components {
                         /** @enum {string} */
                         method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                         notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string | null;
                     }[];
                     sponsorshipProgram: {
                         id: string;
@@ -11997,6 +14324,37 @@ export interface components {
                         description: string | null;
                         yearlyCost: number;
                     };
+                    /** @description Sponsorship years marked as paid by hand */
+                    paidPeriods: {
+                        id: string;
+                        farmId: string;
+                        sponsorshipId: string;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        periodStart: string;
+                        notes: string | null;
+                        /**
+                         * Format: date-time
+                         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                         */
+                        createdAt: string;
+                    }[];
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodStart: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    currentPeriodEnd: string | null;
+                    /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                    currentPeriodPaidAmount: number;
+                    paidCurrentPeriod: boolean;
+                    /** @description Deprecated: same value as paidCurrentPeriod */
                     paidThisYear: boolean;
                 }[];
                 count: number;
@@ -12103,6 +14461,10 @@ export interface components {
                     /** @enum {string|null} */
                     deathReason: "died" | "slaughtered" | null;
                     herdId: string | null;
+                    color: string | null;
+                    notes: string | null;
+                    external: boolean;
+                    originFarm: string | null;
                 };
                 payments: {
                     id: string;
@@ -12120,6 +14482,11 @@ export interface components {
                     /** @enum {string} */
                     method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                     notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string | null;
                 }[];
                 sponsorshipProgram: {
                     id: string;
@@ -12128,6 +14495,38 @@ export interface components {
                     description: string | null;
                     yearlyCost: number;
                 };
+                /** @description Sponsorship years marked as paid by hand */
+                paidPeriods: {
+                    id: string;
+                    farmId: string;
+                    sponsorshipId: string;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    periodStart: string;
+                    notes: string | null;
+                    /**
+                     * Format: date-time
+                     * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                     */
+                    createdAt: string;
+                }[];
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                currentPeriodStart: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                currentPeriodEnd: string | null;
+                /** @description Sum of payments for the current period, compared against the current program's yearlyCost */
+                currentPeriodPaidAmount: number;
+                paidCurrentPeriod: boolean;
+                /** @description Deprecated: same value as paidCurrentPeriod */
+                paidThisYear: boolean;
             };
         };
         PatchV1SponsorshipsByIdSponsorshipIdPositiveResponse: {
@@ -12190,6 +14589,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PostV1SponsorshipsByIdSponsorshipIdPaymentsRequestBody: {
@@ -12204,6 +14608,11 @@ export interface components {
             /** @enum {string} */
             method: "cash" | "bank_transfer" | "twint" | "card" | "other";
             notes?: string;
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            periodStart?: string;
         };
         GetV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdPositiveResponse: {
             data: {
@@ -12222,6 +14631,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdPositiveResponse: {
@@ -12241,6 +14655,11 @@ export interface components {
                 /** @enum {string} */
                 method: "cash" | "bank_transfer" | "twint" | "card" | "other";
                 notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string | null;
             };
         };
         PatchV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdRequestBody: {
@@ -12255,8 +14674,42 @@ export interface components {
             /** @enum {string} */
             method?: "cash" | "bank_transfer" | "twint" | "card" | "other";
             notes?: string;
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            periodStart?: string;
         };
         DeleteV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsPositiveResponse: {
+            data: {
+                id: string;
+                farmId: string;
+                sponsorshipId: string;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                periodStart: string;
+                notes: string | null;
+                /**
+                 * Format: date-time
+                 * @description YYYY-MM-DDTHH:mm:ss.sssZ
+                 */
+                createdAt: string;
+            };
+        };
+        PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsRequestBody: {
+            /**
+             * Format: date-time
+             * @description YYYY-MM-DDTHH:mm:ss.sssZ
+             */
+            periodStart: string;
+            notes?: string;
+        };
+        DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodIdPositiveResponse: {
             data: Record<string, never>;
         };
         /** @enum {string} */
@@ -12301,6 +14754,19 @@ export interface components {
                         entryId: string;
                         storagePath: string;
                         altText: string | null;
+                        uploadedBy: string | null;
+                        createdAt: string | unknown;
+                    }[];
+                    attachments: {
+                        id: string;
+                        entryId: string;
+                        storagePath: string;
+                        url: string;
+                        fileName: string;
+                        contentType: string;
+                        sizeBytes: number;
+                        /** @enum {string} */
+                        status: "pending" | "approved";
                         uploadedBy: string | null;
                         createdAt: string | unknown;
                     }[];
@@ -12380,6 +14846,19 @@ export interface components {
                     entryId: string;
                     storagePath: string;
                     altText: string | null;
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                }[];
+                attachments: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
                     uploadedBy: string | null;
                     createdAt: string | unknown;
                 }[];
@@ -12470,6 +14949,19 @@ export interface components {
                         entryId: string;
                         storagePath: string;
                         altText: string | null;
+                        uploadedBy: string | null;
+                        createdAt: string | unknown;
+                    }[];
+                    attachments: {
+                        id: string;
+                        entryId: string;
+                        storagePath: string;
+                        url: string;
+                        fileName: string;
+                        contentType: string;
+                        sizeBytes: number;
+                        /** @enum {string} */
+                        status: "pending" | "approved";
                         uploadedBy: string | null;
                         createdAt: string | unknown;
                     }[];
@@ -12661,6 +15153,19 @@ export interface components {
                     uploadedBy: string | null;
                     createdAt: string | unknown;
                 }[];
+                attachments: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                }[];
                 tags: {
                     id: string;
                     entryId: string;
@@ -12735,6 +15240,19 @@ export interface components {
                     entryId: string;
                     storagePath: string;
                     altText: string | null;
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                }[];
+                attachments: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
                     uploadedBy: string | null;
                     createdAt: string | unknown;
                 }[];
@@ -12865,6 +15383,75 @@ export interface components {
         DeleteV1WikiImagesByIdImageIdPositiveResponse: {
             data: Record<string, never>;
         };
+        PostV1WikiAttachmentsSignedUrlPositiveResponse: {
+            data: {
+                signedUrl: string;
+                path: string;
+            };
+        };
+        PostV1WikiAttachmentsSignedUrlRequestBody: {
+            /** Format: uuid */
+            entryId: string;
+            fileName: string;
+        };
+        PostV1WikiAttachmentsPositiveResponse: {
+            data: {
+                id: string;
+                entryId: string;
+                storagePath: string;
+                url: string;
+                fileName: string;
+                contentType: string;
+                sizeBytes: number;
+                /** @enum {string} */
+                status: "pending" | "approved";
+                uploadedBy: string | null;
+                createdAt: string | unknown;
+            };
+        };
+        PostV1WikiAttachmentsRequestBody: {
+            /** Format: uuid */
+            entryId: string;
+            storagePath: string;
+            fileName: string;
+        };
+        GetV1WikiAttachmentsPendingPositiveResponse: {
+            data: {
+                result: {
+                    id: string;
+                    entryId: string;
+                    storagePath: string;
+                    url: string;
+                    fileName: string;
+                    contentType: string;
+                    sizeBytes: number;
+                    /** @enum {string} */
+                    status: "pending" | "approved";
+                    uploadedBy: string | null;
+                    createdAt: string | unknown;
+                    entry: {
+                        id: string;
+                        translations: {
+                            /** @enum {string} */
+                            locale: "de" | "en" | "it" | "fr";
+                            title: string;
+                        }[];
+                    };
+                }[];
+                count: number;
+            };
+        };
+        DeleteV1WikiAttachmentsByIdAttachmentIdPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1WikiAttachmentsByIdAttachmentIdApprovePositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1WikiAttachmentsByIdAttachmentIdApproveRequestBody: Record<string, never>;
+        PostV1WikiAttachmentsByIdAttachmentIdRejectPositiveResponse: {
+            data: Record<string, never>;
+        };
+        PostV1WikiAttachmentsByIdAttachmentIdRejectRequestBody: Record<string, never>;
         GetV1WikiCategoriesPositiveResponse: {
             data: {
                 result: {
@@ -12970,6 +15557,19 @@ export interface components {
                             uploadedBy: string | null;
                             createdAt: string | unknown;
                         }[];
+                        attachments: {
+                            id: string;
+                            entryId: string;
+                            storagePath: string;
+                            url: string;
+                            fileName: string;
+                            contentType: string;
+                            sizeBytes: number;
+                            /** @enum {string} */
+                            status: "pending" | "approved";
+                            uploadedBy: string | null;
+                            createdAt: string | unknown;
+                        }[];
                         tags: {
                             id: string;
                             entryId: string;
@@ -13067,6 +15667,19 @@ export interface components {
                         entryId: string;
                         storagePath: string;
                         altText: string | null;
+                        uploadedBy: string | null;
+                        createdAt: string | unknown;
+                    }[];
+                    attachments: {
+                        id: string;
+                        entryId: string;
+                        storagePath: string;
+                        url: string;
+                        fileName: string;
+                        contentType: string;
+                        sizeBytes: number;
+                        /** @enum {string} */
+                        status: "pending" | "approved";
                         uploadedBy: string | null;
                         createdAt: string | unknown;
                     }[];
@@ -13692,8 +16305,6 @@ export interface components {
         GetV1ForumThreadsParameterStatus: "open" | "closed";
         /** @default 20 */
         GetV1ForumThreadsParameterLimit: number;
-        /** @default 0 */
-        GetV1ForumThreadsParameterOffset: number;
         GetV1ForumThreadsPositiveResponse: {
             data: {
                 result: {
@@ -13873,6 +16484,21 @@ export interface components {
         DeleteV1ForumRepliesByIdReplyIdPositiveResponse: {
             data: Record<string, never>;
         };
+        PostV1ForumImagesPositiveResponse: {
+            data: {
+                id: string;
+                url: string;
+                width: number;
+                height: number;
+            };
+        };
+        PostV1ForumImagesRequestBody: {
+            /** Format: binary */
+            file: string;
+        };
+        DeleteV1ForumImagesByIdImageIdPositiveResponse: {
+            data: Record<string, never>;
+        };
     };
     responses: never;
     parameters: never;
@@ -13936,17 +16562,380 @@ export interface operations {
             };
         };
     };
+    GetV1Journal: {
+        parameters: {
+            query?: {
+                /** @description GET /v1/journal Parameter */
+                types?: components["schemas"]["GetV1JournalParameterTypes"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description GET /v1/journal Parameter */
+                search?: components["schemas"]["GetV1JournalParameterSearch"];
+                /** @description GET /v1/journal Parameter */
+                plotIds?: components["schemas"]["GetV1JournalParameterPlotIds"];
+                /** @description GET /v1/journal Parameter */
+                animalIds?: components["schemas"]["GetV1JournalParameterPlotIds"];
+                /** @description GET /v1/journal Parameter */
+                limit?: components["schemas"]["GetV1JournalParameterLimit"];
+                /** @description GET /v1/journal Parameter */
+                offset?: components["schemas"]["GetV1JournalParameterOffset"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/journal Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/journal Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1Journal: {
+        parameters: {
+            query?: {
+                /** @description HEAD /v1/journal Parameter */
+                types?: components["schemas"]["GetV1JournalParameterTypes"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description HEAD /v1/journal Parameter */
+                search?: components["schemas"]["GetV1JournalParameterSearch"];
+                /** @description HEAD /v1/journal Parameter */
+                plotIds?: components["schemas"]["GetV1JournalParameterPlotIds"];
+                /** @description HEAD /v1/journal Parameter */
+                animalIds?: components["schemas"]["GetV1JournalParameterPlotIds"];
+                /** @description HEAD /v1/journal Parameter */
+                limit?: components["schemas"]["GetV1JournalParameterLimit"];
+                /** @description HEAD /v1/journal Parameter */
+                offset?: components["schemas"]["GetV1JournalParameterOffset"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/journal Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/journal Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1Precipitation: {
+        parameters: {
+            query: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/precipitation Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1PrecipitationPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/precipitation Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1Precipitation: {
+        parameters: {
+            query: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/precipitation Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/precipitation Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PutV1PrecipitationByDateDate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                date: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            cookie?: never;
+        };
+        /** @description PUT /v1/precipitation/byDate/:date Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutV1PrecipitationByDateDateRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PUT /v1/precipitation/byDate/:date Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PutV1PrecipitationByDateDatePositiveResponse"];
+                };
+            };
+            /** @description PUT /v1/precipitation/byDate/:date Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1PrecipitationByDateDate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                date: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/precipitation/byDate/:date Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1PrecipitationByDateDatePositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/precipitation/byDate/:date Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    GetV1PrecipitationStations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/precipitation/stations Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1PrecipitationStationsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/precipitation/stations Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1PrecipitationStations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/precipitation/stations Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/precipitation/stations Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1PrecipitationStation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/precipitation/station Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1PrecipitationStationPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/precipitation/station Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PutV1PrecipitationStation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description PUT /v1/precipitation/station Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutV1PrecipitationStationRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PUT /v1/precipitation/station Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PutV1PrecipitationStationPositiveResponse"];
+                };
+            };
+            /** @description PUT /v1/precipitation/station Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1PrecipitationStation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/precipitation/station Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/precipitation/station Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     GetV1LayersPlotsBbox: {
         parameters: {
             query: {
                 /** @description GET /v1/layers/plots/bbox Parameter */
-                xmin: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                xmin: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/plots/bbox Parameter */
-                ymin: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                ymin: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/plots/bbox Parameter */
-                xmax: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                xmax: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/plots/bbox Parameter */
-                ymax: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                ymax: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -13969,7 +16958,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -13978,13 +16967,13 @@ export interface operations {
         parameters: {
             query: {
                 /** @description HEAD /v1/layers/plots/bbox Parameter */
-                xmin: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                xmin: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/plots/bbox Parameter */
-                ymin: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                ymin: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/plots/bbox Parameter */
-                xmax: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                xmax: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/plots/bbox Parameter */
-                ymax: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                ymax: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14014,7 +17003,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/layers/plots/farms/:federalFarmId/only Parameter */
-                federalFarmId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                federalFarmId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14035,7 +17024,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14046,7 +17035,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/layers/plots/farms/:federalFarmId/only Parameter */
-                federalFarmId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                federalFarmId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14072,12 +17061,12 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description GET /v1/layers/plots/farms/:federalFarmId/bbox Parameter */
-                buffer?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                buffer?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path: {
                 /** @description GET /v1/layers/plots/farms/:federalFarmId/bbox Parameter */
-                federalFarmId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                federalFarmId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14098,7 +17087,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14107,12 +17096,12 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description HEAD /v1/layers/plots/farms/:federalFarmId/bbox Parameter */
-                buffer?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                buffer?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path: {
                 /** @description HEAD /v1/layers/plots/farms/:federalFarmId/bbox Parameter */
-                federalFarmId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                federalFarmId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14138,11 +17127,11 @@ export interface operations {
         parameters: {
             query: {
                 /** @description GET /v1/layers/plots/radius Parameter */
-                longitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                longitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/plots/radius Parameter */
-                latitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                latitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/plots/radius Parameter */
-                radiusInKm: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                radiusInKm: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14165,7 +17154,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14174,11 +17163,11 @@ export interface operations {
         parameters: {
             query: {
                 /** @description HEAD /v1/layers/plots/radius Parameter */
-                longitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                longitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/plots/radius Parameter */
-                latitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                latitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/plots/radius Parameter */
-                radiusInKm: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                radiusInKm: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14206,15 +17195,15 @@ export interface operations {
         parameters: {
             query: {
                 /** @description GET /v1/layers/federalFarmIds Parameter */
-                query: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                query: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/federalFarmIds Parameter */
-                longitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                longitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/federalFarmIds Parameter */
-                latitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                latitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/federalFarmIds Parameter */
-                radiusInKm: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                radiusInKm: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/layers/federalFarmIds Parameter */
-                limit: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                limit: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14237,7 +17226,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14246,15 +17235,15 @@ export interface operations {
         parameters: {
             query: {
                 /** @description HEAD /v1/layers/federalFarmIds Parameter */
-                query: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                query: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/federalFarmIds Parameter */
-                longitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                longitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/federalFarmIds Parameter */
-                latitude: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                latitude: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/federalFarmIds Parameter */
-                radiusInKm: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                radiusInKm: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/layers/federalFarmIds Parameter */
-                limit: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                limit: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14307,7 +17296,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14336,7 +17325,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14390,7 +17379,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14424,7 +17413,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14433,7 +17422,7 @@ export interface operations {
         parameters: {
             query: {
                 /** @description DELETE /v1/farm Parameter */
-                deleteAccount: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                deleteAccount: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14456,7 +17445,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14515,7 +17504,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14524,7 +17513,7 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description GET /v1/farm/dashboard Parameter */
-                year?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                year?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14547,7 +17536,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14556,7 +17545,7 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description HEAD /v1/farm/dashboard Parameter */
-                year?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                year?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14587,6 +17576,8 @@ export interface operations {
                 fromDate: components["schemas"]["GetV1FarmFieldEventsParameterFromDate"];
                 /** @description GET /v1/farm/fieldEvents Parameter */
                 toDate: components["schemas"]["GetV1FarmFieldEventsParameterFromDate"];
+                /** @description GET /v1/farm/fieldEvents Parameter */
+                types?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14609,7 +17600,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14621,6 +17612,8 @@ export interface operations {
                 fromDate: components["schemas"]["GetV1FarmFieldEventsParameterFromDate"];
                 /** @description HEAD /v1/farm/fieldEvents Parameter */
                 toDate: components["schemas"]["GetV1FarmFieldEventsParameterFromDate"];
+                /** @description HEAD /v1/farm/fieldEvents Parameter */
+                types?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -14668,7 +17661,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14722,7 +17715,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14756,7 +17749,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14792,7 +17785,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/farm/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14813,7 +17806,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14824,7 +17817,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/farm/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14845,7 +17838,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14856,7 +17849,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/farm/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14884,7 +17877,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/farm/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -14910,7 +17903,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14944,7 +17937,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14978,7 +17971,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -14989,7 +17982,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/farm/journal/images/byId/:imageId Parameter */
-                imageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                imageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15010,7 +18003,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15039,7 +18032,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15073,7 +18066,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15132,7 +18125,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15143,7 +18136,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/farm/invites/byId/:inviteId Parameter */
-                inviteId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                inviteId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15164,7 +18157,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15193,7 +18186,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15204,7 +18197,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/farm/members/byId/:userId Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15225,7 +18218,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15236,7 +18229,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/farm/members/byId/:userId/role Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15262,7 +18255,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15273,7 +18266,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/farm/members/byId/:userId/permissions Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15294,7 +18287,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15305,7 +18298,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/farm/members/byId/:userId/permissions Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15333,7 +18326,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PUT /v1/farm/members/byId/:userId/permissions/byFeature/:feature Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description PUT /v1/farm/members/byId/:userId/permissions/byFeature/:feature Parameter */
                 feature: components["schemas"]["PutV1FarmMembersByIdUserIdPermissionsByFeatureFeatureParameterFeature"];
             };
@@ -15361,7 +18354,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15372,7 +18365,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/farm/members/byId/:userId/permissions/byFeature/:feature Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description DELETE /v1/farm/members/byId/:userId/permissions/byFeature/:feature Parameter */
                 feature: components["schemas"]["PutV1FarmMembersByIdUserIdPermissionsByFeatureFeatureParameterFeature"];
             };
@@ -15395,7 +18388,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15424,7 +18417,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15460,7 +18453,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/users/byId/:userId Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15481,7 +18474,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15492,7 +18485,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/users/byId/:userId Parameter */
-                userId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                userId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15538,7 +18531,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15597,7 +18590,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15631,7 +18624,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15660,7 +18653,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15719,7 +18712,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15753,7 +18746,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15762,7 +18755,7 @@ export interface operations {
         parameters: {
             query: {
                 /** @description DELETE /v1/me/push-tokens Parameter */
-                token: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                token: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -15785,7 +18778,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15817,7 +18810,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15851,7 +18844,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15890,7 +18883,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/meadows/byId/:meadowId Parameter */
-                meadowId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                meadowId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15911,7 +18904,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15922,7 +18915,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/meadows/byId/:meadowId Parameter */
-                meadowId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                meadowId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15943,7 +18936,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -15954,7 +18947,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/meadows/byId/:meadowId Parameter */
-                meadowId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                meadowId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -15982,7 +18975,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/meadows/byId/:meadowId Parameter */
-                meadowId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                meadowId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16008,7 +19001,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16017,14 +19010,14 @@ export interface operations {
         parameters: {
             query: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path: {
                 /** @description GET /v1/meadows/byId/:meadowId/usage Parameter */
-                meadowId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                meadowId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16045,7 +19038,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16054,14 +19047,14 @@ export interface operations {
         parameters: {
             query: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path: {
                 /** @description HEAD /v1/meadows/byId/:meadowId/usage Parameter */
-                meadowId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                meadowId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16110,7 +19103,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16144,7 +19137,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16169,6 +19162,66 @@ export interface operations {
                 content?: never;
             };
             /** @description HEAD /v1/plots Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1PlotsCropForUsageCode: {
+        parameters: {
+            query: {
+                /** @description GET /v1/plots/cropForUsageCode Parameter */
+                usage: components["schemas"]["GetV1PlotsCropForUsageCodeParameterUsage"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/plots/cropForUsageCode Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1PlotsCropForUsageCodePositiveResponse"];
+                };
+            };
+            /** @description GET /v1/plots/cropForUsageCode Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1PlotsCropForUsageCode: {
+        parameters: {
+            query: {
+                /** @description HEAD /v1/plots/cropForUsageCode Parameter */
+                usage: components["schemas"]["GetV1PlotsCropForUsageCodeParameterUsage"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/plots/cropForUsageCode Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/plots/cropForUsageCode Negative response */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -16206,7 +19259,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16240,7 +19293,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16251,7 +19304,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16272,7 +19325,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16283,7 +19336,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/plots/byId/:plotId Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16304,7 +19357,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16315,7 +19368,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16343,7 +19396,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/plots/byId/:plotId Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16369,7 +19422,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16378,14 +19431,14 @@ export interface operations {
         parameters: {
             query: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/cropRotations Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16406,7 +19459,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16415,14 +19468,14 @@ export interface operations {
         parameters: {
             query: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/cropRotations Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16450,7 +19503,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/tillages Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16471,7 +19524,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16482,7 +19535,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/tillages Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16510,7 +19563,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/cropProtectionApplications Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16531,7 +19584,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16542,7 +19595,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/cropProtectionApplications Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16570,7 +19623,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/cropProtectionApplicationSummary Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16591,7 +19644,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16602,7 +19655,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/cropProtectionApplicationSummary Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16630,7 +19683,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/fertilizerApplications Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16651,7 +19704,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16662,7 +19715,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/fertilizerApplications Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16690,7 +19743,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/fertilizerApplicationSummary Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16711,7 +19764,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16722,7 +19775,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/fertilizerApplicationSummary Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16750,7 +19803,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/harvests Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16771,7 +19824,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16782,7 +19835,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/harvests Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16806,11 +19859,16 @@ export interface operations {
     };
     GetV1PlotsByIdPlotIdHarvestSummary: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/harvestSummary Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16831,18 +19889,23 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
     };
     HeadV1PlotsByIdPlotIdHarvestSummary: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/harvestSummary Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16864,13 +19927,133 @@ export interface operations {
             };
         };
     };
+    GetV1PlotsByIdPlotIdSowings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/plots/byId/:plotId/sowings Parameter */
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/plots/byId/:plotId/sowings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1PlotsByIdPlotIdSowingsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/plots/byId/:plotId/sowings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1PlotsByIdPlotIdSowings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/plots/byId/:plotId/sowings Parameter */
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/plots/byId/:plotId/sowings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/plots/byId/:plotId/sowings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1PlotsByIdPlotIdSowingSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/plots/byId/:plotId/sowingSummary Parameter */
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/plots/byId/:plotId/sowingSummary Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1PlotsByIdPlotIdSowingSummaryPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/plots/byId/:plotId/sowingSummary Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1PlotsByIdPlotIdSowingSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/plots/byId/:plotId/sowingSummary Parameter */
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/plots/byId/:plotId/sowingSummary Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/plots/byId/:plotId/sowingSummary Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     PostV1PlotsByIdPlotIdSplit: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 /** @description POST /v1/plots/byId/:plotId/split Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16896,7 +20079,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16907,7 +20090,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/byId/:plotId/journal Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16928,7 +20111,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16939,7 +20122,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/plots/byId/:plotId/journal Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -16965,7 +20148,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -16976,7 +20159,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/byId/:plotId/journal Parameter */
-                plotId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                plotId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17004,7 +20187,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/plots/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17025,7 +20208,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17036,7 +20219,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/plots/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17057,7 +20240,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17068,7 +20251,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/plots/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17096,7 +20279,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/plots/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17122,7 +20305,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17156,7 +20339,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17190,7 +20373,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17201,7 +20384,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/plots/journal/images/byId/:imageId Parameter */
-                imageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                imageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17222,7 +20405,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17256,7 +20439,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17290,7 +20473,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17319,7 +20502,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17353,7 +20536,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17389,7 +20572,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/crops/byId/:cropId Parameter */
-                cropId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17410,7 +20593,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17421,7 +20604,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/crops/byId/:cropId Parameter */
-                cropId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17442,7 +20625,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17453,7 +20636,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/crops/byId/:cropId Parameter */
-                cropId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17481,7 +20664,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/crops/byId/:cropId Parameter */
-                cropId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17507,7 +20690,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17518,7 +20701,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/crops/byId/:cropId/inUse Parameter */
-                cropId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17539,7 +20722,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17550,7 +20733,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/crops/byId/:cropId/inUse Parameter */
-                cropId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17596,7 +20779,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17630,7 +20813,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17666,7 +20849,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/crops/families/byId/:familyId Parameter */
-                familyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                familyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17687,7 +20870,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17698,7 +20881,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/crops/families/byId/:familyId Parameter */
-                familyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                familyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17719,7 +20902,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17730,7 +20913,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/crops/families/byId/:familyId Parameter */
-                familyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                familyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17758,7 +20941,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/crops/families/byId/:familyId Parameter */
-                familyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                familyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17784,7 +20967,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17795,7 +20978,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/crops/families/byId/:familyId/inUse Parameter */
-                familyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                familyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17816,7 +20999,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17827,7 +21010,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/crops/families/byId/:familyId/inUse Parameter */
-                familyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                familyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17873,7 +21056,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17907,7 +21090,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17943,7 +21126,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/cropProtectionProducts/byId/:cropProtectionProductId Parameter */
-                cropProtectionProductId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionProductId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17964,7 +21147,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -17975,7 +21158,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/cropProtectionProducts/byId/:cropProtectionProductId Parameter */
-                cropProtectionProductId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionProductId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -17996,7 +21179,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18007,7 +21190,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/cropProtectionProducts/byId/:cropProtectionProductId Parameter */
-                cropProtectionProductId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionProductId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18035,7 +21218,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/cropProtectionProducts/byId/:cropProtectionProductId Parameter */
-                cropProtectionProductId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionProductId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18061,7 +21244,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18072,7 +21255,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/cropProtectionProducts/byId/:cropProtectionProductId/inUse Parameter */
-                cropProtectionProductId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionProductId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18093,7 +21276,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18104,7 +21287,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/cropProtectionProducts/byId/:cropProtectionProductId/inUse Parameter */
-                cropProtectionProductId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionProductId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18130,9 +21313,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -18155,7 +21338,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18189,7 +21372,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18198,9 +21381,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -18253,7 +21436,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18264,7 +21447,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/cropProtectionApplications/byId/:cropProtectionApplicationId Parameter */
-                cropProtectionApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18285,7 +21468,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18296,7 +21479,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/cropProtectionApplications/byId/:cropProtectionApplicationId Parameter */
-                cropProtectionApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18317,7 +21500,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18328,7 +21511,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/cropProtectionApplications/byId/:cropProtectionApplicationId Parameter */
-                cropProtectionApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18356,7 +21539,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/cropProtectionApplications/byId/:cropProtectionApplicationId Parameter */
-                cropProtectionApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                cropProtectionApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18382,7 +21565,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18411,7 +21594,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18465,7 +21648,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18519,7 +21702,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18553,7 +21736,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18589,7 +21772,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/cropProtectionApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18610,7 +21793,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18621,7 +21804,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/cropProtectionApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18642,7 +21825,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18653,7 +21836,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/cropProtectionApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18681,7 +21864,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/cropProtectionApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18707,7 +21890,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18716,9 +21899,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -18741,7 +21924,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18775,7 +21958,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18784,9 +21967,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -18839,7 +22022,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18850,7 +22033,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/tillages/byId/:tillageId Parameter */
-                tillageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                tillageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18871,7 +22054,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18882,7 +22065,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/tillages/byId/:tillageId Parameter */
-                tillageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                tillageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18903,7 +22086,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18914,7 +22097,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/tillages/byId/:tillageId Parameter */
-                tillageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                tillageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18942,7 +22125,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/tillages/byId/:tillageId Parameter */
-                tillageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                tillageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -18968,7 +22151,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -18997,7 +22180,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19051,7 +22234,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19085,7 +22268,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19121,7 +22304,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/tillages/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19142,7 +22325,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19153,7 +22336,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/tillages/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19174,7 +22357,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19185,7 +22368,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/tillages/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19213,7 +22396,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/tillages/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19239,7 +22422,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19248,13 +22431,13 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description GET /v1/cropRotations Parameter */
-                expand?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                expand?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/cropRotations Parameter */
-                withRecurrences?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                withRecurrences?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -19277,7 +22460,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19311,7 +22494,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19320,13 +22503,13 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description HEAD /v1/cropRotations Parameter */
-                expand?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                expand?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/cropRotations Parameter */
-                withRecurrences?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                withRecurrences?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -19379,7 +22562,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19413,7 +22596,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19447,7 +22630,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19458,15 +22641,15 @@ export interface operations {
                 /** @description GET /v1/cropRotations/plots Parameter */
                 plotIds: components["schemas"]["GetV1CropRotationsPlotsParameterPlotIds"];
                 /** @description GET /v1/cropRotations/plots Parameter */
-                onlyCurrent?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                onlyCurrent?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/cropRotations/plots Parameter */
-                expand?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                expand?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/cropRotations/plots Parameter */
-                withRecurrences?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                withRecurrences?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -19489,7 +22672,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19500,15 +22683,15 @@ export interface operations {
                 /** @description HEAD /v1/cropRotations/plots Parameter */
                 plotIds: components["schemas"]["GetV1CropRotationsPlotsParameterPlotIds"];
                 /** @description HEAD /v1/cropRotations/plots Parameter */
-                onlyCurrent?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                onlyCurrent?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/cropRotations/plots Parameter */
-                expand?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                expand?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/cropRotations/plots Parameter */
-                withRecurrences?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                withRecurrences?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -19538,7 +22721,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/cropRotations/byId/:rotationId Parameter */
-                rotationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                rotationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19559,7 +22742,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19570,7 +22753,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/cropRotations/byId/:rotationId Parameter */
-                rotationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                rotationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19591,7 +22774,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19602,7 +22785,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/cropRotations/byId/:rotationId Parameter */
-                rotationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                rotationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19630,7 +22813,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/cropRotations/byId/:rotationId Parameter */
-                rotationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                rotationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19656,7 +22839,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19685,7 +22868,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19739,7 +22922,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19773,7 +22956,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19809,7 +22992,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/cropRotations/draftPlans/byId/:draftPlanId Parameter */
-                draftPlanId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                draftPlanId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19830,7 +23013,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19841,7 +23024,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/cropRotations/draftPlans/byId/:draftPlanId Parameter */
-                draftPlanId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                draftPlanId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19862,7 +23045,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19873,7 +23056,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/cropRotations/draftPlans/byId/:draftPlanId Parameter */
-                draftPlanId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                draftPlanId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19901,7 +23084,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/cropRotations/draftPlans/byId/:draftPlanId Parameter */
-                draftPlanId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                draftPlanId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19927,7 +23110,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19938,7 +23121,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/cropRotations/draftPlans/byId/:draftPlanId/apply Parameter */
-                draftPlanId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                draftPlanId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -19964,7 +23147,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -19973,9 +23156,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -19998,7 +23181,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20007,9 +23190,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -20062,7 +23245,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20073,7 +23256,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/harvests/byId/:harvestId Parameter */
-                harvestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                harvestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20094,7 +23277,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20105,7 +23288,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/harvests/byId/:harvestId Parameter */
-                harvestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                harvestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20126,7 +23309,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20137,7 +23320,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/harvests/byId/:harvestId Parameter */
-                harvestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                harvestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20165,7 +23348,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/harvests/byId/:harvestId Parameter */
-                harvestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                harvestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20191,14 +23374,19 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
     };
     GetV1HarvestsSummaries: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -20220,14 +23408,19 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
     };
     HeadV1HarvestsSummaries: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -20274,7 +23467,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20328,7 +23521,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20362,7 +23555,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20398,7 +23591,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/harvests/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20419,7 +23612,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20430,7 +23623,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/harvests/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20451,7 +23644,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20462,7 +23655,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/harvests/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20490,7 +23683,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/harvests/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20516,7 +23709,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20525,9 +23718,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -20550,7 +23743,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20584,7 +23777,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20593,9 +23786,9 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -20625,7 +23818,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/fertilizerApplications/byId/:fertilizerApplicationId Parameter */
-                fertilizerApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20646,7 +23839,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20657,7 +23850,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/fertilizerApplications/byId/:fertilizerApplicationId Parameter */
-                fertilizerApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20678,7 +23871,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20689,7 +23882,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/fertilizerApplications/byId/:fertilizerApplicationId Parameter */
-                fertilizerApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20717,7 +23910,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/fertilizerApplications/byId/:fertilizerApplicationId Parameter */
-                fertilizerApplicationId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerApplicationId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20743,7 +23936,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20772,7 +23965,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20826,7 +24019,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20880,7 +24073,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20914,7 +24107,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20950,7 +24143,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/fertilizerApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -20971,7 +24164,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -20982,7 +24175,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/fertilizerApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21003,7 +24196,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21014,7 +24207,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/fertilizerApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21042,7 +24235,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/fertilizerApplications/presets/byId/:presetId Parameter */
-                presetId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21068,7 +24261,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21097,7 +24290,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21131,7 +24324,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21167,7 +24360,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/fertilizers/byId/:fertilizerId Parameter */
-                fertilizerId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21188,7 +24381,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21199,7 +24392,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/fertilizers/byId/:fertilizerId Parameter */
-                fertilizerId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21220,7 +24413,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21231,7 +24424,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/fertilizers/byId/:fertilizerId Parameter */
-                fertilizerId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21259,7 +24452,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/fertilizers/byId/:fertilizerId Parameter */
-                fertilizerId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21285,7 +24478,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21296,7 +24489,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/fertilizers/byId/:fertilizerId/inUse Parameter */
-                fertilizerId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21317,7 +24510,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21328,7 +24521,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/fertilizers/byId/:fertilizerId/inUse Parameter */
-                fertilizerId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                fertilizerId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21347,6 +24540,835 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    GetV1Seeds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/seeds Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SeedsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/seeds Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1Seeds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/seeds Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1SeedsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/seeds Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1SeedsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/seeds Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1Seeds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/seeds Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/seeds Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1SeedsByIdSeedId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/seeds/byId/:seedId Parameter */
+                seedId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/seeds/byId/:seedId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SeedsByIdSeedIdPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/seeds/byId/:seedId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1SeedsByIdSeedId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/seeds/byId/:seedId Parameter */
+                seedId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/seeds/byId/:seedId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1SeedsByIdSeedIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/seeds/byId/:seedId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1SeedsByIdSeedId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/seeds/byId/:seedId Parameter */
+                seedId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/seeds/byId/:seedId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/seeds/byId/:seedId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PatchV1SeedsByIdSeedId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PATCH /v1/seeds/byId/:seedId Parameter */
+                seedId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description PATCH /v1/seeds/byId/:seedId Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchV1SeedsByIdSeedIdRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PATCH /v1/seeds/byId/:seedId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchV1SeedsByIdSeedIdPositiveResponse"];
+                };
+            };
+            /** @description PATCH /v1/seeds/byId/:seedId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    GetV1SeedsByIdSeedIdInUse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/seeds/byId/:seedId/inUse Parameter */
+                seedId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/seeds/byId/:seedId/inUse Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SeedsByIdSeedIdInUsePositiveResponse"];
+                };
+            };
+            /** @description GET /v1/seeds/byId/:seedId/inUse Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1SeedsByIdSeedIdInUse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/seeds/byId/:seedId/inUse Parameter */
+                seedId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/seeds/byId/:seedId/inUse Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/seeds/byId/:seedId/inUse Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1Sowings: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/sowings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SowingsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/sowings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1Sowings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/sowings Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1SowingsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/sowings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1SowingsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/sowings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1Sowings: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                fromDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                toDate?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/sowings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/sowings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1SowingsByIdSowingId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/sowings/byId/:sowingId Parameter */
+                sowingId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/sowings/byId/:sowingId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SowingsByIdSowingIdPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/sowings/byId/:sowingId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1SowingsByIdSowingId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/sowings/byId/:sowingId Parameter */
+                sowingId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/sowings/byId/:sowingId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1SowingsByIdSowingIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/sowings/byId/:sowingId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1SowingsByIdSowingId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/sowings/byId/:sowingId Parameter */
+                sowingId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/sowings/byId/:sowingId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/sowings/byId/:sowingId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PatchV1SowingsByIdSowingId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PATCH /v1/sowings/byId/:sowingId Parameter */
+                sowingId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description PATCH /v1/sowings/byId/:sowingId Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchV1SowingsByIdSowingIdRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PATCH /v1/sowings/byId/:sowingId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchV1SowingsByIdSowingIdPositiveResponse"];
+                };
+            };
+            /** @description PATCH /v1/sowings/byId/:sowingId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    GetV1SowingsSummaries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/sowings/summaries Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SowingsSummariesPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/sowings/summaries Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1SowingsSummaries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/sowings/summaries Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/sowings/summaries Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1SowingsUnits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/sowings/units Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SowingsUnitsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/sowings/units Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1SowingsUnits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/sowings/units Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/sowings/units Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1SowingsPresets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/sowings/presets Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SowingsPresetsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/sowings/presets Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1SowingsPresets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/sowings/presets Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1SowingsPresetsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/sowings/presets Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1SowingsPresetsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/sowings/presets Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1SowingsPresets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/sowings/presets Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/sowings/presets Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1SowingsPresetsByIdPresetId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/sowings/presets/byId/:presetId Parameter */
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/sowings/presets/byId/:presetId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1SowingsPresetsByIdPresetIdPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/sowings/presets/byId/:presetId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1SowingsPresetsByIdPresetId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/sowings/presets/byId/:presetId Parameter */
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/sowings/presets/byId/:presetId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1SowingsPresetsByIdPresetIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/sowings/presets/byId/:presetId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1SowingsPresetsByIdPresetId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/sowings/presets/byId/:presetId Parameter */
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/sowings/presets/byId/:presetId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/sowings/presets/byId/:presetId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PatchV1SowingsPresetsByIdPresetId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PATCH /v1/sowings/presets/byId/:presetId Parameter */
+                presetId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description PATCH /v1/sowings/presets/byId/:presetId Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchV1SowingsPresetsByIdPresetIdRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PATCH /v1/sowings/presets/byId/:presetId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchV1SowingsPresetsByIdPresetIdPositiveResponse"];
+                };
+            };
+            /** @description PATCH /v1/sowings/presets/byId/:presetId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
             };
         };
     };
@@ -21379,7 +25401,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21413,7 +25435,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21447,7 +25469,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21481,7 +25503,41 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1ReportsJournalDownload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/reports/journal/download Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1ReportsJournalDownloadRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/reports/journal/download Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1ReportsJournalDownloadPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/reports/journal/download Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21515,7 +25571,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21526,7 +25582,9 @@ export interface operations {
                 /** @description GET /v1/animals Parameter */
                 animalTypes?: components["schemas"]["GetV1AnimalsParameterAnimalTypes"];
                 /** @description GET /v1/animals Parameter */
-                onlyLiving?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                onlyLiving?: components["schemas"]["GetV1JournalParameterSearch"];
+                /** @description GET /v1/animals Parameter */
+                includeExternal?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -21549,7 +25607,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21583,7 +25641,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21615,7 +25673,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21626,7 +25684,9 @@ export interface operations {
                 /** @description HEAD /v1/animals Parameter */
                 animalTypes?: components["schemas"]["GetV1AnimalsParameterAnimalTypes"];
                 /** @description HEAD /v1/animals Parameter */
-                onlyLiving?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                onlyLiving?: components["schemas"]["GetV1JournalParameterSearch"];
+                /** @description HEAD /v1/animals Parameter */
+                includeExternal?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -21679,7 +25739,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21711,7 +25771,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21773,7 +25833,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21807,7 +25867,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21841,7 +25901,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21852,7 +25912,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/animals/byId/:animalId Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21873,7 +25933,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21884,7 +25944,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/animals/byId/:animalId Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21905,7 +25965,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21916,7 +25976,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/byId/:animalId Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21944,7 +26004,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/animals/byId/:animalId Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -21970,7 +26030,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -21981,7 +26041,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/animals/byId/:animalId/children Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22002,7 +26062,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22013,7 +26073,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/byId/:animalId/children Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22044,7 +26104,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/animals/byId/:animalId/sponsorships Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22065,7 +26125,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22079,7 +26139,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/byId/:animalId/sponsorships Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22107,7 +26167,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PUT /v1/animals/byId/:animalId/customOutdoorJournalCategories Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22133,7 +26193,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22144,7 +26204,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/animals/byId/:animalId/journal Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22165,7 +26225,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22176,7 +26236,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/animals/byId/:animalId/journal Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22202,7 +26262,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22213,7 +26273,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/byId/:animalId/journal Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22239,14 +26299,14 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                from?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                from?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                to?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                to?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path: {
                 /** @description GET /v1/animals/byId/:animalId/parasiteHistory Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22267,7 +26327,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22276,14 +26336,14 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                from?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                from?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                to?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                to?: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/byId/:animalId/parasiteHistory Parameter */
-                animalId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22305,13 +26365,531 @@ export interface operations {
             };
         };
     };
+    GetV1AnimalsByIdAnimalIdWeights: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/animals/byId/:animalId/weights Parameter */
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/animals/byId/:animalId/weights Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1AnimalsByIdAnimalIdWeightsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/animals/byId/:animalId/weights Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1AnimalsByIdAnimalIdWeights: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/animals/byId/:animalId/weights Parameter */
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/animals/byId/:animalId/weights Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1AnimalsByIdAnimalIdWeightsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/animals/byId/:animalId/weights Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1AnimalsByIdAnimalIdWeightsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/animals/byId/:animalId/weights Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1AnimalsByIdAnimalIdWeights: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/animals/byId/:animalId/weights Parameter */
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/animals/byId/:animalId/weights Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/animals/byId/:animalId/weights Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1AnimalsByIdAnimalIdHeats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/animals/byId/:animalId/heats Parameter */
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/animals/byId/:animalId/heats Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1AnimalsByIdAnimalIdHeatsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/animals/byId/:animalId/heats Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1AnimalsByIdAnimalIdHeats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/animals/byId/:animalId/heats Parameter */
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/animals/byId/:animalId/heats Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1AnimalsByIdAnimalIdHeatsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/animals/byId/:animalId/heats Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1AnimalsByIdAnimalIdHeatsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/animals/byId/:animalId/heats Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1AnimalsByIdAnimalIdHeats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/animals/byId/:animalId/heats Parameter */
+                animalId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/animals/byId/:animalId/heats Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/animals/byId/:animalId/heats Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DeleteV1AnimalsWeightsByIdWeightId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/animals/weights/byId/:weightId Parameter */
+                weightId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/animals/weights/byId/:weightId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1AnimalsWeightsByIdWeightIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/animals/weights/byId/:weightId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PatchV1AnimalsWeightsByIdWeightId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PATCH /v1/animals/weights/byId/:weightId Parameter */
+                weightId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description PATCH /v1/animals/weights/byId/:weightId Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchV1AnimalsWeightsByIdWeightIdRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PATCH /v1/animals/weights/byId/:weightId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchV1AnimalsWeightsByIdWeightIdPositiveResponse"];
+                };
+            };
+            /** @description PATCH /v1/animals/weights/byId/:weightId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1AnimalsHeatsBatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/animals/heats/batch Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1AnimalsHeatsBatchRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/animals/heats/batch Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1AnimalsHeatsBatchPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/animals/heats/batch Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1AnimalsHeatsByIdHeatId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/animals/heats/byId/:heatId Parameter */
+                heatId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/animals/heats/byId/:heatId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1AnimalsHeatsByIdHeatIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/animals/heats/byId/:heatId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PatchV1AnimalsHeatsByIdHeatId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PATCH /v1/animals/heats/byId/:heatId Parameter */
+                heatId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description PATCH /v1/animals/heats/byId/:heatId Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchV1AnimalsHeatsByIdHeatIdRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PATCH /v1/animals/heats/byId/:heatId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchV1AnimalsHeatsByIdHeatIdPositiveResponse"];
+                };
+            };
+            /** @description PATCH /v1/animals/heats/byId/:heatId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    GetV1AnimalsBreedingCalendar: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                from?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                to?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/animals/breedingCalendar Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1AnimalsBreedingCalendarPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/animals/breedingCalendar Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1AnimalsBreedingCalendar: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                from?: components["schemas"]["GetV1JournalParameterFromDate"];
+                /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
+                to?: components["schemas"]["GetV1JournalParameterFromDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/animals/breedingCalendar Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/animals/breedingCalendar Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetV1AnimalsBreedingCalendarGestationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/animals/breedingCalendar/gestationSettings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1AnimalsBreedingCalendarGestationSettingsPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/animals/breedingCalendar/gestationSettings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PutV1AnimalsBreedingCalendarGestationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description PUT /v1/animals/breedingCalendar/gestationSettings Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutV1AnimalsBreedingCalendarGestationSettingsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PUT /v1/animals/breedingCalendar/gestationSettings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PutV1AnimalsBreedingCalendarGestationSettingsPositiveResponse"];
+                };
+            };
+            /** @description PUT /v1/animals/breedingCalendar/gestationSettings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1AnimalsBreedingCalendarGestationSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/animals/breedingCalendar/gestationSettings Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/animals/breedingCalendar/gestationSettings Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     GetV1AnimalsJournalByIdEntryId: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 /** @description GET /v1/animals/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22332,7 +26910,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22343,7 +26921,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/animals/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22364,7 +26942,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22375,7 +26953,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22403,7 +26981,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/animals/journal/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22429,7 +27007,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22463,7 +27041,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22497,7 +27075,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22508,7 +27086,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/animals/journal/images/byId/:imageId Parameter */
-                imageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                imageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22529,7 +27107,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22538,9 +27116,9 @@ export interface operations {
         parameters: {
             query: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -22563,7 +27141,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22572,9 +27150,9 @@ export interface operations {
         parameters: {
             query: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                fromDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                fromDate: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                toDate: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                toDate: components["schemas"]["GetV1JournalParameterFromDate"];
             };
             header?: never;
             path?: never;
@@ -22622,7 +27200,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22656,7 +27234,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22713,7 +27291,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22752,7 +27330,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/animals/herds/byId/:herdId Parameter */
-                herdId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22773,7 +27351,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22784,7 +27362,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/animals/herds/byId/:herdId Parameter */
-                herdId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22805,7 +27383,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22816,7 +27394,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/herds/byId/:herdId Parameter */
-                herdId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22844,7 +27422,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/animals/herds/byId/:herdId Parameter */
-                herdId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22870,7 +27448,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22881,7 +27459,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/animals/herds/byId/:herdId/outdoorSchedules Parameter */
-                herdId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22902,7 +27480,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22913,7 +27491,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/animals/herds/byId/:herdId/outdoorSchedules Parameter */
-                herdId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22939,7 +27517,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -22950,7 +27528,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/herds/byId/:herdId/outdoorSchedules Parameter */
-                herdId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22972,13 +27550,110 @@ export interface operations {
             };
         };
     };
+    GetV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverrides: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Parameter */
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverridesPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverrides: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Parameter */
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverridesRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverridesPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1AnimalsHerdsByIdHerdIdOutdoorScheduleOverrides: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Parameter */
+                herdId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/animals/herds/byId/:herdId/outdoorScheduleOverrides Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     GetV1AnimalsHerdsOutdoorSchedulesByIdOutdoorScheduleId: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 /** @description GET /v1/animals/herds/outdoorSchedules/byId/:outdoorScheduleId Parameter */
-                outdoorScheduleId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                outdoorScheduleId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -22999,7 +27674,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23010,7 +27685,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/animals/herds/outdoorSchedules/byId/:outdoorScheduleId Parameter */
-                outdoorScheduleId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                outdoorScheduleId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23031,7 +27706,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23042,7 +27717,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/animals/herds/outdoorSchedules/byId/:outdoorScheduleId Parameter */
-                outdoorScheduleId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                outdoorScheduleId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23070,7 +27745,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/animals/herds/outdoorSchedules/byId/:outdoorScheduleId Parameter */
-                outdoorScheduleId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                outdoorScheduleId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23096,7 +27771,136 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    GetV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description GET /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Parameter */
+                outdoorScheduleOverrideId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Parameter */
+                outdoorScheduleOverrideId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description HEAD /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Parameter */
+                outdoorScheduleOverrideId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PatchV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PATCH /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Parameter */
+                outdoorScheduleOverrideId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description PATCH /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PATCH /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchV1AnimalsHerdsOutdoorScheduleOverridesByIdOutdoorScheduleOverrideIdPositiveResponse"];
+                };
+            };
+            /** @description PATCH /v1/animals/herds/outdoorScheduleOverrides/byId/:outdoorScheduleOverrideId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23125,7 +27929,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23179,7 +27983,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23238,7 +28042,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23250,6 +28054,8 @@ export interface operations {
                 fromNumber: components["schemas"]["DeleteV1EarTagsRangeParameterFromNumber"];
                 /** @description DELETE /v1/earTags/range Parameter */
                 toNumber: components["schemas"]["DeleteV1EarTagsRangeParameterFromNumber"];
+                /** @description DELETE /v1/earTags/range Parameter */
+                prefix?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -23272,7 +28078,76 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1EarTagsByIdEarTagId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/earTags/byId/:earTagId Parameter */
+                earTagId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/earTags/byId/:earTagId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1EarTagsByIdEarTagIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/earTags/byId/:earTagId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PatchV1EarTagsByIdEarTagId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description PATCH /v1/earTags/byId/:earTagId Parameter */
+                earTagId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description PATCH /v1/earTags/byId/:earTagId Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatchV1EarTagsByIdEarTagIdRequestBody"];
+            };
+        };
+        responses: {
+            /** @description PATCH /v1/earTags/byId/:earTagId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchV1EarTagsByIdEarTagIdPositiveResponse"];
+                };
+            };
+            /** @description PATCH /v1/earTags/byId/:earTagId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23301,7 +28176,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23335,7 +28210,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23371,7 +28246,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/drugs/byId/:drugId Parameter */
-                drugId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                drugId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23392,7 +28267,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23403,7 +28278,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/drugs/byId/:drugId Parameter */
-                drugId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                drugId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23424,7 +28299,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23435,7 +28310,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/drugs/byId/:drugId Parameter */
-                drugId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                drugId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23463,7 +28338,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/drugs/byId/:drugId Parameter */
-                drugId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                drugId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23489,7 +28364,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23500,7 +28375,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/drugs/byId/:drugId/inUse Parameter */
-                drugId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                drugId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23521,7 +28396,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23532,7 +28407,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/drugs/byId/:drugId/inUse Parameter */
-                drugId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                drugId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23558,11 +28433,11 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                from?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                from?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                to?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                to?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description GET /v1/parasiteChecks Parameter */
-                animalId?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -23585,7 +28460,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23619,7 +28494,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23628,11 +28503,11 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                from?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                from?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description YYYY-MM-DDTHH:mm:ss.sssZ */
-                to?: components["schemas"]["GetV1MeadowsByIdMeadowIdUsageParameterFromDate"];
+                to?: components["schemas"]["GetV1JournalParameterFromDate"];
                 /** @description HEAD /v1/parasiteChecks Parameter */
-                animalId?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                animalId?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -23662,7 +28537,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/parasiteChecks/byId/:checkId Parameter */
-                checkId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                checkId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23683,7 +28558,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23694,7 +28569,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/parasiteChecks/byId/:checkId Parameter */
-                checkId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                checkId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23715,7 +28590,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23726,7 +28601,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/parasiteChecks/byId/:checkId Parameter */
-                checkId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                checkId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23754,7 +28629,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/parasiteChecks/byId/:checkId Parameter */
-                checkId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                checkId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23780,7 +28655,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23809,7 +28684,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23843,7 +28718,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23879,7 +28754,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/treatments/byId/:treatmentId Parameter */
-                treatmentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                treatmentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23900,7 +28775,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23911,7 +28786,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/treatments/byId/:treatmentId Parameter */
-                treatmentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                treatmentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23932,7 +28807,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -23943,7 +28818,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/treatments/byId/:treatmentId Parameter */
-                treatmentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                treatmentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23971,7 +28846,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/treatments/byId/:treatmentId Parameter */
-                treatmentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                treatmentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -23997,7 +28872,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24026,7 +28901,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24060,7 +28935,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24096,7 +28971,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/contacts/byId/:contactId Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24117,7 +28992,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24128,7 +29003,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/contacts/byId/:contactId Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24149,7 +29024,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24160,7 +29035,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/contacts/byId/:contactId Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24188,7 +29063,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/contacts/byId/:contactId Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24214,7 +29089,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24228,7 +29103,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/contacts/byId/:contactId/sponsorships Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24249,7 +29124,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24263,7 +29138,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/contacts/byId/:contactId/sponsorships Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24291,7 +29166,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/contacts/byId/:contactId/orders Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24312,7 +29187,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24323,7 +29198,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/contacts/byId/:contactId/orders Parameter */
-                contactId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                contactId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24369,7 +29244,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24403,7 +29278,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24457,7 +29332,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24493,7 +29368,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/products/byId/:productId Parameter */
-                productId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                productId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24514,7 +29389,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24525,7 +29400,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/products/byId/:productId Parameter */
-                productId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                productId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24546,7 +29421,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24557,7 +29432,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/products/byId/:productId Parameter */
-                productId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                productId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24585,7 +29460,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/products/byId/:productId Parameter */
-                productId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                productId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24611,7 +29486,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24640,7 +29515,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24674,7 +29549,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24728,7 +29603,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24762,7 +29637,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24798,7 +29673,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PUT /v1/orders/invoiceSettings/:id Parameter */
-                id: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                id: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24824,7 +29699,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24835,7 +29710,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/orders/invoiceSettings/:id Parameter */
-                id: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                id: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24856,7 +29731,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24867,7 +29742,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PUT /v1/orders/invoiceSettings/:id/logo Parameter */
-                id: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                id: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24893,7 +29768,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24904,7 +29779,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/orders/invoiceSettings/:id/logo Parameter */
-                id: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                id: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24925,7 +29800,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24959,7 +29834,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -24970,7 +29845,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/orders/byId/:orderId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -24991,7 +29866,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25002,7 +29877,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/orders/byId/:orderId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25030,7 +29905,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/orders/byId/:orderId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25056,7 +29931,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25067,7 +29942,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/orders/byId/:orderId/items Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25088,7 +29963,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25099,7 +29974,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/orders/byId/:orderId/items Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25125,7 +30000,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25136,7 +30011,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/orders/byId/:orderId/items Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25164,9 +30039,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/orders/byId/:orderId/items/byId/:orderItemId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description DELETE /v1/orders/byId/:orderId/items/byId/:orderItemId Parameter */
-                orderItemId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderItemId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25187,7 +30062,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25198,9 +30073,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/orders/byId/:orderId/items/byId/:orderItemId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description PATCH /v1/orders/byId/:orderId/items/byId/:orderItemId Parameter */
-                orderItemId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderItemId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25226,7 +30101,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25237,7 +30112,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/orders/byId/:orderId/confirm Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25263,7 +30138,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25274,7 +30149,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/orders/byId/:orderId/fulfill Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25300,7 +30175,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25311,7 +30186,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/orders/byId/:orderId/cancel Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25337,7 +30212,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25348,7 +30223,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/orders/byId/:orderId/invoice Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25374,7 +30249,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25385,7 +30260,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/orders/byId/:orderId/payments Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25411,7 +30286,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25422,9 +30297,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25445,7 +30320,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25456,9 +30331,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description DELETE /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25479,7 +30354,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25490,9 +30365,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25520,9 +30395,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                orderId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                orderId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description PATCH /v1/orders/byId/:orderId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25548,7 +30423,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25577,7 +30452,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25611,7 +30486,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25647,7 +30522,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/sponsorshipPrograms/byId/:sponsorshipProgramId Parameter */
-                sponsorshipProgramId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipProgramId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25668,7 +30543,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25679,7 +30554,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/sponsorshipPrograms/byId/:sponsorshipProgramId Parameter */
-                sponsorshipProgramId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipProgramId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25700,7 +30575,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25711,7 +30586,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/sponsorshipPrograms/byId/:sponsorshipProgramId Parameter */
-                sponsorshipProgramId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipProgramId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25739,7 +30614,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/sponsorshipPrograms/byId/:sponsorshipProgramId Parameter */
-                sponsorshipProgramId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipProgramId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25765,7 +30640,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25797,7 +30672,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25831,7 +30706,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25870,7 +30745,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/sponsorships/byId/:sponsorshipId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25891,7 +30766,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25902,7 +30777,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/sponsorships/byId/:sponsorshipId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25923,7 +30798,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25934,7 +30809,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/sponsorships/byId/:sponsorshipId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25962,7 +30837,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/sponsorships/byId/:sponsorshipId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -25988,7 +30863,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -25999,7 +30874,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/sponsorships/byId/:sponsorshipId/payments Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26025,7 +30900,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26036,9 +30911,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26059,7 +30934,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26070,9 +30945,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26093,7 +30968,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26104,9 +30979,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26134,9 +31009,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                sponsorshipId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description PATCH /v1/sponsorships/byId/:sponsorshipId/payments/byId/:paymentId Parameter */
-                paymentId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                paymentId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26162,7 +31037,78 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1SponsorshipsByIdSponsorshipIdPaidPeriods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Parameter */
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Parameter */
+                sponsorshipId: components["schemas"]["GetV1JournalParameterSearch"];
+                /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Parameter */
+                paidPeriodId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26173,11 +31119,11 @@ export interface operations {
                 /** @description GET /v1/wiki Parameter */
                 locale?: components["schemas"]["GetV1WikiParameterLocale"];
                 /** @description GET /v1/wiki Parameter */
-                categorySlug?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                categorySlug?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/wiki Parameter */
-                tagSlug?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                tagSlug?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/wiki Parameter */
-                search?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                search?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -26200,7 +31146,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26234,7 +31180,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26245,11 +31191,11 @@ export interface operations {
                 /** @description HEAD /v1/wiki Parameter */
                 locale?: components["schemas"]["GetV1WikiParameterLocale"];
                 /** @description HEAD /v1/wiki Parameter */
-                categorySlug?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                categorySlug?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/wiki Parameter */
-                tagSlug?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                tagSlug?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/wiki Parameter */
-                search?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                search?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -26297,7 +31243,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26351,7 +31297,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26387,7 +31333,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/wiki/myChangeRequestDrafts/byId/:changeRequestId Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26413,7 +31359,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26424,7 +31370,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/myChangeRequestDrafts/byId/:changeRequestId/submit Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26450,7 +31396,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26461,7 +31407,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/wiki/myChangeRequestDrafts/byId/:changeRequestId/notes Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26482,7 +31428,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26493,7 +31439,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/myChangeRequestDrafts/byId/:changeRequestId/notes Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26519,7 +31465,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26530,7 +31476,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/wiki/myChangeRequestDrafts/byId/:changeRequestId/notes Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26558,7 +31504,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/wiki/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26579,7 +31525,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26590,7 +31536,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/wiki/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26611,7 +31557,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26622,7 +31568,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/wiki/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26650,7 +31596,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/wiki/byId/:entryId Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26676,7 +31622,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26687,7 +31633,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/byId/:entryId/submit Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26713,7 +31659,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26724,7 +31670,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/byId/:entryId/changeRequest Parameter */
-                entryId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                entryId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26750,7 +31696,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26784,7 +31730,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26818,7 +31764,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26829,7 +31775,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/wiki/images/byId/:imageId Parameter */
-                imageId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                imageId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -26850,7 +31796,235 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachmentsSignedUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments/signedUrl Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsSignedUrlRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments/signedUrl Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsSignedUrlPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments/signedUrl Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments Request body */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    GetV1WikiAttachmentsPending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GET /v1/wiki/attachments/pending Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1WikiAttachmentsPendingPositiveResponse"];
+                };
+            };
+            /** @description GET /v1/wiki/attachments/pending Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    HeadV1WikiAttachmentsPending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HEAD /v1/wiki/attachments/pending Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description HEAD /v1/wiki/attachments/pending Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DeleteV1WikiAttachmentsByIdAttachmentId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/wiki/attachments/byId/:attachmentId Parameter */
+                attachmentId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/wiki/attachments/byId/:attachmentId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1WikiAttachmentsByIdAttachmentIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/wiki/attachments/byId/:attachmentId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachmentsByIdAttachmentIdApprove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Parameter */
+                attachmentId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdApproveRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdApprovePositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/approve Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1WikiAttachmentsByIdAttachmentIdReject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Parameter */
+                attachmentId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Request body */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdRejectRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1WikiAttachmentsByIdAttachmentIdRejectPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/wiki/attachments/byId/:attachmentId/reject Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26879,7 +32053,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26933,7 +32107,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -26967,7 +32141,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27021,7 +32195,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27057,7 +32231,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/wiki/changeRequests/byId/:changeRequestId Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27078,7 +32252,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27089,7 +32263,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/wiki/changeRequests/byId/:changeRequestId Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27117,7 +32291,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/changeRequests/byId/:changeRequestId/approve Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27143,7 +32317,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27154,7 +32328,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/changeRequests/byId/:changeRequestId/reject Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27180,7 +32354,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27191,7 +32365,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/changeRequests/byId/:changeRequestId/requestChanges Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27217,7 +32391,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27228,7 +32402,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/wiki/changeRequests/byId/:changeRequestId/notes Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27249,7 +32423,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27260,7 +32434,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/wiki/changeRequests/byId/:changeRequestId/notes Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27286,7 +32460,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27297,7 +32471,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/wiki/changeRequests/byId/:changeRequestId/notes Parameter */
-                changeRequestId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                changeRequestId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27348,7 +32522,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27380,7 +32554,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27391,9 +32565,9 @@ export interface operations {
                 /** @description GET /v1/tasks Parameter */
                 status?: components["schemas"]["GetV1TasksParameterStatus"];
                 /** @description GET /v1/tasks Parameter */
-                assigneeId?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                assigneeId?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/tasks Parameter */
-                label?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                label?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -27416,7 +32590,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27450,7 +32624,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27461,9 +32635,9 @@ export interface operations {
                 /** @description HEAD /v1/tasks Parameter */
                 status?: components["schemas"]["GetV1TasksParameterStatus"];
                 /** @description HEAD /v1/tasks Parameter */
-                assigneeId?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                assigneeId?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/tasks Parameter */
-                label?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                label?: components["schemas"]["GetV1JournalParameterSearch"];
             };
             header?: never;
             path?: never;
@@ -27493,7 +32667,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/tasks/byId/:taskId Parameter */
-                taskId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                taskId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27514,7 +32688,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27525,7 +32699,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/tasks/byId/:taskId Parameter */
-                taskId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                taskId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27546,7 +32720,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27557,7 +32731,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/tasks/byId/:taskId Parameter */
-                taskId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                taskId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27585,7 +32759,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/tasks/byId/:taskId Parameter */
-                taskId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                taskId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27611,7 +32785,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27622,7 +32796,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/tasks/byId/:taskId/status Parameter */
-                taskId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                taskId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27648,7 +32822,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27659,9 +32833,9 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/tasks/byId/:taskId/checklistItems/byId/:itemId Parameter */
-                taskId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                taskId: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description PATCH /v1/tasks/byId/:taskId/checklistItems/byId/:itemId Parameter */
-                itemId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                itemId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -27687,7 +32861,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27721,7 +32895,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27755,7 +32929,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27784,7 +32958,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27843,7 +33017,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27877,7 +33051,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27911,7 +33085,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27940,7 +33114,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -27974,7 +33148,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28003,7 +33177,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28037,7 +33211,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28066,7 +33240,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28125,7 +33299,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28154,7 +33328,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28213,7 +33387,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28247,7 +33421,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28281,7 +33455,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28315,7 +33489,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28349,7 +33523,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28362,11 +33536,11 @@ export interface operations {
                 /** @description GET /v1/forum/threads Parameter */
                 status?: components["schemas"]["GetV1ForumThreadsParameterStatus"];
                 /** @description GET /v1/forum/threads Parameter */
-                search?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                search?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description GET /v1/forum/threads Parameter */
                 limit?: components["schemas"]["GetV1ForumThreadsParameterLimit"];
                 /** @description GET /v1/forum/threads Parameter */
-                offset?: components["schemas"]["GetV1ForumThreadsParameterOffset"];
+                offset?: components["schemas"]["GetV1JournalParameterOffset"];
             };
             header?: never;
             path?: never;
@@ -28389,7 +33563,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28423,7 +33597,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28436,11 +33610,11 @@ export interface operations {
                 /** @description HEAD /v1/forum/threads Parameter */
                 status?: components["schemas"]["GetV1ForumThreadsParameterStatus"];
                 /** @description HEAD /v1/forum/threads Parameter */
-                search?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                search?: components["schemas"]["GetV1JournalParameterSearch"];
                 /** @description HEAD /v1/forum/threads Parameter */
                 limit?: components["schemas"]["GetV1ForumThreadsParameterLimit"];
                 /** @description HEAD /v1/forum/threads Parameter */
-                offset?: components["schemas"]["GetV1ForumThreadsParameterOffset"];
+                offset?: components["schemas"]["GetV1JournalParameterOffset"];
             };
             header?: never;
             path?: never;
@@ -28470,7 +33644,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/forum/threads/byId/:threadId Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28491,7 +33665,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28502,7 +33676,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/forum/threads/byId/:threadId Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28523,7 +33697,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28534,7 +33708,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/forum/threads/byId/:threadId Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28562,7 +33736,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/forum/threads/byId/:threadId Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28588,7 +33762,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28599,7 +33773,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description GET /v1/forum/threads/byId/:threadId/replies Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28620,7 +33794,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28631,7 +33805,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/forum/threads/byId/:threadId/replies Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28657,7 +33831,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28668,7 +33842,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description HEAD /v1/forum/threads/byId/:threadId/replies Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28696,7 +33870,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/forum/threads/byId/:threadId/status Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28722,7 +33896,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28733,7 +33907,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description POST /v1/forum/threads/byId/:threadId/pin Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28759,7 +33933,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28770,7 +33944,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PUT /v1/forum/threads/byId/:threadId/subscription Parameter */
-                threadId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                threadId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28796,7 +33970,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28807,7 +33981,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description DELETE /v1/forum/replies/byId/:replyId Parameter */
-                replyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                replyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28828,7 +34002,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };
@@ -28839,7 +34013,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description PATCH /v1/forum/replies/byId/:replyId Parameter */
-                replyId: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+                replyId: components["schemas"]["GetV1JournalParameterSearch"];
             };
             cookie?: never;
         };
@@ -28865,7 +34039,73 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GetV1LayersPlotsBboxNegativeResponse"];
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    PostV1ForumImages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description POST /v1/forum/images Request body */
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["PostV1ForumImagesRequestBody"];
+            };
+        };
+        responses: {
+            /** @description POST /v1/forum/images Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostV1ForumImagesPositiveResponse"];
+                };
+            };
+            /** @description POST /v1/forum/images Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
+                };
+            };
+        };
+    };
+    DeleteV1ForumImagesByIdImageId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description DELETE /v1/forum/images/byId/:imageId Parameter */
+                imageId: components["schemas"]["GetV1JournalParameterSearch"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DELETE /v1/forum/images/byId/:imageId Positive response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteV1ForumImagesByIdImageIdPositiveResponse"];
+                };
+            };
+            /** @description DELETE /v1/forum/images/byId/:imageId Negative response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetV1JournalNegativeResponse"];
                 };
             };
         };

@@ -10,7 +10,9 @@ import { plotsQueryOptions } from "@/api/plots.queries";
 import { TILLAGE_ACTIONS, type TillageAction, type Plot } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
-import { WizardNav, WizardProgress } from "@/components/wizard/WizardShell";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
+import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
+import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -21,6 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 const STEPS = ["plots", "details", "summary"] as const;
 type WizardStep = (typeof STEPS)[number];
@@ -62,10 +65,12 @@ function CreateTillage() {
   }
 
   const [step, setStep] = useState<WizardStep>("plots");
+  // parts of plots selected by drawing on the map, keyed by plot id
+  const [drawnAreas, setDrawnAreas] = useState<Record<string, DrawnArea>>({});
   const plotsQuery = useQuery(plotsQueryOptions());
   const plots = plotsQuery.data?.result ?? [];
 
-  const { register, setValue, watch, getValues } = useForm<FormData>({
+  const { register, setValue, watch, getValues, formState: { isDirty } } = useForm<FormData>({
     defaultValues: {
       plotIds: defaultPlotId ? [defaultPlotId] : [],
       action: "plowing",
@@ -77,9 +82,7 @@ function CreateTillage() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const selectedPlots = data.plotIds
-        .map((plotId) => plots.find((p) => p.id === plotId))
-        .filter((p): p is Plot => p != null);
+      // the same list as the plots/summary steps show (drawn areas applied)
       if (selectedPlots.length === 0) throw new Error("Plot not found");
 
       const response = await apiClient.POST("/v1/tillages/batch", {
@@ -113,7 +116,9 @@ function CreateTillage() {
 
   const selectedPlots = watchedPlotIds
     .map((plotId) => plots.find((p) => p.id === plotId))
-    .filter((p): p is Plot => p != null);
+    .filter((p): p is Plot => p != null)
+    // drawn areas replace the geometry and size of partly covered plots
+    .map((plot) => withDrawnArea(plot, drawnAreas));
 
   const stepIndex = STEPS.indexOf(step);
 
@@ -147,6 +152,19 @@ function CreateTillage() {
           stepIndex={stepIndex}
           total={STEPS.length}
           label={t(`fieldCalendar.tillages.wizard.steps.${step}`)}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={step === "summary"}
+              canAdvance={stepValid(step)}
+              saving={createMutation.isPending}
+              onBack={() => setStep(STEPS[stepIndex - 1])}
+              onCancel={goToOverview}
+              onNext={() => setStep(STEPS[stepIndex + 1])}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {step === "plots" && (
@@ -155,7 +173,9 @@ function CreateTillage() {
             <MultiPlotPicker
               plots={plots}
               value={watchedPlotIds}
-              onChange={(ids) => setValue("plotIds", ids)}
+              onChange={(ids) => setValue("plotIds", ids, { shouldDirty: true })}
+              drawnAreas={drawnAreas}
+              onDrawnAreasChange={setDrawnAreas}
             />
           </div>
         )}
@@ -166,7 +186,7 @@ function CreateTillage() {
               <Label>{t("fieldCalendar.tillages.action")}</Label>
               <Select
                 value={watchedAction}
-                onValueChange={(v) => setValue("action", v as TillageAction)}
+                onValueChange={(v) => setValue("action", v as TillageAction, { shouldDirty: true })}
               >
                 <SelectTrigger>
                   <SelectValue />
@@ -194,67 +214,46 @@ function CreateTillage() {
             </div>
 
             <div className="space-y-1">
-              <Label>{t("fieldCalendar.tillages.notes")}</Label>
+              <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
               <Textarea {...register("additionalNotes")} rows={3} />
             </div>
           </div>
         )}
 
         {step === "summary" && (
-          <dl className="divide-y rounded-lg border text-sm">
-            <SummaryRow
-              label={t("fieldCalendar.tillages.action")}
-              value={actionLabel}
-            />
-            <SummaryRow
-              label={t("fieldCalendar.tillages.date")}
-              value={new Date(watchedDate).toLocaleDateString()}
-            />
-            {watchedNotes && (
+          <div className="space-y-4">
+            <SelectedPlotsMap plots={selectedPlots} />
+            <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
-                label={t("fieldCalendar.tillages.notes")}
-                value={watchedNotes}
+                label={t("fieldCalendar.tillages.action")}
+                value={actionLabel}
               />
-            )}
-            <SummaryRow
-              label={t("fieldCalendar.plots.title")}
-              value={
-                <ul className="space-y-0.5">
-                  {selectedPlots.map((plot) => (
-                    <li key={plot.id}>{plot.name}</li>
-                  ))}
-                </ul>
-              }
-            />
-          </dl>
+              <SummaryRow
+                label={t("fieldCalendar.tillages.date")}
+                value={new Date(watchedDate).toLocaleDateString()}
+              />
+              {watchedNotes && (
+                <SummaryRow
+                  label={t("fieldCalendar.tillages.notes")}
+                  value={watchedNotes}
+                />
+              )}
+              <SummaryRow
+                label={t("fieldCalendar.plots.title")}
+                value={
+                  <ul className="space-y-0.5">
+                    {selectedPlots.map((plot) => (
+                      <li key={plot.id}>{plot.name}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </dl>
+          </div>
         )}
 
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={step === "summary"}
-          canAdvance={stepValid(step)}
-          saving={createMutation.isPending}
-          onBack={() => setStep(STEPS[stepIndex - 1])}
-          onCancel={goToOverview}
-          onNext={() => setStep(STEPS[stepIndex + 1])}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
-  );
-}
-
-function SummaryRow({
-  label,
-  value,
-}: {
-  label: string;
-  value: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-start justify-between gap-4 px-3 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right">{value}</dd>
-    </div>
   );
 }

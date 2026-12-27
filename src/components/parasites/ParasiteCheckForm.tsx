@@ -31,6 +31,7 @@ import {
   ParasiteResultsEditor,
   type ParasiteResultDraft,
 } from "./ParasiteResultsEditor";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 const DEFAULT_RECHECK_DAYS = 14;
 const METHODS: ParasiteCheckMethod[] = ["fecal_egg_count", "famacha"];
@@ -60,7 +61,8 @@ export function ParasiteCheckForm({
 }: {
   // Set when editing
   check?: ParasiteCheck;
-  defaults?: { previousCheckId?: string };
+  // previousCheckId: a re-check; animalIds: preselected animals (e.g. from an animal's page)
+  defaults?: { previousCheckId?: string; animalIds?: string[] };
   // All animals incl. dead ones (for names and to leave out dead ones in re-checks)
   animals: Animal[];
   herds: { id: string; name: string }[];
@@ -81,7 +83,9 @@ export function ParasiteCheckForm({
     check ? check.date.slice(0, 10) : toLocalDateString(new Date()),
   );
   const [animalIds, setAnimalIds] = useState<string[]>(
-    check?.animals.map((checkAnimal) => checkAnimal.animalId) ?? [],
+    check?.animals.map((checkAnimal) => checkAnimal.animalId) ??
+      defaults?.animalIds ??
+      [],
   );
   const [famachaScores, setFamachaScores] = useState<
     Record<string, number | null>
@@ -146,6 +150,10 @@ export function ParasiteCheckForm({
     addDays(toLocalDateString(new Date()), DEFAULT_RECHECK_DAYS),
   );
   const [followUpDateTouched, setFollowUpDateTouched] = useState(false);
+  // Set by the user's own changes, not by filling the form (edit, re-check defaults): asks
+  // before leaving with unsaved changes
+  const [hasUserChanges, setHasUserChanges] = useState(false);
+  const markChanged = () => setHasUserChanges(true);
   // Re-check date follows the check date until the user picks one
   useEffect(() => {
     if (!followUpDateTouched)
@@ -289,7 +297,10 @@ export function ParasiteCheckForm({
             key={methodOption}
             type="button"
             disabled={isEditing || !!baseCheck}
-            onClick={() => setMethod(methodOption)}
+            onClick={() => {
+              markChanged();
+              setMethod(methodOption);
+            }}
             className={cn(
               "rounded-md px-4 py-1.5 text-sm font-medium disabled:cursor-not-allowed",
               method === methodOption
@@ -308,19 +319,22 @@ export function ParasiteCheckForm({
       )}
 
       <Field className="max-w-lg">
-        <FieldLabel htmlFor="name">
-          {t("parasiteChecks.nameOptional")}
+        <FieldLabel htmlFor="name" optional>
+          {t("parasiteChecks.name")}
         </FieldLabel>
         <Input
           id="name"
           value={name}
-          onChange={(event) => setName(event.target.value)}
+          onChange={(event) => {
+            markChanged();
+            setName(event.target.value);
+          }}
         />
       </Field>
 
       <FieldGroup className="flex-row items-end">
         <Field className="max-w-48">
-          <FieldLabel htmlFor="date">{t("common.date")} *</FieldLabel>
+          <FieldLabel htmlFor="date">{t("common.date")}</FieldLabel>
           <Input
             id="date"
             type="date"
@@ -329,19 +343,25 @@ export function ParasiteCheckForm({
             min={baseCheck ? baseCheck.date.slice(0, 10) : undefined}
             max={earliestRecheckDate}
             value={date}
-            onChange={(event) => setDate(event.target.value)}
+            onChange={(event) => {
+              markChanged();
+              setDate(event.target.value);
+            }}
           />
         </Field>
         {canBeRecheck && (
           <Field className="max-w-72">
-            <FieldLabel htmlFor="previousCheckId">
-              {t("parasiteChecks.previousCheckOptional")}
+            <FieldLabel htmlFor="previousCheckId" optional>
+              {t("parasiteChecks.previousCheck")}
             </FieldLabel>
             <select
               id="previousCheckId"
               className={selectClass}
               value={previousCheckId}
-              onChange={(event) => setPreviousCheckId(event.target.value)}
+              onChange={(event) => {
+                markChanged();
+                setPreviousCheckId(event.target.value);
+              }}
             >
               <option value="">-</option>
               {previousCheckOptions.map((otherCheck) => (
@@ -367,12 +387,15 @@ export function ParasiteCheckForm({
         </p>
       ) : (
         <Field>
-          <FieldLabel>{t("parasiteChecks.animals")} *</FieldLabel>
+          <FieldLabel>{t("parasiteChecks.animals")}</FieldLabel>
           <SelectAnimalsField
             animals={animals}
             herds={herds}
             value={animalIds}
-            onValueChange={setAnimalIds}
+            onValueChange={(ids) => {
+              markChanged();
+              setAnimalIds(ids);
+            }}
             singleAnimalType
             placeholder={t("parasiteChecks.selectAnimals")}
           />
@@ -409,12 +432,13 @@ export function ParasiteCheckForm({
                   <TableCell className="w-56">
                     <FamachaScoreButtons
                       value={famachaScores[animalId] ?? null}
-                      onChange={(score) =>
+                      onChange={(score) => {
+                        markChanged();
                         setFamachaScores((current) => ({
                           ...current,
                           [animalId]: score,
-                        }))
-                      }
+                        }));
+                      }}
                     />
                   </TableCell>
                 </TableRow>
@@ -435,7 +459,10 @@ export function ParasiteCheckForm({
                   <button
                     key={modeOption}
                     type="button"
-                    onClick={() => setSampleMode(modeOption)}
+                    onClick={() => {
+                      markChanged();
+                      setSampleMode(modeOption);
+                    }}
                     className={cn(
                       "rounded-md px-3 py-1 text-sm",
                       sampleMode === modeOption
@@ -449,24 +476,30 @@ export function ParasiteCheckForm({
               )}
             </div>
             <Field className="max-w-64">
-              <FieldLabel htmlFor="labName">
-                {t("parasiteChecks.labNameOptional")}
+              <FieldLabel htmlFor="labName" optional>
+                {t("parasiteChecks.labName")}
               </FieldLabel>
               <Input
                 id="labName"
                 value={labName}
-                onChange={(event) => setLabName(event.target.value)}
+                onChange={(event) => {
+                  markChanged();
+                  setLabName(event.target.value);
+                }}
               />
             </Field>
             {sampleMode === "pooled" && (
               <Field className="max-w-64">
-                <FieldLabel htmlFor="pooledLabel">
+                <FieldLabel htmlFor="pooledLabel" optional>
                   {t("parasiteChecks.sampleLabel")}
                 </FieldLabel>
                 <Input
                   id="pooledLabel"
                   value={pooledLabel}
-                  onChange={(event) => setPooledLabel(event.target.value)}
+                  onChange={(event) => {
+                    markChanged();
+                    setPooledLabel(event.target.value);
+                  }}
                 />
               </Field>
             )}
@@ -484,7 +517,10 @@ export function ParasiteCheckForm({
               </p>
               <ParasiteResultsEditor
                 results={pooledResults}
-                onChange={setPooledResults}
+                onChange={(rows) => {
+                  markChanged();
+                  setPooledResults(rows);
+                }}
               />
             </div>
           ) : (
@@ -497,12 +533,13 @@ export function ParasiteCheckForm({
                   </p>
                   <ParasiteResultsEditor
                     results={animalResultRows(animalId)}
-                    onChange={(rows) =>
+                    onChange={(rows) => {
+                      markChanged();
                       setIndividualResults((current) => ({
                         ...current,
                         [animalId]: rows,
-                      }))
-                    }
+                      }));
+                    }}
                   />
                 </div>
               ))}
@@ -513,14 +550,17 @@ export function ParasiteCheckForm({
 
       <FieldGroup>
         <Field className="max-w-lg">
-          <FieldLabel htmlFor="treatmentId">
-            {t("parasiteChecks.treatmentOptional")}
+          <FieldLabel htmlFor="treatmentId" optional>
+            {t("parasiteChecks.treatment")}
           </FieldLabel>
           <select
             id="treatmentId"
             className={selectClass}
             value={treatmentId}
-            onChange={(event) => setTreatmentId(event.target.value)}
+            onChange={(event) => {
+              markChanged();
+              setTreatmentId(event.target.value);
+            }}
           >
             <option value="">-</option>
             {sortedTreatments.map((treatment) => (
@@ -531,12 +571,15 @@ export function ParasiteCheckForm({
           </select>
         </Field>
         <Field className="max-w-lg">
-          <FieldLabel htmlFor="notes">{t("parasiteChecks.notes")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("parasiteChecks.notes")}</FieldLabel>
           <Textarea
             id="notes"
             rows={3}
             value={notes}
-            onChange={(event) => setNotes(event.target.value)}
+            onChange={(event) => {
+              markChanged();
+              setNotes(event.target.value);
+            }}
           />
         </Field>
       </FieldGroup>
@@ -548,9 +591,10 @@ export function ParasiteCheckForm({
             <Checkbox
               id="followUp"
               checked={followUpEnabled}
-              onCheckedChange={(checked) =>
-                setFollowUpEnabled(checked === true)
-              }
+              onCheckedChange={(checked) => {
+                markChanged();
+                setFollowUpEnabled(checked === true);
+              }}
             />
             <Label htmlFor="followUp">
               {t("parasiteChecks.createFollowUpTask")}
@@ -563,6 +607,7 @@ export function ParasiteCheckForm({
               min={date}
               value={followUpDate}
               onChange={(event) => {
+                markChanged();
                 setFollowUpDateTouched(true);
                 setFollowUpDate(event.target.value);
               }}
@@ -584,6 +629,7 @@ export function ParasiteCheckForm({
           {t("common.save")}
         </Button>
       </div>
+      <DiscardChangesPrompt when={hasUserChanges} isSubmitting={isSubmitting} />
     </form>
   );
 }

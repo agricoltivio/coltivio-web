@@ -17,6 +17,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
+import { UsageCombobox } from "@/components/UsageCombobox";
 
 export const Route = createFileRoute("/_authed/field-calendar/crops_/$cropId_/edit")({
   loader: ({ params, context: { queryClient } }) => {
@@ -34,6 +36,8 @@ type CropFormData = {
   variety: string;
   waitingTimeInYears: string;
   familyId: string;
+  // "" = no usage code
+  usage: string;
   additionalNotes: string;
 };
 
@@ -46,13 +50,14 @@ function EditCropPage() {
   const crop = useQuery(cropQueryOptions(cropId)).data!;
   const familiesQuery = useQuery(cropFamiliesQueryOptions());
 
-  const { register, handleSubmit, setValue, watch } = useForm<CropFormData>({
+  const { register, handleSubmit, setValue, watch, formState: { isDirty } } = useForm<CropFormData>({
     defaultValues: {
       name: crop.name,
       category: crop.category,
       variety: crop.variety ?? "",
       waitingTimeInYears: crop.waitingTimeInYears?.toString() ?? "",
       familyId: crop.familyId ?? "",
+      usage: crop.usage != null ? String(crop.usage) : "",
       additionalNotes: crop.additionalNotes ?? "",
     },
   });
@@ -68,7 +73,7 @@ function EditCropPage() {
           waitingTimeInYears: data.waitingTimeInYears ? Number(data.waitingTimeInYears) : null,
           familyId: data.familyId || null,
           additionalNotes: data.additionalNotes || undefined,
-          usageCodes: [],
+          usage: data.usage ? Number(data.usage) : null,
         },
       });
       if (response.error) {
@@ -93,15 +98,15 @@ function EditCropPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("crops.name")} *</Label>
+          <Label htmlFor="name">{t("crops.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("crops.category")} *</Label>
+          <Label>{t("crops.category")}</Label>
           <Select
             value={watch("category")}
-            onValueChange={(val) => setValue("category", val as CropCategory)}
+            onValueChange={(val) => setValue("category", val as CropCategory, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue />
@@ -117,15 +122,15 @@ function EditCropPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="variety">{t("crops.variety")}</Label>
+          <Label htmlFor="variety" optional>{t("crops.variety")}</Label>
           <Input id="variety" {...register("variety")} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("crops.family")}</Label>
+          <Label optional>{t("crops.family")}</Label>
           <Select
             value={watch("familyId") || "__none__"}
-            onValueChange={(val) => setValue("familyId", val === "__none__" ? "" : val)}
+            onValueChange={(val) => setValue("familyId", val === "__none__" ? "" : val, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue placeholder={t("common.noSelection")} />
@@ -141,13 +146,20 @@ function EditCropPage() {
           </Select>
         </div>
 
+        <UsageCombobox
+          value={watch("usage")}
+          onChange={(value) => setValue("usage", value, { shouldDirty: true })}
+          label={t("crops.usage")}
+          hint={t("crops.usageHint")}
+        />
+
         <div className="space-y-1">
-          <Label htmlFor="waitingTimeInYears">{t("crops.waitingTimeInYears")}</Label>
+          <Label htmlFor="waitingTimeInYears" optional>{t("crops.waitingTimeInYears")}</Label>
           <Input id="waitingTimeInYears" type="number" min="0" {...register("waitingTimeInYears")} />
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="additionalNotes">{t("crops.additionalNotes")}</Label>
+          <Label htmlFor="additionalNotes" optional>{t("crops.additionalNotes")}</Label>
           <Textarea id="additionalNotes" {...register("additionalNotes")} />
         </div>
 
@@ -164,6 +176,7 @@ function EditCropPage() {
           </Button>
         </div>
       </form>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
   );
 }

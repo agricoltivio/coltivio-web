@@ -8,6 +8,7 @@ import {
 import type { User, Session } from "@supabase/supabase-js";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
+import { clearDirectPaymentsSession } from "@/lib/direct-payments/session-store";
 
 export interface SupabaseAuthState {
   user: User | null;
@@ -15,7 +16,11 @@ export interface SupabaseAuthState {
   loading: boolean;
   isAuthenticated: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
-  signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
+  signUp: (
+    email: string,
+    password: string,
+    fullName: string,
+  ) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
   updatePassword: (password: string) => Promise<{ error: Error | null }>;
@@ -43,7 +48,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, newSession) => {
-      if (event === "SIGNED_OUT") queryClient.clear();
+      if (event === "SIGNED_OUT") {
+        queryClient.clear();
+        // imported direct payment documents are kept in memory until logout
+        clearDirectPaymentsSession();
+      }
       setSession(newSession);
       setUser(newSession?.user ?? null);
       setIsAuthenticated(!!newSession?.user);

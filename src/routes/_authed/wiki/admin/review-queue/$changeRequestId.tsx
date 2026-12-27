@@ -13,6 +13,7 @@ import {
   imagePlugin,
 } from "@mdxeditor/editor";
 import { MarkdownEditor } from "@/components/MarkdownEditor";
+import { WikiAttachments } from "@/components/wiki/WikiAttachments";
 import "@mdxeditor/editor/style.css";
 import { changeRequestByIdQueryOptions, changeRequestNotesQueryOptions } from "@/api/wiki.queries";
 import { apiClient } from "@/api/client";
@@ -178,6 +179,13 @@ function ReviewDetail() {
           );
         })}
       </Tabs>
+
+      {/* A new entry's attachments are published with it when approved, so they're part of the review */}
+      {isNewEntry && cr.entry && cr.entry.attachments.length > 0 && (
+        <div className="mb-8">
+          <WikiAttachments attachments={cr.entry.attachments} />
+        </div>
+      )}
 
       {/* Comments thread — visible and addable regardless of CR status */}
       <div className="mb-8 max-w-lg">

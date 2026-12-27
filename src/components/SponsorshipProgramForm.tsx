@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export interface SponsorshipProgramFormData {
   name: string;
@@ -25,7 +26,7 @@ export function SponsorshipProgramForm({
 }: SponsorshipProgramFormProps) {
   const { t } = useTranslation();
 
-  const { register, handleSubmit } = useForm<SponsorshipProgramFormData>({
+  const { register, handleSubmit, formState: { isDirty } } = useForm<SponsorshipProgramFormData>({
     defaultValues: sponsorshipProgram
       ? {
           name: sponsorshipProgram.name,
@@ -45,7 +46,7 @@ export function SponsorshipProgramForm({
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="name">
-            {t("sponsorshipPrograms.name")} *
+            {t("sponsorshipPrograms.name")}
           </FieldLabel>
           <Input
             id="name"
@@ -59,7 +60,7 @@ export function SponsorshipProgramForm({
       <FieldGroup className="mt-7">
         <Field className="max-w-40">
           <FieldLabel htmlFor="yearlyCost">
-            {t("sponsorshipPrograms.yearlyCost")} *
+            {t("sponsorshipPrograms.yearlyCost")}
           </FieldLabel>
           <Input
             id="yearlyCost"
@@ -73,7 +74,7 @@ export function SponsorshipProgramForm({
       {/* Row 3: description */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="description">
+          <FieldLabel htmlFor="description" optional>
             {t("sponsorshipPrograms.description")}
           </FieldLabel>
           <Textarea id="description" rows={3} {...register("description")} />
@@ -86,6 +87,7 @@ export function SponsorshipProgramForm({
           {t("common.save")}
         </Button>
       </div>
+      <DiscardChangesPrompt when={isDirty} />
     </form>
   );
 }

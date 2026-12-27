@@ -315,7 +315,7 @@ function ImportPlots() {
           <div className="max-w-md space-y-6">
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="file">{t("fieldCalendar.plots.import.file")} *</FieldLabel>
+                <FieldLabel htmlFor="file">{t("fieldCalendar.plots.import.file")}</FieldLabel>
                 <Input
                   id="file"
                   type="file"
@@ -706,11 +706,11 @@ function RowEditForm({
     <div className="mt-4 space-y-4">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="import-edit-name">{t("fieldCalendar.plots.import.name")} *</FieldLabel>
+          <FieldLabel htmlFor="import-edit-name">{t("fieldCalendar.plots.import.name")}</FieldLabel>
           <Input id="import-edit-name" value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="import-edit-local-id">{t("fieldCalendar.plots.localId")}</FieldLabel>
+          <FieldLabel htmlFor="import-edit-local-id" optional>{t("fieldCalendar.plots.localId")}</FieldLabel>
           <Input id="import-edit-local-id" value={localId} onChange={(e) => setLocalId(e.target.value)} />
         </Field>
       </FieldGroup>

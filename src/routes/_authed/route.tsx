@@ -128,7 +128,9 @@ function AuthedLayout() {
     location.pathname.startsWith("/membership") ||
     location.pathname.startsWith("/treffpunkt") ||
     location.pathname.startsWith("/account") ||
-    location.pathname.startsWith("/settings");
+    location.pathname.startsWith("/settings") ||
+    // direct payments only read the uploaded files in the browser, no farm needed
+    location.pathname.startsWith("/direct-payments");
 
   // The whole app is free — a membership is only required for the Treffpunkt community
   // (gated in treffpunkt/route.tsx). This layout just shows the expiry / grace nudges below.

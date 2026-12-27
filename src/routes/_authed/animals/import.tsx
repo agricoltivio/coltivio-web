@@ -101,7 +101,8 @@ function ImportAnimals() {
   const navigate = useNavigate();
 
   const [step, setStep] = useState<Step>("upload");
-  const [animalType, setAnimalType] = useState<AnimalType>("goat");
+  // No default: a preselected type got imported by accident when it wasn't changed
+  const [animalType, setAnimalType] = useState<AnimalType | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const skipHeaderRow = true;
   const [previewRows, setPreviewRows] = useState<LocalPreviewRow[]>([]);
@@ -180,6 +181,7 @@ function ImportAnimals() {
           mergeAnimalId: row.mergeAnimalId ?? undefined,
         }));
 
+      if (!animalType) throw new Error(t("animals.importSelectType"));
       const response = await apiClient.POST("/v1/animals/import/commit", {
         body: { type: animalType, rows },
       });
@@ -267,13 +269,15 @@ function ImportAnimals() {
           <div className="max-w-md space-y-6">
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="animalType">{t("animals.type")} *</FieldLabel>
+              <FieldLabel htmlFor="animalType">{t("animals.type")}</FieldLabel>
               <Select
-                value={animalType}
-                onValueChange={(value) => setAnimalType(value as AnimalType)}
+                value={animalType ?? ""}
+                onValueChange={(value) =>
+                  setAnimalType(ANIMAL_TYPES.find((type) => type === value) ?? null)
+                }
               >
                 <SelectTrigger id="animalType">
-                  <SelectValue />
+                  <SelectValue placeholder={t("animals.importSelectType")} />
                 </SelectTrigger>
                 <SelectContent>
                   {ANIMAL_TYPES.map((type) => (
@@ -288,7 +292,7 @@ function ImportAnimals() {
 
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="file">{t("animals.importFile")} *</FieldLabel>
+              <FieldLabel htmlFor="file">{t("animals.importFile")}</FieldLabel>
               <Input
                 ref={fileInputRef}
                 id="file"
@@ -312,7 +316,7 @@ function ImportAnimals() {
             </Button>
             <Button
               onClick={() => previewMutation.mutate()}
-              disabled={!selectedFile || previewMutation.isPending}
+              disabled={!animalType || !selectedFile || previewMutation.isPending}
             >
               {previewMutation.isPending ? t("common.loading") : t("animals.importPreview")}
             </Button>
@@ -415,6 +419,29 @@ function ImportAnimals() {
     <PageContent title={t("animals.importPreviewTitle")} showBackButton>
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">{t("animals.importPreviewDesc")}</p>
+
+        {/* The chosen type, changeable right here: the preview doesn't depend on it, so the
+            row edits, removals and merges are kept */}
+        <div className="flex items-center gap-2 text-sm">
+          <label htmlFor="previewAnimalType">{t("animals.importAs")}</label>
+          <Select
+            value={animalType ?? ""}
+            onValueChange={(value) =>
+              setAnimalType(ANIMAL_TYPES.find((type) => type === value) ?? null)
+            }
+          >
+            <SelectTrigger id="previewAnimalType" className="w-48">
+              <SelectValue placeholder={t("animals.importSelectType")} />
+            </SelectTrigger>
+            <SelectContent>
+              {ANIMAL_TYPES.map((type) => (
+                <SelectItem key={type} value={type}>
+                  {t(`animals.types.${type}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
         {hasBlockingErrors && (
           <div className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-md p-3">
@@ -528,6 +555,8 @@ function ImportAnimals() {
               setStep("upload");
               setPreviewRows([]);
               previewMutation.reset();
+              // The file input comes back empty, so the file has to be picked again
+              setSelectedFile(null);
             }}
           >
             {t("animals.importBack")}
@@ -697,7 +726,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-earTag">{t("animals.earTag")}</FieldLabel>
+          <FieldLabel htmlFor="edit-earTag" optional>{t("animals.earTag")}</FieldLabel>
           {/* Read-only: ear tag conflicts are resolved by the server on upload, an edited number would not be re-checked. */}
           <Input id="edit-earTag" value={row.editedEarTagNumber ?? ""} disabled />
         </Field>
@@ -705,7 +734,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-name">{t("animals.name")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-name">{t("animals.name")}</FieldLabel>
           <Input
             id="edit-name"
             value={name}
@@ -716,7 +745,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-sex">{t("animals.sex")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-sex">{t("animals.sex")}</FieldLabel>
           <Select value={sex} onValueChange={(v) => setSex(v as "male" | "female")}>
             <SelectTrigger id="edit-sex">
               <SelectValue placeholder="–" />
@@ -734,7 +763,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-dob">{t("animals.dateOfBirth")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-dob">{t("animals.dateOfBirth")}</FieldLabel>
           <Input
             id="edit-dob"
             type="date"
@@ -746,7 +775,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-usage">{t("animals.usage")} *</FieldLabel>
+          <FieldLabel htmlFor="edit-usage">{t("animals.usage")}</FieldLabel>
           <Select value={usage} onValueChange={(v) => setUsage(v as "milk" | "other")}>
             <SelectTrigger id="edit-usage">
               <SelectValue placeholder="–" />
@@ -761,7 +790,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-dateOfDeath">{t("animals.dateOfDeath")}</FieldLabel>
+          <FieldLabel htmlFor="edit-dateOfDeath" optional>{t("animals.dateOfDeath")}</FieldLabel>
           <Input
             id="edit-dateOfDeath"
             type="date"
@@ -773,7 +802,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-deathReason">{t("animals.deathReason")}</FieldLabel>
+          <FieldLabel htmlFor="edit-deathReason" optional>{t("animals.deathReason")}</FieldLabel>
           <Select value={deathReason} onValueChange={(v) => setDeathReason(v as "died" | "slaughtered")}>
             <SelectTrigger id="edit-deathReason">
               <SelectValue />
@@ -788,7 +817,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-motherEarTag">{t("animals.motherEarTagNumber")}</FieldLabel>
+          <FieldLabel htmlFor="edit-motherEarTag" optional>{t("animals.motherEarTagNumber")}</FieldLabel>
           <Input
             id="edit-motherEarTag"
             value={motherEarTagNumber}
@@ -799,7 +828,7 @@ function RowEditForm({
 
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="edit-fatherEarTag">{t("animals.fatherEarTagNumber")}</FieldLabel>
+          <FieldLabel htmlFor="edit-fatherEarTag" optional>{t("animals.fatherEarTagNumber")}</FieldLabel>
           <Input
             id="edit-fatherEarTag"
             value={fatherEarTagNumber}

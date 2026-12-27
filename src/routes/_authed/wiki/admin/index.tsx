@@ -17,6 +17,9 @@ function WikiAdmin() {
         <Button variant="outline" onClick={() => navigate({ to: "/wiki/admin/review-queue" })}>
           {t("wiki.reviewQueue")}
         </Button>
+        <Button variant="outline" onClick={() => navigate({ to: "/wiki/admin/attachments" })}>
+          {t("wiki.pendingAttachments")}
+        </Button>
         <Button variant="outline" onClick={() => navigate({ to: "/wiki/admin/categories" })}>
           {t("wiki.categories")}
         </Button>

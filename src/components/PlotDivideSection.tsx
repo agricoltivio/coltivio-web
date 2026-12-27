@@ -1,13 +1,10 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import type { Plot } from "@/api/types";
-import { cn } from "@/lib/utils";
+import { cn, round2 } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 
-function round2(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
-}
 
 /** Sum of the current per-plot amounts (parsed), rounded to 2 decimals. */
 export function sumDivided(unitsByPlot: Record<string, string>, plotIds: string[]): number {
@@ -43,7 +40,8 @@ export function PlotDivideSection({
 
   // Work with a 2-decimal total so the rounded per-plot split adds back up exactly.
   const total = round2(totalUnits);
-  const plotKey = plots.map((p) => p.id).join(",");
+  // sizes are part of the key: a redrawn area of the same plot needs a new split
+  const plotKey = plots.map((p) => `${p.id}:${p.size}`).join(",");
 
   // Auto-split by area whenever the switch is on and the inputs change.
   useEffect(() => {

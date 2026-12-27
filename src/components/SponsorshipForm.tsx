@@ -24,6 +24,7 @@ import {
   ComboboxItem,
   ComboboxEmpty,
 } from "@/components/ui/combobox";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export interface SponsorshipFormData {
   contactId: string;
@@ -59,7 +60,7 @@ export function SponsorshipForm({
 }: SponsorshipFormProps) {
   const { t } = useTranslation();
 
-  const { register, handleSubmit, control } = useForm<SponsorshipFormData>({
+  const { register, handleSubmit, control, formState: { isDirty } } = useForm<SponsorshipFormData>({
     defaultValues: sponsorship
       ? {
           contactId: sponsorship.contactId,
@@ -89,7 +90,7 @@ export function SponsorshipForm({
       <FieldGroup className="flex-row">
         <Field>
           <FieldLabel htmlFor="contactId">
-            {t("sponsorships.contact")} *
+            {t("sponsorships.contact")}
           </FieldLabel>
           <Controller
             name="contactId"
@@ -123,7 +124,7 @@ export function SponsorshipForm({
         </Field>
         <Field>
           <FieldLabel htmlFor="animalId">
-            {t("sponsorships.animal")} *
+            {t("sponsorships.animal")}
           </FieldLabel>
           <Controller
             name="animalId"
@@ -161,7 +162,7 @@ export function SponsorshipForm({
       <FieldGroup className="mt-7">
         <Field>
           <FieldLabel htmlFor="sponsorshipProgramId">
-            {t("sponsorships.type")} *
+            {t("sponsorships.type")}
           </FieldLabel>
           <Controller
             name="sponsorshipProgramId"
@@ -197,7 +198,7 @@ export function SponsorshipForm({
       <FieldGroup className="flex-row mt-7">
         <Field>
           <FieldLabel htmlFor="startDate">
-            {t("sponsorships.startDate")} *
+            {t("sponsorships.startDate")}
           </FieldLabel>
           <Input
             id="startDate"
@@ -206,7 +207,7 @@ export function SponsorshipForm({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="endDate">{t("sponsorships.endDate")}</FieldLabel>
+          <FieldLabel htmlFor="endDate" optional>{t("sponsorships.endDate")}</FieldLabel>
           <Input id="endDate" type="date" {...register("endDate")} />
         </Field>
       </FieldGroup>
@@ -214,7 +215,7 @@ export function SponsorshipForm({
       {/* Row 4: preferredCommunication */}
       <FieldGroup className="mt-7">
         <Field className="max-w-48">
-          <FieldLabel htmlFor="preferredCommunication">
+          <FieldLabel htmlFor="preferredCommunication" optional>
             {t("sponsorships.preferredCommunication")}
           </FieldLabel>
           <Controller
@@ -244,7 +245,7 @@ export function SponsorshipForm({
       {/* Row 5: notes */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="notes">{t("sponsorships.notes")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("sponsorships.notes")}</FieldLabel>
           <Textarea id="notes" rows={3} {...register("notes")} />
         </Field>
       </FieldGroup>
@@ -255,6 +256,7 @@ export function SponsorshipForm({
           {t("common.save")}
         </Button>
       </div>
+      <DiscardChangesPrompt when={isDirty} />
     </form>
   );
 }

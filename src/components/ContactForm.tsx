@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export interface ContactFormData {
   firstName: string;
@@ -45,7 +46,7 @@ export function ContactForm({
   const { t } = useTranslation();
   const [labelInput, setLabelInput] = useState("");
 
-  const { register, handleSubmit, control, watch, setValue } =
+  const { register, handleSubmit, control, watch, setValue, formState: { isDirty } } =
     useForm<ContactFormData>({
       defaultValues: contact
         ? {
@@ -77,7 +78,7 @@ export function ContactForm({
   function addLabel() {
     const trimmed = labelInput.trim();
     if (trimmed && !labels.includes(trimmed)) {
-      setValue("labels", [...labels, trimmed]);
+      setValue("labels", [...labels, trimmed], { shouldDirty: true });
       setLabelInput("");
     }
   }
@@ -86,6 +87,7 @@ export function ContactForm({
     setValue(
       "labels",
       labels.filter((l) => l !== labelToRemove),
+      { shouldDirty: true },
     );
   }
 
@@ -102,7 +104,7 @@ export function ContactForm({
       <FieldGroup className="flex-row">
         <Field>
           <FieldLabel htmlFor="firstName">
-            {t("contacts.firstName")} *
+            {t("contacts.firstName")}
           </FieldLabel>
           <Input
             id="firstName"
@@ -111,7 +113,7 @@ export function ContactForm({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="lastName">{t("contacts.lastName")} *</FieldLabel>
+          <FieldLabel htmlFor="lastName">{t("contacts.lastName")}</FieldLabel>
           <Input
             id="lastName"
             type="text"
@@ -123,7 +125,7 @@ export function ContactForm({
       {/* Row 2: street */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="street">{t("contacts.street")}</FieldLabel>
+          <FieldLabel htmlFor="street" optional>{t("contacts.street")}</FieldLabel>
           <Input id="street" type="text" {...register("street")} />
         </Field>
       </FieldGroup>
@@ -131,11 +133,11 @@ export function ContactForm({
       {/* Row 3: zip, city */}
       <FieldGroup className="flex-row mt-7">
         <Field className="max-w-24">
-          <FieldLabel htmlFor="zip">{t("contacts.zip")}</FieldLabel>
+          <FieldLabel htmlFor="zip" optional>{t("contacts.zip")}</FieldLabel>
           <Input id="zip" type="text" {...register("zip")} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="city">{t("contacts.city")}</FieldLabel>
+          <FieldLabel htmlFor="city" optional>{t("contacts.city")}</FieldLabel>
           <Input id="city" type="text" {...register("city")} />
         </Field>
       </FieldGroup>
@@ -143,11 +145,11 @@ export function ContactForm({
       {/* Row 4: phone, email */}
       <FieldGroup className="flex-row mt-7">
         <Field>
-          <FieldLabel htmlFor="phone">{t("contacts.phone")}</FieldLabel>
+          <FieldLabel htmlFor="phone" optional>{t("contacts.phone")}</FieldLabel>
           <Input id="phone" type="tel" {...register("phone")} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="email">{t("contacts.email")}</FieldLabel>
+          <FieldLabel htmlFor="email" optional>{t("contacts.email")}</FieldLabel>
           <Input id="email" type="email" {...register("email")} />
         </Field>
       </FieldGroup>
@@ -155,7 +157,7 @@ export function ContactForm({
       {/* Row 5: preferredCommunication */}
       <FieldGroup className="mt-7">
         <Field className="max-w-48">
-          <FieldLabel htmlFor="preferredCommunication">
+          <FieldLabel htmlFor="preferredCommunication" optional>
             {t("contacts.preferredCommunication")}
           </FieldLabel>
           <Controller
@@ -185,7 +187,7 @@ export function ContactForm({
       {/* Row 6: labels */}
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="labelInput">{t("contacts.labels")}</FieldLabel>
+          <FieldLabel htmlFor="labelInput" optional>{t("contacts.labels")}</FieldLabel>
           <div className="flex gap-2">
             <Input
               id="labelInput"
@@ -224,6 +226,7 @@ export function ContactForm({
           {t("common.save")}
         </Button>
       </div>
+      <DiscardChangesPrompt when={isDirty} />
     </form>
   );
 }

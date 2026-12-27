@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { formatFertilizerUnit } from "@/api/types";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -7,6 +8,12 @@ import { apiClient } from "@/api/client";
 import { fertilizerApplicationQueryOptions } from "@/api/fertilizerApplications.queries";
 import { fertilizersQueryOptions } from "@/api/fertilizers.queries";
 import type { FertilizerApplication } from "@/api/types";
+import {
+  FERTILIZER_METHODS,
+  type FertilizerMethod,
+  fertilizerMethodsFor,
+  methodFitsFertilizer,
+} from "@/lib/fertilizerMethods";
 import { useFeatureAccess } from "@/lib/useFeatureAccess";
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
@@ -31,9 +38,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 type FertilizerApplicationUnit = FertilizerApplication["unit"];
-type FertilizerMethod = NonNullable<FertilizerApplication["method"]>;
 
 const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "load",
@@ -42,8 +49,6 @@ const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "amount_per_hectare",
   "other",
 ];
-
-const FERTILIZER_METHODS: FertilizerMethod[] = ["spray", "spread", "other"];
 
 export const Route = createFileRoute(
   "/_authed/field-calendar/fertilizer-applications_/$fertilizerApplicationId",
@@ -76,7 +81,7 @@ function FertilizerApplicationDetail() {
   const fertilizersQuery = useQuery(fertilizersQueryOptions());
   const fertilizers = fertilizersQuery.data?.result ?? [];
 
-  const { register, handleSubmit, setValue, watch, reset } = useForm<FormData>({
+  const { register, handleSubmit, setValue, watch, reset, formState: { isDirty } } = useForm<FormData>({
     defaultValues: {
       date: "",
       fertilizerId: "",
@@ -173,7 +178,7 @@ function FertilizerApplicationDetail() {
   const selectedFertilizer = fertilizers.find(
     (fertilizer) => fertilizer.id === watchedFertilizerId,
   );
-  const fertilizerUnit = selectedFertilizer?.unit ?? app.fertilizer.unit;
+  const fertilizerUnit = formatFertilizerUnit(selectedFertilizer?.unit ?? app.fertilizer.unit);
   const amountPerUnitLabel =
     watchedUnit === "total_amount"
       ? `${t("fieldCalendar.fertilizerApplications.units.total_amount")} (${fertilizerUnit})`
@@ -237,7 +242,12 @@ function FertilizerApplicationDetail() {
             <Select
               value={watchedFertilizerId}
               onValueChange={(v) => {
-                if (v) setValue("fertilizerId", v);
+                if (!v) return;
+                setValue("fertilizerId", v, { shouldDirty: true });
+                const type = fertilizers.find((f) => f.id === v)?.type;
+                if (watchedMethod && !methodFitsFertilizer(type, watchedMethod)) {
+                  setValue("method", "", { shouldDirty: true });
+                }
               }}
               disabled={!canWrite}
             >
@@ -277,7 +287,7 @@ function FertilizerApplicationDetail() {
                   const unit = FERTILIZER_APPLICATION_UNITS.find(
                     (applicationUnit) => applicationUnit === v,
                   );
-                  if (unit) setValue("unit", unit);
+                  if (unit) setValue("unit", unit, { shouldDirty: true });
                 }}
                 disabled={!canWrite}
               >
@@ -318,7 +328,7 @@ function FertilizerApplicationDetail() {
               onValueChange={(v) => {
                 // Radix fires onValueChange("") spuriously, ignore unknown values
                 const method = FERTILIZER_METHODS.find((fertilizerMethod) => fertilizerMethod === v);
-                if (method) setValue("method", method);
+                if (method) setValue("method", method, { shouldDirty: true });
               }}
               disabled={!canWrite}
             >
@@ -328,7 +338,10 @@ function FertilizerApplicationDetail() {
                 />
               </SelectTrigger>
               <SelectContent>
-                {FERTILIZER_METHODS.map((method) => (
+                {fertilizerMethodsFor(
+                  selectedFertilizer?.type ?? app.fertilizer.type,
+                  watchedMethod,
+                ).map((method) => (
                   <SelectItem key={method} value={method}>
                     {t(`fieldCalendar.fertilizerApplications.methods.${method}`)}
                   </SelectItem>
@@ -338,7 +351,7 @@ function FertilizerApplicationDetail() {
           </div>
 
           <div className="space-y-1">
-            <Label>{t("fieldCalendar.tillages.notes")}</Label>
+            <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
             <Textarea {...register("additionalNotes")} rows={3} />
           </div>
         </fieldset>
@@ -358,6 +371,7 @@ function FertilizerApplicationDetail() {
           </div>
         )}
       </form>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
   );
 }

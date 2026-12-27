@@ -2,7 +2,7 @@
   "name": "coltivio-web",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.28.7",
+  "packageManager": "pnpm@11.29.1",
   "license": "AGPL-3.0-only",
   "author": "Coltivio",
   "scripts": {
@@ -64,6 +64,7 @@
     "echarts": "^6.0.0",
     "echarts-for-react": "^3.0.6",
     "embla-carousel-react": "^8.6.0",
+    "fflate": "^0.8.4",
     "fuse.js": "^7.1.0",
     "heic2any": "^0.0.4",
     "i18next": "^25.8.0",
@@ -74,6 +75,7 @@
     "next-themes": "^0.4.6",
     "openapi-fetch": "^0.15.0",
     "openapi-typescript": "^7.10.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.2.0",
     "react-day-picker": "^9.13.0",
     "react-dom": "^19.2.0",
@@ -105,6 +107,6 @@
     "wrangler": "^4.67.0"
   },
   "engines": {
-    "node": ">=22.22"
+    "node": ">=22.19.0 <23.0.0"
   }
 }

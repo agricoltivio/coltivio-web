@@ -1,6 +1,15 @@
 {
   "common": {
+    "optional": "facultatif",
+    "discard": "Abandonner",
+    "discardChangesTitle": "Abandonner les modifications ?",
+    "discardChangesMessage": "Tes modifications ne sont pas encore enregistrées et seront perdues.",
+    "deleteConfirmTitle": "Vraiment supprimer ?",
+    "deleteConfirmMessage": "Cette action est irréversible.",
+    "viewAll": "Voir tout",
     "loading": "Chargement...",
+    "uploadImage": "Télécharger une image",
+    "imageUploadFailed": "L'image n'a pas pu être téléchargée.",
     "error": "Erreur",
     "save": "Enregistrer",
     "cancel": "Annuler",
@@ -45,7 +54,10 @@
     "title": "Titre",
     "date": "Date",
     "done": "Terminé",
-    "wizardStepOf": "Étape {{current}} sur {{total}}"
+    "wizardStepOf": "Étape {{current}} sur {{total}}",
+    "saveFailed": "Ça n'a pas fonctionné. Réessaie.",
+    "required": "Obligatoire",
+    "registrationNumber": "Numéro d'homologation"
   },
   "nav": {
     "groups": {
@@ -71,7 +83,7 @@
       "health": "Santé"
     },
     "animalsExport": "Export",
-    "tvdImport": "Import TVD",
+    "tvdImport": "Import BDTA",
     "dashboard": "Tableau de bord",
     "animals": "Animaux",
     "earTags": "Boucles auriculaires",
@@ -102,14 +114,18 @@
     "wiki": "Wiki",
     "wikiMyEntries": "Mes entrées",
     "wikiMySubmissions": "Mes soumissions",
-    "wikiAdmin": "Wiki Admin",
+    "wikiAdmin": "Wiki admin",
     "tasks": "Tâches",
-    "farmJournal": "Journal de l'exploitation",
     "membership": "Abonnement",
     "treffpunkt": "Communauté",
     "myFarm": "Ma ferme",
     "invoiceSettings": "Paramètres de facturation",
-    "users": "Utilisateurs"
+    "users": "Utilisateurs",
+    "sowings": "Semis",
+    "seeds": "Semences",
+    "journal": "Carnet",
+    "directPayments": "Paiements directs",
+    "beta": "Beta"
   },
   "animals": {
     "title": "Animaux",
@@ -117,12 +133,12 @@
       "title": "Exporter les données animales",
       "description": "Télécharger le journal des traitements et des sorties au format Excel."
     },
-    "importOnboardingBody": "L'import nécessite un fichier Excel de la TVD. Procédez comme suit :",
-    "importOnboardingStepSelectType": "Sélectionnez l'espèce animale souhaitée",
-    "importOnboardingStepExport": "Exportez le cheptel via «Exporter les données» sous le tableau",
-    "importOnboardingPedigree": "Si vous souhaitez ajouter l'ascendance de vos animaux, importez en plus la liste de la vue «ascendance».",
-    "importOnboardingSync": "Vous pouvez importer les listes de la TVD autant de fois que vous le souhaitez pour mettre à jour vos animaux dans l'app.",
-    "importOnboardingSyncMergeHint": "Les animaux sont mis à jour sur la base de la marque auriculaire. Confirmez-le à chaque fois dans l'aperçu en fusionnant les animaux.",
+    "importOnboardingBody": "L'import nécessite un fichier Excel de la BDTA. Procède comme suit :",
+    "importOnboardingStepSelectType": "Sélectionne l'espèce animale souhaitée",
+    "importOnboardingStepExport": "Exporte le cheptel via « Exporter les données » sous le tableau",
+    "importOnboardingPedigree": "Si tu veux ajouter l'ascendance de tes animaux, importe en plus la liste de la vue « ascendance ».",
+    "importOnboardingSync": "Tu peux importer les listes de la BDTA autant de fois que tu veux pour mettre à jour tes animaux dans l'app.",
+    "importOnboardingSyncMergeHint": "Les animaux sont mis à jour sur la base de la marque auriculaire. Confirme-le à chaque fois dans l'aperçu en fusionnant les animaux.",
     "importOnboardingLearnMore": "En savoir plus",
     "createAnimal": "Créer un animal",
     "editAnimal": "Modifier l'animal",
@@ -136,6 +152,10 @@
     "mother": "Mère",
     "motherEarTagNumber": "N° boucle mère",
     "father": "Père",
+    "externalAnimal": "Animal externe",
+    "externalAnimalInfo": "Les animaux externes servent surtout à l'arbre généalogique, p. ex. un taureau reproducteur ou la mère d'un animal acheté. Ils n'apparaissent pas dans les traitements, les troupeaux et les autres sélections d'animaux et ne font pas partie du cheptel.",
+    "showExternalAnimals": "Afficher les animaux externes",
+    "originFarm": "Exploitation d'origine",
     "fatherEarTagNumber": "N° boucle père",
     "children": "Descendants",
     "showDeceased": "Afficher les décédés",
@@ -150,6 +170,12 @@
     "noMother": "Inconnue",
     "noFather": "Inconnu",
     "noChildren": "Pas de descendants",
+    "color": "Couleur",
+    "notes": "Notes",
+    "addOffspring": "Ajouter une descendance",
+    "selectOffspring": "Sélectionner la descendance",
+    "createNewOffspring": "Créer un nouvel animal",
+    "removeOffspring": "Retirer de la descendance",
     "selectTypeToView": "Sélectionner un type d'animal pour voir l'arbre généalogique",
     "noAnimalsOfType": "Aucun animal de ce type trouvé",
     "hideDeadAnimals": "Masquer les décédés",
@@ -159,7 +185,7 @@
     "grandparents": "Grands-parents",
     "parents": "Parents",
     "deceased": "Décédé",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cet animal ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cet animal ?",
     "types": {
       "goat": "Chèvre",
       "sheep": "Mouton",
@@ -207,7 +233,7 @@
     "showLivingOnly": "Afficher les vivants uniquement",
     "import": "Importer",
     "importTitle": "Importer des animaux",
-    "importDescription": "Chargez un fichier Excel pour importer des animaux. Le fichier doit contenir des colonnes pour le numéro de boucle, le nom, la date de naissance, le sexe, la boucle de la mère et du père.",
+    "importDescription": "Charge un fichier Excel pour importer des animaux. Le fichier doit contenir des colonnes pour le numéro de marque auriculaire, le nom, la date de naissance, le sexe, la marque auriculaire de la mère et celle du père.",
     "importFile": "Fichier Excel",
     "skipHeaderRow": "Ignorer la ligne d'en-tête",
     "importTotal": "Total lignes",
@@ -217,10 +243,12 @@
     "importRow": "Ligne",
     "importReason": "Raison",
     "importPreview": "Aperçu",
+    "importSelectType": "Veuillez choisir l'espèce",
+    "importAs": "Importer comme",
     "importPreviewTitle": "Aperçu de l'importation",
-    "importPreviewDesc": "Vérifiez les animaux avant l'import. Vous pouvez modifier des lignes ou les retirer de l'import.",
-    "importPreviewHasErrors": "Certaines lignes contiennent des erreurs. Modifiez-les ou retirez-les de l'import.",
-    "importPreviewHasConflicts": "Certaines lignes ont des conflits de boucle. Résolvez-les en fusionnant ou en supprimant les lignes concernées.",
+    "importPreviewDesc": "Vérifie les animaux avant l'import. Tu peux modifier des lignes ou les retirer de l'import.",
+    "importPreviewHasErrors": "Certaines lignes contiennent des erreurs. Modifie-les ou retire-les de l'import.",
+    "importPreviewHasConflicts": "Certaines lignes ont des conflits de marque auriculaire. Résous-les en fusionnant ou en supprimant les lignes concernées.",
     "importCommit": "Importer {{count}} animaux",
     "importBack": "Retour",
     "importCreated": "Créés",
@@ -233,29 +261,61 @@
     "importMergeAll": "Tout confirmer",
     "importUpdateCheckbox": "Mettre à jour",
     "importEarTagAssignedWarning": "Cette marque auriculaire est déjà assignée à un autre animal.",
-    "importConflictsFound": "{{count}} animal(aux) existe(nt) déjà. Confirmez lesquels doivent être mis à jour.",
+    "importConflictsFound": "{{count}} animal(aux) existe(nt) déjà. Confirme lesquels doivent être mis à jour.",
     "importEditRow": "Modifier la ligne",
     "importDeleteRow": "Supprimer la ligne",
     "importResultTitle": "Importation terminée",
     "importNoRows": "Toutes les lignes supprimées.",
-    "importPreviewError": "Impossible de charger l'aperçu. Vérifiez le fichier et réessayez.",
-    "importCommitError": "L'importation a échoué. Veuillez réessayer.",
-    "importStatus": "Statut"
+    "importPreviewError": "Impossible de charger l'aperçu. Vérifie le fichier et réessaie.",
+    "importCommitError": "L'importation a échoué. Réessaie.",
+    "importStatus": "Statut",
+    "removeOffspringConfirm": "{{child}} ne sera plus enregistré comme descendant de {{parent}}. L'animal lui-même est conservé.",
+    "addOffspringFailed": "Les descendants n'ont pas pu être ajoutés."
   },
   "earTags": {
+    "prefix": "Préfixe",
+    "prefixPlaceholder": "p.ex. CH ou CH 120.",
+    "invalidDigits": "Chiffres uniquement, les lettres et caractères vont dans le préfixe",
+    "editEarTag": "Modifier la marque auriculaire",
+    "assignedTo": "Attribuée à {{name}}",
+    "numberTaken": "Ce numéro existe déjà.",
     "title": "Boucles d'oreille",
     "addRange": "Ajouter une plage",
-    "deleteRange": "Supprimer la plage",
+    "deleteRange": "Supprimer une plage",
     "number": "Numéro",
     "status": "Statut",
     "assigned": "Attribuée",
     "available": "Disponible",
-    "prefix": "Préfixe",
-    "fromNumber": "Du numéro",
-    "toNumber": "Au numéro",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette boucle ?",
+    "invalidNumber": "Saisis un numéro, éventuellement précédé de lettres (p. ex. CH001)",
+    "confirmCreateTitle": "Créer des marques auriculaires ?",
+    "confirmCreateMessage": "De {{from}} à {{to}}\nTotal : {{total}} marques auriculaires",
+    "rangeConflictServer": "Certaines de ces marques auriculaires existent déjà. Aucune marque auriculaire n'a été créée.",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette marque auriculaire ?",
     "deleteWarning": "Les boucles attribuées à des animaux seront ignorées.",
-    "skippedAssigned": "{{count}} boucles ont été ignorées car elles sont attribuées à des animaux."
+    "skippedAssigned": "{{count}} boucles ont été ignorées car elles sont attribuées à des animaux.",
+    "firstNumber": "Premier numéro",
+    "amount": "Nombre de marques auriculaires",
+    "rangePreviewTitle": "Seront créées",
+    "rangePreviewRange": "{{from}} – {{to}}",
+    "rangePreviewTotal": "{{total}} marques auriculaires",
+    "rangeConflict": "Ces marques auriculaires existent déjà : {{numbers}}. Modifie le premier numéro ou le nombre.",
+    "rangeConflictMore": "Ces marques auriculaires existent déjà : {{numbers}} et {{remaining}} autres. Modifie le premier numéro ou le nombre.",
+    "rangeTooLarge": "Au maximum {{max}} boucles d'oreille à la fois",
+    "confirmDeleteRangeTitle": "Supprimer les boucles d'oreille ?",
+    "confirmDeleteRangeMessage_one": "{{count}} boucle d'oreille de la plage {{from}} à {{to}} sera supprimée. Les boucles attribuées sont conservées.",
+    "confirmDeleteRangeMessage_other": "{{count}} boucles d'oreille de la plage {{from}} à {{to}} seront supprimées. Les boucles attribuées sont conservées.",
+    "deleteRangeDoneTitle": "Boucles d'oreille supprimées",
+    "deleteRangeDone_one": "{{count}} boucle d'oreille supprimée.",
+    "deleteRangeDone_other": "{{count}} boucles d'oreille supprimées.",
+    "deleteRangeDoneSkipped_one": "{{count}} boucle d'oreille supprimée, {{skipped}} attribuées conservées.",
+    "deleteRangeDoneSkipped_other": "{{count}} boucles d'oreille supprimées, {{skipped}} attribuées conservées.",
+    "deleteRangePreviewCount_one": "{{count}} boucle d'oreille sera supprimée",
+    "deleteRangePreviewCount_other": "{{count}} boucles d'oreille seront supprimées",
+    "deleteRangePreviewNone": "Aucune boucle d'oreille libre dans cette plage",
+    "deleteRangeKept": "Attribuées, conservées : {{numbers}}",
+    "deleteRangeKeptMore": "Attribuées, conservées : {{numbers}} et {{remaining}} autres",
+    "deleteFailed": "La boucle d'oreille n'a pas pu être supprimée.",
+    "deleteAssignedServer": "La marque auriculaire a été attribuée à un animal entre-temps et ne peut pas être supprimée."
   },
   "auth": {
     "signIn": "Se connecter",
@@ -270,10 +330,10 @@
     "noAccount": "Pas encore de compte ?",
     "haveAccount": "Déjà un compte ?",
     "resetPassword": "Réinitialiser le mot de passe",
-    "resetPasswordDescription": "Saisissez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+    "resetPasswordDescription": "Saisis ton adresse e-mail et nous t'enverrons un lien pour réinitialiser ton mot de passe.",
     "sendResetLink": "Envoyer le lien",
     "sending": "Envoi...",
-    "resetLinkSent": "Lien de réinitialisation envoyé ! Vérifiez vos e-mails.",
+    "resetLinkSent": "Lien de réinitialisation envoyé ! Vérifie tes e-mails.",
     "backToLogin": "Retour à la connexion",
     "newPassword": "Nouveau mot de passe",
     "setNewPassword": "Définir un nouveau mot de passe",
@@ -295,6 +355,17 @@
     "privacyPolicy": "Déclaration de protection des données"
   },
   "dashboard": {
+    "animalsByType": "Animaux par espèce",
+    "cropProtection": "Protection des cultures",
+    "cropRotations": "Rotations culturales actives",
+    "fertilizerApplications": "Fertilisation",
+    "fieldworkMap": "Travaux des champs",
+    "harvestByCrop": "Récolte par culture",
+    "mineral": "Minéral",
+    "organic": "Organique",
+    "plotsByCrop": "Champs par culture",
+    "topCropByArea": "Plus grande culture",
+    "topHarvestedCrop": "Plus récoltée",
     "welcome": "Bonjour {{name}}, {{farmName}}",
     "animalsBorn": "Nés",
     "animalsDied": "Décédés",
@@ -338,7 +409,7 @@
     "preferredCommunication": "Communication préférée",
     "labels": "Labels",
     "noLabels": "Pas de labels",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce contact ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce contact ?",
     "payments": "Paiements",
     "sponsorships": "Parrainages",
     "orders": "Commandes",
@@ -359,7 +430,7 @@
     "name": "Nom",
     "description": "Description",
     "yearlyCost": "Coût annuel",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce type de parrainage ?"
+    "deleteConfirm": "Veux-tu vraiment supprimer ce type de parrainage ?"
   },
   "sponsorships": {
     "title": "Parrainages",
@@ -375,11 +446,18 @@
     "preferredCommunication": "Communication préférée",
     "program": "Modèle",
     "year": "an",
-    "paidThisYear": "Payé (cette année)",
+    "paidCurrentPeriod": "Payé (période en cours)",
+    "previousPeriod": "Période précédente",
+    "currentPeriod": "Période en cours",
+    "nextPeriod": "Période suivante",
+    "markPeriodPaid": "Marquer comme payé",
+    "unmarkPeriodPaid": "Retirer le marquage",
+    "markedPaidManually": "marqué manuellement comme payé",
+    "noCurrentPeriod": "Aucune période en cours",
     "active": "Actif",
     "ended": "Terminé",
     "showEnded": "Afficher les terminés",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce parrainage ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce parrainage ?",
     "noSponsorships": "Aucun parrainage"
   },
   "payments": {
@@ -394,7 +472,7 @@
     "currency": "Devise",
     "method": "Mode de paiement",
     "notes": "Notes",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce paiement ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce paiement ?",
     "noPayments": "Aucun paiement",
     "outstanding": "En attente",
     "methods": {
@@ -403,7 +481,10 @@
       "twint": "Twint",
       "card": "Carte",
       "other": "Autre"
-    }
+    },
+    "forPeriod": "Pour la période",
+    "forPeriodStarting": "Pour la période dès le",
+    "period": "Période"
   },
   "products": {
     "title": "Produits",
@@ -417,7 +498,7 @@
     "description": "Description",
     "active": "Actif",
     "inactive": "Inactif",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce produit ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce produit ?",
     "categories": {
       "meat": "Viande",
       "vegetables": "Légumes",
@@ -450,7 +531,7 @@
     "total": "Total",
     "addItem": "Ajouter un article",
     "noItems": "Aucun article",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette commande ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette commande ?",
     "products": "Produits",
     "paid": "Payé",
     "createAsConfirmed": "Créer comme confirmé",
@@ -482,7 +563,7 @@
     "logoUploaded": "Logo téléchargé",
     "uploadLogo": "Télécharger le logo",
     "replaceLogo": "Remplacer le logo",
-    "selectInvoiceMode": "Comment souhaitez-vous télécharger les factures?",
+    "selectInvoiceMode": "Comment veux-tu télécharger les factures ?",
     "invoiceModeSingle": "Tout en un fichier (.docx)",
     "invoiceModeZip": "Un fichier par facture (.zip)",
     "filter": {
@@ -505,19 +586,21 @@
     "reason": "Raison",
     "drug": "Médicament",
     "notes": "Notes",
-    "milkUsableDate": "Lait utilisable à partir du",
-    "meatUsableDate": "Viande utilisable à partir du",
-    "organsUsableDate": "Organes utilisables à partir du",
+    "milkUsableDate": "Lait utilisable dès le",
+    "mixedAnimalTypes": "Un traitement ne peut contenir que des animaux d'une seule espèce.",
+    "drugNotDefinedForType": "Ce médicament n'a pas de dosage ni de délais d'attente pour les {{type}}. Saisis-les manuellement.",
+    "meatUsableDate": "Viande utilisable dès le",
+    "organsUsableDate": "Organes utilisables dès le",
     "waitingDates": "Délais d'attente",
     "isAntibiotic": "Antibiotique",
     "criticalAntibiotic": "Antibiotique critique",
     "antibiogramAvailable": "Antibiogramme disponible",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce traitement ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce traitement ?",
     "noTreatments": "Aucun traitement",
     "exportDialog": {
       "title": "Exporter les traitements",
       "description": "Télécharger le journal de traitements en tant que fichier Excel.",
-      "filterByAnimalType": "Filtrer par type d'animal (optionnel)"
+      "filterByAnimalType": "Filtrer par type d'animal (facultatif)"
     },
     "drugDoseValue": "Dose",
     "drugDoseUnit": "Unité",
@@ -539,13 +622,13 @@
     "doseValue": "Dose",
     "doseUnit": "Unité",
     "dosePerUnit": "Par",
-    "milkWaitingDays": "Jours d'attente lait",
-    "meatWaitingDays": "Jours d'attente viande",
-    "organsWaitingDays": "Jours d'attente organes",
+    "milkWaitingDays": "Délai d'attente lait (jours)",
+    "meatWaitingDays": "Délai d'attente viande (jours)",
+    "organsWaitingDays": "Délai d'attente organes (jours)",
     "isAntibiotic": "Antibiotique",
     "criticalAntibiotic": "Antibiotique critique",
     "receivedFrom": "Obtenu auprès de",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce médicament ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce médicament ?",
     "doseUnits": {
       "tablet": "Comprimé",
       "capsule": "Gélule",
@@ -573,7 +656,7 @@
     "animals": "Animaux",
     "noHerds": "Aucun troupeau défini",
     "noAnimals": "Aucun animal dans ce troupeau",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce troupeau ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce troupeau ?",
     "outdoorSchedules": "Plannings de sortie",
     "addSchedule": "Ajouter un planning",
     "editSchedule": "Modifier le planning",
@@ -581,7 +664,8 @@
     "scheduleType": "Type",
     "scheduleTypes": {
       "pasture": "Pâturage",
-      "exercise_yard": "Cour d'exercice"
+      "exercise_yard": "Cour d'exercice",
+      "stable": "Étable"
     },
     "startDate": "Du",
     "endDate": "Au",
@@ -592,17 +676,29 @@
       "monthly": "Mensuel",
       "yearly": "Annuel"
     },
-    "deleteScheduleConfirm": "Êtes-vous sûr de vouloir supprimer ce planning ?",
+    "deleteScheduleConfirm": "Veux-tu vraiment supprimer ce planning ?",
     "meadow": "Pâture",
     "noMeadow": "Aucune pâture",
     "repeatNone": "Aucune",
     "weekdays": "Jours de la semaine",
     "weekdaysRequired": "Sélectionne au moins un jour de la semaine.",
-    "untilOptional": "Répéter jusqu'au",
     "endBeforeStart": "La date ne peut pas précéder la date de début.",
-    "changesApplyFrom": "Les changements s'appliquent dès le",
+    "changesApplyFrom": "Changements valables dès le",
     "changesSummary": "{{added}} ajoutés, {{removed}} retirés. À partir de quelle date ?",
-    "membershipDateTooEarly": "La date est antérieure à l'entrée d'un animal dans son troupeau actuel. Choisis une date ultérieure."
+    "membershipDateTooEarly": "La date est antérieure à l'entrée d'un animal dans son troupeau actuel. Choisis une date ultérieure.",
+    "overrides": {
+      "title": "Exceptions",
+      "add": "Ajouter une exception",
+      "edit": "Modifier l'exception",
+      "hint": "Jours où le troupeau a fait autre chose que prévu, p. ex. à l'étable à cause d'un orage. Une exception prime sur la sortie ces jours-là.",
+      "overlap": "L'exception chevauche une autre exception de ce troupeau.",
+      "deleteConfirm": "Vraiment supprimer cette exception ?",
+      "single": "Exception"
+    },
+    "errors": {
+      "outdoor_schedule_overlap": "Le planning chevauche un autre planning de ce troupeau."
+    },
+    "until": "Répéter jusqu'au"
   },
   "turnoutJournal": {
     "title": "Journal de pâturage",
@@ -616,13 +712,13 @@
     "endDate": "Au",
     "animalCount": "Nombre d'animaux",
     "noEntries": "Aucune entrée",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette entrée ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette entrée ?",
     "manageGroups": "Gérer les groupes",
     "addGroup": "Ajouter un groupe",
     "editGroup": "Modifier le groupe",
     "groupName": "Nom",
     "groupDescription": "Description",
-    "deleteGroupConfirm": "Êtes-vous sûr de vouloir supprimer ce groupe ?",
+    "deleteGroupConfirm": "Veux-tu vraiment supprimer ce groupe ?",
     "noGroups": "Aucun groupe d'animaux défini",
     "month": "Mois",
     "year": "Année",
@@ -636,7 +732,8 @@
       "description": "Télécharger le journal de sorties en tant que fichier Excel."
     },
     "viewCategories": "Catégories",
-    "viewMeadows": "Pâtures"
+    "viewMeadows": "Pâtures",
+    "viewHerds": "Troupeaux"
   },
   "landing": {
     "nav": {
@@ -645,9 +742,9 @@
     "hero": {
       "headline": "Gestion agricole,\ncréée par des agriculteurs.",
       "sub": "Logiciel open source à but non lucratif pour les petites et moyennes exploitations. Pas d'investisseurs, pas de verrouillage — juste des outils qui fonctionnent vraiment.",
-      "testPhase": "L'app est actuellement en phase de test — essayez-la et partagez vos retours.",
+      "testPhase": "L'app est actuellement en phase de test — essaie-la et partage tes retours.",
       "ctaIos": "iOS TestFlight ↗",
-      "ctaAndroid": "Android Beta"
+      "ctaAndroid": "Android beta"
     },
     "story": {
       "headline": "Paperasse ? Chaos Excel ? Rattrapage le soir ?",
@@ -660,62 +757,62 @@
       "funding": "Plutôt que des licences coûteuses, nous misons sur un financement communautaire par contributions volontaires. Chaque soutien aide Coltivio à se développer et à rester librement accessible à tous les agriculteurs."
     },
     "mission": {
-      "title": "Notre Mission",
+      "title": "Notre mission",
       "independent": {
-        "title": "Indépendant & Sans But Lucratif",
+        "title": "Indépendant & sans but lucratif",
         "body": "Pas d'investisseurs, pas de capital-risque. Construit pour servir les agriculteurs, pas les actionnaires."
       },
       "community": {
-        "title": "Piloté par la Communauté",
+        "title": "Piloté par la communauté",
         "body": "Fait par des agriculteurs, pour des agriculteurs. Chaque fonctionnalité vient d'une vraie expérience terrain."
       },
       "openSource": {
-        "title": "Open Source",
-        "body": "Transparent, vérifiable et duplicable. Vos données, votre logiciel."
+        "title": "Open source",
+        "body": "Transparent, vérifiable et duplicable. Tes données, ton logiciel."
       }
     },
     "fieldwork": {
-      "title": "Travaux des Champs",
-      "sub": "Votre exploitation dans votre poche — L'App Mobile",
+      "title": "Travaux des champs",
+      "sub": "Ton exploitation dans ta poche — l'app mobile",
       "plots": {
         "title": "Gestion des surfaces",
-        "desc": "Saisie automatique de vos surfaces. Adaptez-les à vos besoins — divisez, fusionnez ou dessinez de nouvelles parcelles, exactement comme il vous faut."
+        "desc": "Saisie automatique de tes surfaces. Adapte-les à tes besoins — divise, fusionne ou dessine de nouveaux champs, exactement comme il te faut."
       },
       "calendar": {
-        "title": "Calendrier des champs",
+        "title": "Calendrier cultural",
         "desc": "Une vue d'ensemble unifiée de toutes les activités de terrain planifiées et réalisées."
       },
       "protection": {
         "title": "Planification de la rotation des cultures",
-        "desc": "Planifiez vos rotations culturales facilement grâce aux schémas récurrents, la détection automatique des conflits et des violations des délais d'attente — et visualisez le résultat en temps réel dans le calendrier."
+        "desc": "Planifie tes rotations de cultures facilement grâce aux schémas récurrents, à la détection automatique des conflits et des violations des temps d'attente — et visualise le résultat en temps réel dans le calendrier."
       },
       "harvest": {
         "title": "Travaux des champs",
-        "desc": "Enregistrez vos travaux des champs en quelques étapes — labour, épandage d'engrais, protection des cultures ou récolte, tout noté immédiatement sur place."
+        "desc": "Enregistre tes travaux des champs en quelques étapes — travail du sol, épandage d'engrais, protection des cultures ou récolte, tout noté immédiatement sur place."
       },
       "export": {
         "title": "Export",
-        "desc": "Exportez le calendrier des champs sous forme de fichier Excel optimisé, prêt pour votre prochaine inspection officielle."
+        "desc": "Exporte le calendrier cultural sous forme de fichier Excel optimisé, prêt pour ton prochain contrôle officiel."
       }
     },
     "animals": {
       "title": "Élevage",
-      "sub": "Suivi complet du cheptel dans votre poche.",
+      "sub": "Suivi complet du cheptel dans ta poche.",
       "import": {
         "title": "Cheptel",
-        "desc": "Tout votre cheptel en un coup d'œil. Créez des troupeaux avec des sorties et des temps de pâturage définis. Importez les animaux via l'export des listes animaux depuis TVD."
+        "desc": "Tout ton cheptel en un coup d'œil. Crée des troupeaux avec des sorties et des temps de pâture définis. Importe les animaux via l'export des listes d'animaux depuis la BDTA."
       },
       "treatments": {
         "title": "Journal des traitements",
-        "desc": "Journal complet des médicaments par animal : produit, dose, motif et vétérinaire. Les délais d'attente (Absetzfristen) lait et viande sont calculés automatiquement avec alertes avant expiration."
+        "desc": "Journal complet des médicaments par animal : produit, dose, motif et vétérinaire. Les délais d'attente lait et viande sont calculés automatiquement avec alertes avant expiration."
       },
       "herds": {
-        "title": "Troupeaux & Plannings",
-        "desc": "Organisez les animaux en groupes flexibles pour l'alimentation, la reproduction ou le pâturage. Suivez les cycles de reproduction, les mises bas attendues et les plans d'alimentation sur tout le troupeau."
+        "title": "Troupeaux & plannings",
+        "desc": "Organise les animaux en groupes flexibles pour l'alimentation, la reproduction ou le pâturage. Suis les cycles de reproduction, les mises bas attendues et les plans d'alimentation de tout le troupeau."
       },
       "turnout": {
         "title": "Journal de pâturage",
-        "desc": "Journal de pâturage généré automatiquement en fonction des troupeaux configurés. Configurez-le une fois et oubliez-le."
+        "desc": "Journal des sorties généré automatiquement à partir des troupeaux configurés. Configure-le une fois et oublie-le."
       },
       "export": {
         "title": "Export pour contrôles",
@@ -723,19 +820,19 @@
       }
     },
     "customize": {
-      "headline": "Conçu autour de votre journée — pas l'inverse",
-      "sub": "Le temps est précieux à la ferme. Coltivio s'efface — configurez-le une fois selon votre façon de travailler et oubliez le reste.",
+      "headline": "Conçu autour de ta journée — pas l'inverse",
+      "sub": "Le temps est précieux à la ferme. Coltivio s'efface — configure-le une fois selon ta façon de travailler et oublie le reste.",
       "speedDial": {
         "title": "4 actions rapides",
-        "desc": "Enregistrez les quatre actions les plus utilisées comme raccourcis sur votre écran d'accueil. Notez immédiatement un traitement, une récolte ou un épandage d'engrais."
+        "desc": "Enregistre les quatre actions les plus utilisées comme raccourcis sur ton écran d'accueil. Note immédiatement un traitement, une récolte ou un épandage d'engrais."
       },
       "modules": {
-        "title": "Affichez uniquement ce dont vous avez besoin",
-        "desc": "Affichez uniquement les fonctions dont vous avez besoin. Pas de protection des cultures ? Masquez-la simplement. La récolte est votre priorité ? Remontez-la en tête de liste. Entièrement adapté à vos besoins."
+        "title": "Affiche uniquement ce dont tu as besoin",
+        "desc": "Affiche uniquement les fonctions dont tu as besoin. Pas de protection des cultures ? Masque-la simplement. La récolte est ta priorité ? Remonte-la en tête de liste. Entièrement adapté à tes besoins."
       },
       "dashboard": {
-        "title": "Votre tableau de bord, votre choix",
-        "desc": "Choisissez quelles cartes apparaissent sur votre tableau de bord pour que les informations les plus importantes soient toujours visibles."
+        "title": "Ton tableau de bord, ton choix",
+        "desc": "Choisis quelles cartes apparaissent sur ton tableau de bord pour que les informations les plus importantes soient toujours visibles."
       },
       "noNoise": {
         "title": "Zéro superflu",
@@ -744,43 +841,43 @@
     },
     "newsletter": {
       "title": "Newsletter",
-      "sub": "Nous vous informons sur l'association AgriColtivio et sur les nouvelles fonctionnalités. Vous pouvez vous désabonner à tout moment.",
-      "placeholder": "votre@email.ch",
+      "sub": "Nous t'informons sur l'association AgriColtivio et les nouvelles fonctionnalités. Tu peux te désabonner à tout moment.",
+      "placeholder": "ton@email.ch",
       "cta": "S'inscrire",
-      "success": "Merci pour votre inscription ! Nous vous tiendrons informé.",
-      "error": "Une erreur s'est produite. Veuillez réessayer."
+      "success": "Merci pour ton inscription ! Nous te tiendrons informé.",
+      "error": "Une erreur s'est produite. Réessaie."
     },
     "demo": {
       "title": "Voir en action"
     },
     "webapp": {
       "label": "Quand le téléphone n'est pas le bon outil — L'application Web",
-      "title": "Le Compagnon Bureau",
+      "title": "Le compagnon bureau",
       "body": "Mêmes données, écran plus grand.",
       "contacts": {
         "title": "Gestion des contacts",
-        "desc": "Gérez tous vos contacts agricoles. Ajoutez des labels pour savoir qui est intéressé par un colis de viande ou veut aider pendant la récolte."
+        "desc": "Gère tous tes contacts agricoles. Ajoute des labels pour savoir qui est intéressé par un colis de viande ou veut aider pendant la récolte."
       },
       "orders": {
         "title": "Carnet de commandes",
-        "desc": "Enregistrez les commandes de vos contacts et suivez si elles ont été livrées et payées."
+        "desc": "Enregistre les commandes de tes contacts et suis si elles ont été livrées et payées."
       },
       "sponsorships": {
         "title": "Gestion des parrainages",
-        "desc": "Gérez vos parrainages d'animaux en un coup d'œil : qui parraine quel animal, quel programme est actif — et le paiement est-il arrivé ? Envoyez des newsletters personnalisées directement à tous les parrains."
+        "desc": "Gère tes parrainages d'animaux en un coup d'œil : qui parraine quel animal, quel programme est actif — et le paiement est-il arrivé ? Envoie des newsletters personnalisées directement à tous les parrains."
       }
     },
     "oss": {
-      "title": "Open Source",
-      "body": "Construit en public. Contribuez, forkez ou utilisez simplement. Sans conditions.",
+      "title": "Open source",
+      "body": "Construit en public. Contribue, forke ou utilise-le simplement. Sans conditions.",
       "github": "Voir sur GitHub"
     },
     "footer": {
       "tagline": "Gestion agricole open source",
       "openApp": "Ouvrir l'App",
       "github": "GitHub",
-      "iosBeta": "iOS Bêta",
-      "androidBeta": "Android Bêta"
+      "iosBeta": "iOS bêta",
+      "androidBeta": "Android bêta"
     }
   },
   "fieldCalendar": {
@@ -814,7 +911,7 @@
       "enterMerge": "Fusionner",
       "enterSplit": "Diviser",
       "colorMode": {
-        "plot": "Parcelle",
+        "plot": "Champ",
         "crop": "Culture",
         "usage": "Utilisation",
         "cutting": "Date de coupe"
@@ -843,22 +940,20 @@
         "toolbarHasLine": "{{count}} point(s) placé(s)",
         "toolbarArea": "Cliquer sur la carte pour tracer une zone de coupe",
         "toolbarAreaReady": "{{count}} point(s) — fermer la zone pour appliquer",
-        "toolbarExtract": "Cliquer sur un sous-polygone pour l'extraire",
         "toolLine": "Ligne",
         "toolArea": "Zone",
-        "toolExtract": "Extraire",
         "closePolygon": "Fermer",
         "applyCut": "Couper",
         "confirmSplit": "Enregistrer",
         "piecesCount": "{{count}} parties",
         "splitFailed": "La coupe n'a pas croisé le champ — réessayer",
-        "extractFailed": "Aucun sous-polygone trouvé à cet endroit",
         "dialog": {
           "title": "Confirmer la division",
           "strategy": "Stratégie",
           "strategyKeepReference": "Conserver la référence",
           "strategyDeleteAndMigrate": "Supprimer la référence",
           "strategyKeepReferenceInfo": "Le champ d'origine sera conservé comme référence. Toutes les entrées existantes (rotations, récoltes, etc.) resteront associées au champ de référence.",
+          "archiveReference": "Archiver le champ",
           "strategyDeleteAndMigrateInfo": "Le champ d'origine sera supprimé. Toutes les entrées existantes seront transférées au sous-champ choisi.",
           "originalPlotName": "Nom du champ de référence",
           "subPlot": "Sous-champ {{letter}}",
@@ -877,6 +972,7 @@
           "strategyKeepReference": "Conserver la référence",
           "strategyDeleteAndMigrate": "Supprimer la référence",
           "strategyKeepReferenceInfo": "Les champs d'origine seront conservés comme référence. Toutes les entrées existantes resteront associées aux champs de référence.",
+          "archiveReference": "Archiver le champ",
           "strategyDeleteAndMigrateInfo": "Les champs d'origine seront supprimés. Toutes les entrées existantes seront transférées au nouveau champ.",
           "deleteWarning": "Les rotations de cultures ne seront pas transférées et seront perdues.",
           "name": "Nom du champ fusionné",
@@ -1046,31 +1142,31 @@
         "998": "Autres surfaces hors zone agricole et pâturages d'alpage"
       },
       "import": {
-        "title": "Importer des parcelles",
+        "title": "Importer des champs",
         "previewTitle": "Aperçu de l'import",
         "summaryTitle": "Résumé",
-        "onboardingHeading": "Importer des parcelles depuis un shapefile",
+        "onboardingHeading": "Importer des champs depuis un shapefile",
         "onboardingBody": "Exporte tes surfaces depuis le système cantonal (p. ex. Acorda, LAWIS) sous forme de shapefile et télécharge le ZIP ici.",
         "onboardingFilesHint": "Le ZIP doit contenir exactement un fichier .shp et son fichier .dbf (.prj, .shx et .cpg sont facultatifs).",
         "file": "Fichier ZIP",
         "preview": "Aperçu",
         "previewError": "Le fichier n'a pas pu être lu.",
         "commitError": "L'import a échoué.",
-        "previewDesc": "Vérifie les parcelles sur la carte et dans la liste. Clique sur une parcelle pour la modifier. Les parcelles qui se chevauchent ne peuvent pas être importées.",
+        "previewDesc": "Vérifie les champs sur la carte et dans la liste. Clique sur un champ pour le modifier. Les champs qui se chevauchent ne peuvent pas être importés.",
         "selectedCount": "{{selected}} sur {{total}} seront importées",
         "selectAll": "Tout sélectionner",
         "deselectAll": "Tout désélectionner",
         "unnamed": "(sans nom)",
-        "editRow": "Modifier la parcelle",
-        "noRows": "Aucune parcelle.",
+        "editRow": "Modifier le champ",
+        "noRows": "Aucun champ.",
         "noGeometry": "Pas de géométrie – import impossible.",
-        "conflictWarning": "Chevauche : <bold>{{plots}}</bold>. Les parcelles qui se chevauchent ne peuvent pas être importées.",
+        "conflictWarning": "Chevauche : <bold>{{plots}}</bold>. Les champs qui se chevauchent ne peuvent pas être importés.",
         "name": "Nom",
-        "summaryDesc": "{{count}} parcelles ({{size}}) seront importées.",
+        "summaryDesc": "{{count}} champs ({{size}}) seront importés.",
         "total": "Total",
-        "cuttingDateHint": "Les dates de fauche ne sont pas importées et peuvent être définies plus tard par parcelle.",
-        "commit_one": "Importer {{count}} parcelle",
-        "commit_other": "Importer {{count}} parcelles",
+        "cuttingDateHint": "Les dates de fauche ne sont pas importées et peuvent être définies plus tard par champ.",
+        "commit_one": "Importer {{count}} champ",
+        "commit_other": "Importer {{count}} champs",
         "status": {
           "conflict": "Chevauchement"
         },
@@ -1085,7 +1181,7 @@
         "includeInImport": "Importer",
         "completeness": {
           "partial": "Tous les attributs n'ont pas pu être lus dans le fichier. Vérifie les noms, numéros de parcelle et utilisations.",
-          "geometries_only": "Seuls les contours des parcelles ont pu être lus – les noms, numéros de parcelle et utilisations manquent. Complète-les si nécessaire.",
+          "geometries_only": "Seuls les contours des champs ont pu être lus – les noms, numéros de parcelle et utilisations manquent. Complète-les si nécessaire.",
           "defaultUsage": "Les utilisations manquantes sont définies sur « Autres prairies permanentes »."
         },
         "supportHint": "Un problème avec l'import ? Contacte <mail>support@coltivio.ch</mail>.",
@@ -1102,7 +1198,7 @@
         },
         "formatDetected": "Format reconnu : {{label}}",
         "overlays": {
-          "summary": "{{count}} surfaces superposées (arbres, bandes culturales extensives) sont enregistrées séparément et n'apparaissent pas comme parcelles.",
+          "summary": "{{count}} surfaces superposées (arbres, bandes culturales extensives) sont enregistrées séparément et n'apparaissent pas comme champs.",
           "alreadyPresent": "{{count}} d'entre elles existent déjà et sont ignorées.",
           "present": "déjà présente"
         },
@@ -1115,15 +1211,41 @@
         "summaryOverlays": "Surfaces superposées : {{count}} seront enregistrées, {{present}} déjà présentes."
       },
       "delete": {
-        "button": "Supprimer la parcelle",
+        "button": "Supprimer le champ",
         "title": "Supprimer « {{name}} » ?",
-        "confirm": "La parcelle et toutes les données associées, comme les rotations et les entrées de journal, seront définitivement supprimées. Cette action est irréversible.",
-        "error": "La parcelle n'a pas pu être supprimée."
+        "confirm": "Le champ et toutes les données associées, comme les rotations et les entrées de journal, seront définitivement supprimés. Cette action est irréversible.",
+        "error": "Le champ n'a pas pu être supprimé."
       },
       "importButton": "Importer",
       "emptyState": {
-        "title": "Pas encore de parcelles",
+        "title": "Pas encore de champs",
         "body": "Importe-les depuis le système cantonal (p. ex. Acorda, LAWIS) ou dessine-les sur la carte."
+      },
+      "errors": {
+        "selfIntersecting": "Les bords du champ ne doivent pas se croiser.",
+        "invalid_geometry": "Le champ n'a pas de surface. Dessine au moins trois points distincts.",
+        "saveFailed": "Le champ n'a pas pu être enregistré."
+      },
+      "drawArea": "Dessiner une surface",
+      "drawHint": "Place des points, clique sur le premier point pour terminer.",
+      "undoPoint": "Défaire",
+      "finishDrawing": "Utiliser la surface",
+      "editDrawingHint": "Clique sur une surface dessinée pour la modifier.",
+      "drawTouchesNoPlot": "Le dessin ne touche aucun champ.",
+      "drawOnlyWholePlots": "Le dessin ne touche que des champs déjà sélectionnés en entier. Désélectionne-les d'abord pour dessiner une surface partielle.",
+      "drawFailed": "La surface n'a pas pu être calculée. Déplace un peu les points et réessaie.",
+      "unappliedDrawing": "Le dessin n'est pas encore appliqué. Applique-le ou annule-le d'abord.",
+      "drawSelfCrossing": "Les bords du dessin ne doivent pas se croiser.",
+      "usageFromCropRotation": "Dérivé de la rotation des cultures actuelle",
+      "usageNone": "Pas encore de code d'utilisation. Il provient de la culture de la rotation des cultures actuelle.",
+      "rotation": {
+        "title": "Rotation des cultures",
+        "hint": "Facultatif : ajoute tout de suite une rotation des cultures pour la nouvelle parcelle. Elle définit aussi le code d'utilisation.",
+        "create": "Ajouter une rotation des cultures",
+        "from": "Du",
+        "to": "Au",
+        "repeatYearly": "Répéter chaque année",
+        "selectCrop": "Choisis une culture pour la rotation des cultures."
       }
     },
     "cropRotations": {
@@ -1138,6 +1260,9 @@
       "repeatEveryPrefix": "Répéter tous les",
       "repeatEverySuffix": "ans",
       "repeatUntil": "Jusqu'au",
+      "endBeforeStart": "La date de fin est antérieure à la date de début.",
+      "untilBeforeEnd": "La fin de la répétition est antérieure à la date de fin.",
+      "repeatOverlaps": "Les répétitions se chevauchent.",
       "planFor": "Planification: {{name}}",
       "addRotation": "Ajouter une rotation",
       "editRotation": "Modifier la rotation",
@@ -1145,32 +1270,74 @@
       "overlapsWith": "Chevauchement avec {{crop}}",
       "waitingTimeViolation": "Délai d'attente de {{years}} an(s) avec {{crop}} non respecté",
       "resolveWaitingTimeViolations": "Certains délais d'attente ne sont pas respectés",
-      "resolveConflicts": "Veuillez résoudre les conflits avant d'enregistrer",
+      "resolveConflicts": "Résous les conflits avant d'enregistrer",
       "savePlan": "Enregistrer le plan",
       "new": "Nouveau",
       "addRecurrence": "Ajouter une récurrence",
       "recurrence": "Récurrence",
       "addEndDate": "Ajouter une date de fin",
       "plan": "Planifier",
-      "saveAll": "Tout enregistrer"
+      "saveAll": "Tout enregistrer",
+      "usage": "Code d'utilisation"
     },
     "cropRotationDrafts": {
       "title": "Brouillons de rotation",
       "drafts": "Brouillons",
       "createDraft": "Nouveau brouillon",
       "draftName": "Nom du brouillon",
-      "selectPlots": "Sélectionner des parcelles",
+      "selectPlots": "Sélectionner des champs",
       "selectPlotsHint": "Les rotations actuelles seront copiées dans le brouillon",
       "noDrafts": "Aucun brouillon pour l'instant",
       "applyDraft": "Appliquer le brouillon",
-      "applyDraftConfirm": "Appliquer ce brouillon en production? Les parcelles avec des entrées dans ce brouillon seront écrasées.",
+      "applyDraftConfirm": "Appliquer ce brouillon en production ? Les champs avec des entrées dans ce brouillon seront écrasés.",
       "deleteDraft": "Supprimer le brouillon",
-      "deleteDraftConfirm": "Voulez-vous vraiment supprimer ce brouillon?",
-      "editPlots": "Modifier les parcelles",
+      "deleteDraftConfirm": "Veux-tu vraiment supprimer ce brouillon ?",
+      "editPlots": "Modifier les champs",
       "editSelected": "Modifier la sélection",
       "selectAll": "Tout sélectionner",
       "deselectAll": "Tout désélectionner",
       "entries": "{{count}} entrées"
+    },
+    "sowings": {
+      "title": "Semis",
+      "create": "Saisir un semis",
+      "date": "Date",
+      "crop": "Culture",
+      "selectCrop": "Choisir une culture",
+      "seed": "Semence",
+      "noSeed": "Aucune semence",
+      "amount": "Quantité",
+      "unit": "Unité",
+      "total": "Total",
+      "rate": "Densité de semis",
+      "computedTotal": "Correspond à {{amount}} {{unit}} sur {{area}}",
+      "computedRate": "Correspond à {{amount}} {{unit}} sur {{area}}",
+      "deleteConfirm": "Veux-tu vraiment supprimer ce semis ?",
+      "wizard": {
+        "steps": {
+          "crop": "Semence, culture & date",
+          "plots": "Champs",
+          "config": "Configurer le semis",
+          "divide": "Répartir",
+          "summary": "Résumé"
+        }
+      },
+      "units": {
+        "kg_per_ha": "kg/ha",
+        "g_per_m2": "g/m²",
+        "seeds_per_ha": "graines/ha",
+        "seeds_per_m2": "graines/m²",
+        "plants_per_ha": "plants/ha",
+        "plants_per_m2": "plants/m²",
+        "kg": "kg",
+        "g": "g",
+        "seeds": "graines",
+        "plants": "plants"
+      },
+      "cropFromSeed": "La culture est reprise de la semence.",
+      "amountInvalid": "La quantité doit être supérieure à 0",
+      "adjustCropRotation": "Adapter la rotation des cultures",
+      "adjustCropRotationHint": "Après l'enregistrement, la planification de la rotation s'ouvre : {{crop}} dès la date de semis, la culture précédente se termine la veille (même si elle se répète)."
     },
     "tillages": {
       "title": "Travail du sol",
@@ -1192,7 +1359,7 @@
         "flame_weeding": "Désherbage thermique",
         "custom": "Autre"
       },
-      "deleteConfirm": "Voulez-vous vraiment supprimer ce travail du sol?",
+      "deleteConfirm": "Veux-tu vraiment supprimer ce travail du sol ?",
       "wizard": {
         "steps": {
           "plots": "Champs",
@@ -1233,7 +1400,7 @@
         "other": "Autre",
         "none": "Aucun"
       },
-      "deleteConfirm": "Voulez-vous vraiment supprimer cette récolte?",
+      "deleteConfirm": "Veux-tu vraiment supprimer cette récolte ?",
       "wizard": {
         "steps": {
           "crop": "Culture et date",
@@ -1268,9 +1435,13 @@
       "methods": {
         "spray": "Pulvérisation",
         "spread": "Épandage",
+        "trailing_hose": "Pendillards (tuyaux souples)",
+        "trailing_shoe": "Tuyaux semi-rigides à socs",
+        "splash_plate": "Déflecteur",
+        "injection": "Enfouissement en sillons",
         "other": "Autre"
       },
-      "deleteConfirm": "Voulez-vous vraiment supprimer cette fertilisation?",
+      "deleteConfirm": "Veux-tu vraiment supprimer cette fertilisation ?",
       "wizard": {
         "steps": {
           "fertilizer": "Engrais et date",
@@ -1298,7 +1469,7 @@
         "injecting": "Injection",
         "other": "Autre"
       },
-      "deleteConfirm": "Voulez-vous vraiment supprimer cette application phytosanitaire?",
+      "deleteConfirm": "Veux-tu vraiment supprimer cette application phytosanitaire ?",
       "wizard": {
         "steps": {
           "product": "Produit et date",
@@ -1317,8 +1488,8 @@
       "today": "Aujourd'hui"
     },
     "exportDialog": {
-      "title": "Exporter le calendrier des champs",
-      "description": "Télécharger le calendrier des champs en tant que fichier Excel.",
+      "title": "Exporter le calendrier cultural",
+      "description": "Télécharger le calendrier cultural en tant que fichier Excel.",
       "sections": "Sections"
     }
   },
@@ -1327,7 +1498,7 @@
     "createCrop": "Créer une culture",
     "editCrop": "Modifier la culture",
     "cropDetails": "Détails de la culture",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette culture?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette culture ?",
     "name": "Nom",
     "category": "Catégorie",
     "variety": "Variété",
@@ -1340,14 +1511,16 @@
       "vegetable": "Légume",
       "fruit": "Fruit",
       "other": "Autre"
-    }
+    },
+    "usage": "Code d'utilisation (par défaut)",
+    "usageHint": "Présélectionné pour les nouvelles rotations avec cette culture."
   },
   "cropFamilies": {
     "title": "Familles de cultures",
     "createCropFamily": "Créer une famille de cultures",
     "editCropFamily": "Modifier la famille de cultures",
     "familyDetails": "Détails de la famille",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette famille de cultures?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette famille de cultures ?",
     "name": "Nom",
     "waitingTimeInYears": "Temps d'attente (années)",
     "additionalNotes": "Notes supplémentaires"
@@ -1357,7 +1530,7 @@
     "createFertilizer": "Créer un engrais",
     "editFertilizer": "Modifier l'engrais",
     "fertilizerDetails": "Détails de l'engrais",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cet engrais?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cet engrais ?",
     "name": "Nom",
     "type": "Type",
     "unit": "Unité",
@@ -1366,6 +1539,31 @@
       "mineral": "Minéral",
       "organic": "Organique"
     }
+  },
+  "seeds": {
+    "title": "Semences",
+    "createSeed": "Créer une semence",
+    "editSeed": "Modifier la semence",
+    "seedDetails": "Détails de la semence",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette semence ? Les modèles avec cette semence seront également supprimés.",
+    "name": "Nom",
+    "crop": "Culture",
+    "quantityKind": "Mesuré par",
+    "quantityKinds": {
+      "weight": "poids (kg, g)",
+      "count": "nombre (graines, plants)"
+    },
+    "quantityKindHint": "Poids pour les semences en kg/g, nombre pour les graines ou plants.",
+    "quantityKindPermanent": "Ne peut pas être modifié par la suite.",
+    "quantityKindLockedHint": "Le mode de mesure ne peut pas être modifié afin que les quantités restent additionnables. Crée une nouvelle semence.",
+    "defaultValuesDescription": "Pré-remplies lors de la saisie d'un nouveau semis avec cette semence et modifiables à ce moment-là.",
+    "defaultUnit": "Unité par défaut",
+    "defaultRate": "Densité de semis par défaut",
+    "description": "Description",
+    "selectCrop": "Choisir une culture",
+    "deleteFailed": "La semence n'a pas pu être supprimée. Elle est peut-être encore utilisée.",
+    "defaultValues": "Valeurs par défaut",
+    "defaultAmount": "Quantité par défaut"
   },
   "wiki": {
     "title": "Wiki",
@@ -1396,9 +1594,9 @@
     "reviewNotes": "Notes de révision",
     "noEntries": "Aucune entrée",
     "noReviewItems": "Aucune demande en attente",
-    "privateNote": "Cette entrée est privée et uniquement visible par vous.",
+    "privateNote": "Cette entrée est privée et visible uniquement par toi.",
     "submitNote": "La soumission enverra cette entrée pour révision publique.",
-    "deleteConfirm": "Voulez-vous vraiment supprimer cette entrée?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette entrée ?",
     "status": {
       "draft": "Brouillon",
       "submitted": "Soumis",
@@ -1438,14 +1636,29 @@
     "comments": "Commentaires",
     "addComment": "Envoyer",
     "noComments": "Aucun commentaire",
-    "commentBody": "Écrire un commentaire…"
+    "commentBody": "Écrire un commentaire…",
+    "attachments": "Pièces jointes",
+    "addAttachment": "Ajouter une pièce jointe",
+    "attachmentHint": "Images ou PDF, max. 10 Mo",
+    "attachmentPending": "En attente de validation",
+    "attachmentTooLarge": "Le fichier est trop volumineux (max. 10 Mo).",
+    "attachmentInvalid": "Seules les images (JPEG, PNG, WebP, HEIC) et les PDF jusqu'à 10 Mo peuvent être joints.",
+    "attachmentTooMany": "Une entrée peut avoir au maximum 20 pièces jointes.",
+    "attachmentUploadFailed": "La pièce jointe n'a pas pu être téléversée.",
+    "attachmentDeleteFailed": "La pièce jointe n'a pas pu être supprimée.",
+    "attachmentDecisionFailed": "La décision n'a pas pu être enregistrée.",
+    "attachmentsNeedReview": "Les nouvelles pièces jointes sont visibles par les autres une fois vérifiées.",
+    "pendingAttachments": "Vérifier les pièces jointes",
+    "noPendingAttachments": "Aucune pièce jointe en attente de validation.",
+    "approveAttachment": "Valider",
+    "rejectAttachment": "Refuser"
   },
   "cropProtectionProducts": {
     "title": "Produits phytosanitaires",
     "createProduct": "Créer un produit",
     "editProduct": "Modifier le produit",
     "productDetails": "Détails du produit",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce produit?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce produit ?",
     "name": "Nom",
     "unit": "Unité",
     "description": "Description"
@@ -1463,7 +1676,7 @@
     "addLabel": "Ajouter une étiquette",
     "markDone": "Marquer comme terminé",
     "markTodo": "Rouvrir",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette tâche?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette tâche ?",
     "filter": {
       "overdue": "En retard",
       "allAssignees": "Tous les assignés",
@@ -1496,14 +1709,14 @@
       "itemName": "Nom de l'élément",
       "itemDueDate": "Date d'échéance",
       "generate": "Générer une liste de contrôle",
-      "generateHint": "Générez une liste de contrôle à partir de vos animaux, troupeaux ou parcelles.",
+      "generateHint": "Génère une liste de contrôle à partir de tes animaux, troupeaux ou champs.",
       "entityTypes": {
         "animal": "Animal",
         "animalPlural": "Animaux",
         "herd": "Troupeau",
         "herdPlural": "Troupeaux",
-        "plot": "Parcelle",
-        "plotPlural": "Parcelles"
+        "plot": "Champ",
+        "plotPlural": "Champs"
       }
     },
     "pin": "Épingler",
@@ -1516,21 +1729,21 @@
   "onboarding": {
     "welcome": {
       "heading": "Bienvenue chez Coltivio !",
-      "subheading": "Comment souhaitez-vous commencer ?",
+      "subheading": "Comment veux-tu commencer ?",
       "create_farm": "Créer une nouvelle ferme",
       "join_farm": "Rejoindre une ferme"
     },
     "join": {
       "heading": "Rejoindre une ferme",
-      "subheading": "Entrez le code d'invitation reçu par e-mail.",
+      "subheading": "Entre le code d'invitation reçu par e-mail.",
       "code_label": "Code d'invitation",
-      "email_info": "Le code a été envoyé à une adresse e-mail spécifique. Elle doit correspondre à l'adresse e-mail de votre compte, sinon le code ne fonctionnera pas.",
+      "email_info": "Le code a été envoyé à une adresse e-mail précise. Elle doit correspondre à l'adresse e-mail de ton compte, sinon le code ne fonctionnera pas.",
       "submit": "Rejoindre",
       "invalid_code": "Code invalide ou expiré."
     },
     "create": {
       "name": {
-        "heading": "Comment s'appelle votre ferme ?",
+        "heading": "Comment s'appelle ta ferme ?",
         "label": "Nom de la ferme"
       },
       "location": {
@@ -1539,7 +1752,7 @@
         "placeholder": "Rechercher une adresse..."
       },
       "federal_id": {
-        "heading": "Votre numéro d'exploitation agricole",
+        "heading": "Ton numéro d'exploitation",
         "label": "Numéro d'exploitation",
         "skip": "Passer"
       },
@@ -1560,20 +1773,20 @@
     },
     "picker": {
       "heading": "Choisir une ferme",
-      "subheading": "Vous appartenez à plusieurs fermes. Choisissez celle avec laquelle vous souhaitez travailler."
+      "subheading": "Tu appartiens à plusieurs fermes. Choisis celle avec laquelle tu veux travailler."
     },
     "leave": {
       "action": "Quitter la ferme",
       "title": "Quitter la ferme ?",
-      "description": "Vous perdrez l'accès à « {{farm}} ». Une nouvelle invitation sera nécessaire pour la rejoindre.",
-      "lastMember": "Vous êtes le seul membre restant et ne pouvez pas quitter la ferme. Supprimez plutôt la ferme.",
+      "description": "Tu perdras l'accès à « {{farm}} ». Une nouvelle invitation sera nécessaire pour la rejoindre.",
+      "lastMember": "Tu es le seul membre restant et ne peux pas quitter la ferme. Supprime plutôt la ferme.",
       "confirm": "Quitter"
     },
     "delete": {
       "action": "Supprimer la ferme",
       "title": "Supprimer la ferme ?",
       "description": "« {{farm}} » et toutes ses données seront définitivement supprimées. Cela concerne aussi tous les autres membres.",
-      "confirmPrompt": "Saisissez le nom de la ferme « {{farm}} » pour confirmer.",
+      "confirmPrompt": "Saisis le nom de la ferme « {{farm}} » pour confirmer.",
       "confirm": "Supprimer définitivement"
     }
   },
@@ -1603,13 +1816,13 @@
       "acceptLabel": "J'ai lu les statuts et je les accepte.",
       "confirmButton": "Continuer",
       "autoRenewalLabel": "Renouvellement automatique",
-      "autoRenewalNote": "Twint n'est pas pris en charge pour le renouvellement automatique. Choisissez le paiement unique pour payer avec Twint."
+      "autoRenewalNote": "Twint n'est pas pris en charge pour le renouvellement automatique. Choisis le paiement unique pour payer avec Twint."
     },
     "status": {
       "active": "Membre actif",
       "featureAccess": "Accès aux fonctionnalités membres",
       "validUntil": "Valide jusqu'au",
-      "autoRenewsOn": "Votre adhésion sera automatiquement renouvelée le {{date}}.",
+      "autoRenewsOn": "Ton adhésion sera automatiquement renouvelée le {{date}}.",
       "cancelledByUser": "Tu as quitté l'association AgriColtivio. Tu conserves l'accès aux fonctionnalités membres jusqu'au {{date}} et peux retirer ta démission gratuitement jusque-là.",
       "expired": "Ton adhésion a expiré le {{date}}.",
       "expiredInGrace": "Ton adhésion a expiré le {{date}}. Renouvelle-la pour conserver l'accès."
@@ -1656,14 +1869,14 @@
       "cta": "Devenir membre"
     },
     "expiredDialog": {
-      "title": "Votre abonnement a expiré",
-      "description": "Si vous souhaitez rester membre d'AgriColtivio et profiter des fonctionnalités supplémentaires, vous pouvez vous réabonner à tout moment et reprendre là où vous en étiez.",
+      "title": "Ton abonnement a expiré",
+      "description": "Si tu veux rester membre d'AgriColtivio et profiter des fonctionnalités supplémentaires, tu peux te réabonner à tout moment et reprendre là où tu en étais.",
       "cta": "Devenir membre"
     },
     "membershipSuccess": {
       "title": "Bienvenue sur AgriColtivio !",
-      "description": "Merci de rejoindre AgriColtivio. Avec votre adhésion, vous contribuez à maintenir ce projet en vie et rejoignez une communauté d'agriculteurs qui s'engagent pour une agriculture équitable et ouverte.",
-      "treffpunkt": "Nous vous invitons chaleureusement à participer au Treffpunkt – partagez vos retours, suggérez de nouvelles fonctionnalités ou posez vos questions.",
+      "description": "Merci de rejoindre AgriColtivio. Avec ton adhésion, tu contribues à maintenir ce projet en vie et rejoins une communauté d'agriculteurs qui s'engagent pour une agriculture équitable et ouverte.",
+      "treffpunkt": "Nous t'invitons chaleureusement à participer au Treffpunkt – partage tes retours, suggère de nouvelles fonctionnalités ou pose tes questions.",
       "features": "La communauté Treffpunkt est maintenant disponible – échange avec d'autres agricultrices et agriculteurs.",
       "communityCta": "Aller à la communauté",
       "close": "Fermer"
@@ -1697,8 +1910,8 @@
     "noThreads": "Aucun sujet pour l'instant",
     "closeThread": "Fermer le sujet",
     "reopenThread": "Rouvrir le sujet",
-    "deleteConfirm": "Voulez-vous vraiment supprimer ce sujet?",
-    "deleteReplyConfirm": "Voulez-vous vraiment supprimer cette réponse?",
+    "deleteConfirm": "Veux-tu vraiment supprimer ce sujet ?",
+    "deleteReplyConfirm": "Veux-tu vraiment supprimer cette réponse ?",
     "pinned": "Épinglé",
     "editThread": "Modifier le sujet",
     "editReply": "Modifier la réponse",
@@ -1725,16 +1938,78 @@
     "addComment": "Ajouter un commentaire",
     "subscribe": "S'abonner",
     "unsubscribe": "Se désabonner",
-    "subscribeHint": "Recevez un e-mail lorsque quelqu'un répond à ce sujet."
+    "subscribeHint": "Reçois un e-mail quand quelqu'un répond à ce sujet.",
+    "image": "Image",
+    "errors": {
+      "saveFailed": "La publication n'a pas pu être enregistrée.",
+      "invalid_image": "Le fichier n'est pas une image prise en charge (JPEG, PNG, WebP, GIF, HEIC) ou dépasse 15 Mo.",
+      "invalid_image_reference": "Les images doivent être téléchargées avec le bouton image. Les images d'autres sites web ou d'autres publications ne sont pas possibles.",
+      "too_many_pending_images": "Tu as téléchargé beaucoup d'images qui ne sont encore dans aucune publication. Enregistre d'abord une publication ou réessaie demain."
+    }
   },
   "journal": {
     "title": "Journal",
     "add": "Ajouter une entrée",
     "noEntries": "Aucune entrée",
-    "deleteConfirm": "Voulez-vous vraiment supprimer cette entrée de journal ?",
+    "deleteConfirm": "Veux-tu vraiment supprimer cette entrée de journal ?",
     "content": "Contenu",
     "viewAll": "Voir tout",
-    "images": "Images"
+    "images": "Images",
+    "diaryTitle": "Carnet",
+    "tabEntries": "Entrées",
+    "tabPrecipitation": "Précipitations",
+    "types": {
+      "farm": "Ferme",
+      "plot": "Parcelles",
+      "animal": "Animaux"
+    },
+    "originFarm": "Ferme",
+    "searchPlaceholder": "Rechercher dans le titre et le texte",
+    "loadMore": "Charger plus",
+    "noAccess": "Tu n'as pas accès au carnet.",
+    "newEntry": "Nouvelle entrée",
+    "newEntryFarm": "Ferme",
+    "newEntryPlot": "Parcelle",
+    "newEntryAnimal": "Animal",
+    "newEntryPrecipitation": "Précipitations",
+    "choosePlot": "Choisir une parcelle",
+    "chooseAnimal": "Choisir un animal",
+    "pickerSearch": "Rechercher",
+    "export": "Exporter",
+    "exportTitle": "Exporter le carnet",
+    "exportIncludeImages": "Inclure les images",
+    "exportIncludeImagesInfo": "Sans images, le PDF est plus petit et créé plus vite.",
+    "exportFailed": "L'export a échoué.",
+    "precipitation": {
+      "amount": "Quantité (mm)",
+      "note": "Note",
+      "date": "Date",
+      "chartTitle": "Précipitations par mois",
+      "total": "Total",
+      "rainDays": "Jours avec précipitations",
+      "maxDay": "Jour le plus humide",
+      "sourceManual": "À la main",
+      "sourceMeteoswiss": "MétéoSuisse",
+      "noValues": "Pas encore de valeurs",
+      "edit": "Modifier les précipitations",
+      "add": "Saisir les précipitations",
+      "deleteConfirm": "Supprimer la valeur de ce jour ?",
+      "overwriteInfo": "Un jour a une valeur ; une nouvelle valeur pour le même jour la remplace.",
+      "stationNone": "Reprendre automatiquement les valeurs de la station MétéoSuisse la plus proche",
+      "stationActive": "Station {{name}} ({{distance}} km), source : MétéoSuisse",
+      "stationTitle": "MétéoSuisse",
+      "stationImport": "Reprendre les valeurs de MétéoSuisse",
+      "stationInfo": "Les précipitations journalières d'une station sont reprises chaque jour, aussi rétroactivement pour cette année et l'année dernière. Les jours saisis à la main ne sont jamais écrasés.",
+      "stationNearest": "Stations à proximité",
+      "stationDetails": "{{distance}} km · {{altitude}} m · {{canton}}",
+      "stationLocationMissing": "La ferme a besoin d'un emplacement pour trouver les stations à proximité.",
+      "stationSource": "Source : MétéoSuisse",
+      "amountInvalid": "Saisis une quantité entre 0 et {{max}} mm.",
+      "saveFailed": "L'enregistrement a échoué. Réessaie."
+    },
+    "exportIncludePrecipitation": "Inclure les précipitations (graphique et tableau)",
+    "exportPeriodReversed": "La date de fin ne peut pas précéder la date de début.",
+    "exportPeriodTooLong": "La période peut couvrir au maximum {{years}} ans."
   },
   "users": {
     "title": "Utilisateurs",
@@ -1764,10 +2039,10 @@
   "meadows": {
     "newMeadow": "Nouvelle pâture",
     "editMeadow": "Modifier la pâture",
-    "selectPlots": "Sélectionner des parcelles",
+    "selectPlots": "Sélectionner des champs",
     "drawInstead": "Dessiner",
-    "selectPlotsInstruction": "Clique sur les parcelles qui font partie de la pâture",
-    "noPlotsSelected": "Aucune parcelle sélectionnée",
+    "selectPlotsInstruction": "Clique sur les champs qui font partie de la pâture",
+    "noPlotsSelected": "Aucun champ sélectionné",
     "fenceLength": "Longueur de clôture (env.)",
     "currentAnimals": "Animaux actuels",
     "currentHerds": "Troupeaux actuels",
@@ -1788,8 +2063,9 @@
       "title": "Calques",
       "satellite": "Satellite",
       "map": "Carte",
-      "plots": "Parcelles",
-      "meadows": "Pâtures"
+      "plots": "Champs",
+      "meadows": "Pâtures",
+      "parcels": "Parcelles cadastrales"
     }
   },
   "archive": {
@@ -1800,14 +2076,14 @@
     "archivedSince": "Dans les archives depuis le {{date}}",
     "archivedInfo": "N'est plus affiché sur la carte ni lors de nouvelles saisies. Toutes les données sont conservées.",
     "plotConfirmTitle": "Archiver « {{name}} » ?",
-    "plotInfo": "Les parcelles archivées ne sont plus affichées sur la carte ni lors de nouvelles saisies. Toutes les saisies existantes sont conservées et tu peux restaurer la parcelle à tout moment.",
-    "plotDeleteHint": "Si tu n'exploites plus cette parcelle, tu peux aussi simplement l'archiver pour conserver toutes ses saisies.",
+    "plotInfo": "Les champs archivés ne sont plus affichés sur la carte ni lors de nouvelles saisies. Toutes les saisies existantes sont conservées et tu peux restaurer le champ à tout moment.",
+    "plotDeleteHint": "Si tu n'exploites plus ce champ, tu peux aussi simplement l'archiver pour conserver toutes ses saisies.",
     "meadowConfirmTitle": "Archiver la pâture « {{name}} » ?",
     "meadowInfo": "Les pâtures archivées ne sont plus affichées sur la carte ni lors de nouvelles périodes en plein air. Toutes les données sont conservées et tu peux restaurer la pâture à tout moment.",
     "meadowDeleteHint": "Si tu n'utilises plus cette pâture, tu peux aussi simplement l'archiver pour conserver toutes ses données.",
     "layer": "Archivés",
     "plotRestoreTitle": "Restaurer « {{name}} » ?",
-    "plotRestoreWarning": "La parcelle réapparaît sur la carte et lors des nouvelles saisies. Si de nouvelles parcelles ont été saisies sur cette surface depuis l'archivage, elles peuvent se chevaucher.",
+    "plotRestoreWarning": "Le champ réapparaît sur la carte et lors des nouvelles saisies. Si de nouveaux champs ont été saisis sur cette surface depuis l'archivage, ils peuvent se chevaucher.",
     "meadowRestoreTitle": "Restaurer la pâture « {{name}} » ?",
     "meadowRestoreWarning": "La pâture réapparaît sur la carte et lors des nouvelles périodes en plein air. Si de nouvelles pâtures ont été saisies sur cette surface depuis l'archivage, elles peuvent se chevaucher.",
     "meadowActiveSchedulesTitle": "Archivage impossible",
@@ -1821,7 +2097,6 @@
       "fecal_egg_count": "Coprologie"
     },
     "recheckLockedInfo": "La méthode et les animaux sont repris du contrôle initial. Les animaux morts sont exclus.",
-    "previousCheckOptional": "Recontrôle de (facultatif)",
     "nAnimals": "{{count}} animaux",
     "famachaScores": "Scores FAMACHA",
     "famachaScoresInfo": "1 = rouge (sain) à 5 = blanc (fortement anémié). Toucher à nouveau pour effacer.",
@@ -1831,8 +2106,7 @@
       "individual": "Échantillons individuels"
     },
     "labName": "Laboratoire",
-    "labNameOptional": "Laboratoire (facultatif)",
-    "sampleLabel": "Désignation (facultatif)",
+    "sampleLabel": "Désignation",
     "individualInfo": "Un résultat par animal. Tous les animaux ne doivent pas être saisis.",
     "parasiteTypes": {
       "strongyles": "Vers digestifs",
@@ -1855,7 +2129,6 @@
     },
     "addParasite": "Ajouter un parasite",
     "pooledSample": "Échantillon groupé ({{count}} animaux)",
-    "treatmentOptional": "Traitement (facultatif)",
     "createFollowUpTask": "Créer une tâche de recontrôle",
     "recheckOf": "Recontrôle du {{date}}",
     "treatment": "Traitement",
@@ -1886,7 +2159,6 @@
     "parasiteType": "Parasite",
     "duplicateParasiteType": "Chaque parasite ne peut apparaître qu'une fois par échantillon",
     "name": "Nom",
-    "nameOptional": "Nom (facultatif)",
     "mixedAnimalTypes": "Un contrôle ne peut contenir que des animaux d'une seule espèce.",
     "averagePerCheck": "Ø par contrôle",
     "averageGradePerCheck": "Ø degré par contrôle",
@@ -1912,7 +2184,8 @@
     "max": "max",
     "nAnimals_one": "{{count}} animal",
     "nSamples_one": "{{count}} échantillon",
-    "nSamples": "{{count}} échantillons"
+    "nSamples": "{{count}} échantillons",
+    "previousCheck": "Recontrôle de"
   },
   "animalPicker": {
     "title": "Sélectionner des animaux",
@@ -1925,5 +2198,398 @@
     "selectAll": "Tout sélectionner ({{count}})",
     "confirm": "Appliquer ({{count}})",
     "herd": "Troupeau"
+  },
+  "breeding": {
+    "weight": "Poids",
+    "weightKg": "Poids (kg)",
+    "noWeight": "Aucun poids enregistré",
+    "editWeight": "Modifier le poids actuel",
+    "addWeightEntry": "Ajouter une nouvelle pesée",
+    "weightHistory": "Évolution du poids",
+    "notes": "Remarques",
+    "weightPerAnimal": "Quantité effective par animal",
+    "heats": "Gestation",
+    "heat": "En chaleur",
+    "noHeats": "Aucune entrée",
+    "addHeat": "Ajouter une entrée",
+    "editHeat": "Modifier l'entrée",
+    "heatDate": "{{heat}} le",
+    "mated": "Saillie",
+    "sire": "Père",
+    "sireExternal": "Autre père",
+    "expectedBirth": "Mise bas prévue",
+    "event": "Événement",
+    "calendarTitle": "Calendrier de gestation",
+    "noEntriesMonth": "Aucune entrée ce mois-ci",
+    "gestationDays": "Durée de gestation (jours)",
+    "gestationDescription": "S'applique à toute l'exploitation. Un champ vide rétablit la valeur par défaut.",
+    "onlyOwnerCanEdit": "Seule la direction de l'exploitation peut modifier la durée de gestation.",
+    "default": "par défaut",
+    "effectiveAmount": "Quantité effective",
+    "heatByType": {
+      "goat": "En chaleur",
+      "sheep": "En chaleur",
+      "cow": "En chaleur",
+      "horse": "En chaleur",
+      "donkey": "En chaleur",
+      "pig": "En chaleur",
+      "deer": "En chaleur"
+    },
+    "amount": "Quantité",
+    "conceptionFailed": "Non fécondée",
+    "saveFailed": "L'enregistrement a échoué",
+    "settingsTitle": "Réglages",
+    "gestationDaysInvalid": "La durée de gestation doit être comprise entre 1 et 500 jours.",
+    "saved": "Enregistré",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "weightLoadFailed": "Le poids n'a pas pu être chargé",
+    "amountInvalid": "La quantité doit être un nombre supérieur ou égal à 0.",
+    "calendarLoadFailed": "Le calendrier n'a pas pu être chargé."
+  },
+  "directPayments": {
+    "title": "Paiements directs",
+    "titleWithYear": "Paiements directs {{year}}",
+    "source": "Source : {{provider}}",
+    "addFiles": "Ajouter des fichiers",
+    "allUnits": "Toutes les parcelles",
+    "showOnMap": "Afficher sur la carte",
+    "total": "Total",
+    "perAre": "Par are",
+    "area": "Surface",
+    "usage": "Utilisation",
+    "noValue": "aucune valeur",
+    "farmLevelShare": "Part des contributions à l'exploitation",
+    "noAreaContributions": "Aucune contribution liée à la surface.",
+    "contributionsTitle": "Contributions",
+    "unitNumber": "Parcelle {{number}}",
+    "managementUnit": "Unité d'exploitation {{number}}",
+    "landRegisterParcels_one": "Bien-fonds {{parcels}}",
+    "landRegisterParcels_other": "Biens-fonds {{parcels}}",
+    "trees_one": "{{count}} arbre",
+    "trees_other": "{{count}} arbres",
+    "usageKicker": "Surface d'exploitation · code {{code}}",
+    "matchedFromStatementOnly": "Trouvé uniquement dans le décompte, sans entrée dans le registre des surfaces.",
+    "tabs": {
+      "map": "Carte",
+      "table": "Parcelles",
+      "animals": "Animaux",
+      "payments": "Paiements",
+      "control": "Contrôle"
+    },
+    "level": {
+      "units": "Parcelles",
+      "usages": "Surfaces d'exploitation"
+    },
+    "contributions": {
+      "openLandscape": "Paysage ouvert",
+      "slope": "Contribution pour surfaces en pente",
+      "steepSlope": "Surfaces en forte pente",
+      "base": "Contribution de base",
+      "productionDifficulty": "Conditions de production difficiles",
+      "organic": "Agriculture biologique",
+      "grasslandProduction": "PLVH",
+      "qualityLevelOne": "SPB niveau de qualité I",
+      "qualityLevelTwo": "SPB niveau de qualité II",
+      "network": "Mise en réseau"
+    },
+    "groups": {
+      "culturalLandscape": "Paysage cultivé",
+      "supplySecurity": "Sécurité de l'approvisionnement",
+      "biodiversity": "Biodiversité",
+      "productionSystems": "Systèmes de production"
+    },
+    "zones": {
+      "31": "Zone de plaine",
+      "41": "Zone des collines",
+      "51": "Zone de montagne I",
+      "52": "Zone de montagne II",
+      "53": "Zone de montagne III",
+      "54": "Zone de montagne IV",
+      "other": "Zone {{code}}"
+    },
+    "slope": {
+      "from18to35": "Pente 18–35 %",
+      "from35to50": "Pente 35–50 %",
+      "above50": "Pente > 50 %",
+      "above35": "Pente > 35 %"
+    },
+    "contract": {
+      "title": "Contrats SPB",
+      "yes": "oui",
+      "until": "jusqu'en {{year}}",
+      "qualityLevelOneShort": "QI",
+      "qualityLevelTwoShort": "QII"
+    },
+    "facts": {
+      "unit": "Unité d'exploitation",
+      "landRegisterParcels": "Biens-fonds",
+      "zone": "Zone",
+      "area": "Surface",
+      "areaManagedOf": "{{managed}} exploités sur {{total}}",
+      "cuttingDate": "Date de fauche",
+      "networkMeasures": "Mesures de mise en réseau"
+    },
+    "metrics": {
+      "perAre": "Contributions par are",
+      "total": "Contributions totales",
+      "contractEnd": "Prochaine fin d'un contrat SPB",
+      "perAreOf": "{{contribution}} par are"
+    },
+    "map": {
+      "colorBy": "Colorer selon",
+      "legend": "Légende",
+      "from": "dès {{value}}",
+      "geometryMissing": "Pour la carte, ajoutez l'export des géométries du portail LAWIS (betriebsansicht-kul.zip et betriebsansicht-bwe.zip).",
+      "showMap": "Afficher la carte",
+      "showSatellite": "Afficher le satellite",
+      "below": "moins de {{value}}"
+    },
+    "search": {
+      "placeholder": "Chercher parcelle ou utilisation",
+      "noResults": "Aucun résultat"
+    },
+    "farmLevel": {
+      "toggle": "Répartir les contributions à l'exploitation sur les parcelles",
+      "intro": "Tous les paiements directs ne sont pas liés à une surface. {{amount}} sont versés pour toute l'exploitation, p. ex. contributions pour les animaux, qualité du paysage ou contribution de transition.",
+      "offTitle": "Désactivé (par défaut) :",
+      "off": "La carte et le tableau montrent seulement ce que le canton paie pour chaque surface. Les contributions à l'exploitation figurent séparément sous « Paiements ».",
+      "onTitle": "Activé :",
+      "on": "Les contributions à l'exploitation sont réparties sur toutes les parcelles selon la surface exploitée, environ {{perAre}}. La somme des parcelles correspond alors au total du décompte.",
+      "assumption": "La répartition selon la surface est une hypothèse de Coltivio, pas une indication du canton."
+    },
+    "table": {
+      "summary": "{{units}} unités d'exploitation, {{usages}} surfaces d'exploitation et arbres. Montants en fr.",
+      "csvUnits": "CSV parcelles",
+      "csvUsages": "CSV surfaces d'exploitation",
+      "unit": "Parcelle",
+      "localName": "Lieu-dit",
+      "area": "Surface",
+      "totalWithShare": "Total, part comprise",
+      "perAreUnit": "fr./a",
+      "toggleUsages": "Surfaces d'exploitation de {{unit}}"
+    },
+    "payments": {
+      "totalTitle": "Paiements directs {{year}}",
+      "fromFinalStatement": "selon le décompte final",
+      "fromMainStatement": "selon le décompte principal, sans contribution de transition",
+      "onAreas": "Réparti sur les parcelles",
+      "onFarm": "Niveau de l'exploitation",
+      "onFarmExamples": "Animaux, qualité du paysage, contribution de transition, canton",
+      "shareOfTotal": "{{percent}} % du total",
+      "sourcesTitle": "D'où vient l'argent",
+      "deductions": "Déductions",
+      "timelineTitle": "Versements",
+      "timeline": {
+        "advance": "Acompte (juin)",
+        "main": "Paiement principal (novembre)",
+        "alreadyPaid": "Déjà versé",
+        "otherPayments": "Autres paiements",
+        "final": "Paiement final (décembre)"
+      },
+      "timelineHint": "Ajoutez l'acompte et le décompte principal pour voir tous les versements de l'année.",
+      "farmLevelTitle": "Contributions au niveau de l'exploitation",
+      "notAllocated": "non réparti",
+      "farmFactsTitle": "Informations sur l'exploitation",
+      "detailsTitle": "Détails du décompte",
+      "detailsDescription": "Tous les calculs du décompte sauf les contributions par parcelle (voir carte et parcelles).",
+      "otherDetails": "Autres indications"
+    },
+    "animals": {
+      "payments": "Contributions pour les animaux",
+      "livestockUnitsTotal": "UGB total",
+      "roughageLivestockUnits": "UGB consommant des fourrages grossiers",
+      "minimumStocking": "Charge minimale en bétail (UGBFG)",
+      "livestockUnitsPerHectare": "UGB par ha de surface fertilisable",
+      "species": "Espèce",
+      "countJanuary": "Têtes 1er janv.",
+      "livestockUnitsPreviousYear": "UGB Ø année précédente",
+      "livestockUnitsSummering": "UGB estivage",
+      "selfDeclared": "autodéclaration",
+      "farmDataSheetHint": "Avec la fiche des données de l'exploitation, tout le cheptel apparaît ici avec effectifs et UGB.",
+      "byCategory": "Contributions par catégorie d'animaux",
+      "blocks": {
+        "summering": "Contribution de mise à l'alpage",
+        "bts": "SST",
+        "raus": "SRPA",
+        "pasture": "Contribution pour la mise au pâturage"
+      }
+    },
+    "control": {
+      "noticesTitle": "Remarques",
+      "reconciliationTitle": "Comparaison avec le décompte",
+      "reconciliationDescription": "Pour chaque type de contribution, la somme de toutes les surfaces comparée au total du décompte. Les écarts de quelques centimes viennent de l'arrondi par ligne.",
+      "contribution": "Contribution",
+      "computed": "Calculé",
+      "statement": "Décompte",
+      "difference": "Différence",
+      "statementTotal": "Total du décompte",
+      "matches": "correct",
+      "filesTitle": "Fichiers",
+      "filesDescription": "Les fichiers sont chargés uniquement dans cet onglet. Ils disparaissent après le rechargement de la page ou la déconnexion.",
+      "reset": "Recommencer (retirer tous les fichiers)",
+      "formatsTitle": "Formats de géométrie"
+    },
+    "formats": {
+      "status": {
+        "supported": "pris en charge",
+        "planned": "prévu"
+      },
+      "lawis-kul": {
+        "label": "LAWIS – surfaces d'exploitation (kul_poly)",
+        "description": "Portail LAWIS → exporter les géométries → betriebsansicht-kul.zip"
+      },
+      "lawis-bwe": {
+        "label": "LAWIS – unités d'exploitation (bwe_poly)",
+        "description": "Portail LAWIS → exporter les géométries → betriebsansicht-bwe.zip"
+      },
+      "gelan": {
+        "label": "GELAN (BE, FR, SO)",
+        "description": "Export des unités d'exploitation de GELAN"
+      },
+      "agis": {
+        "label": "AGIS / cantons Agate",
+        "description": "Géodonnées des surfaces d'exploitation d'autres cantons"
+      },
+      "geodienste": {
+        "label": "geodienste.ch – surfaces d'exploitation",
+        "description": "Jeu de données public de l'exploitation agricole"
+      }
+    },
+    "documents": {
+      "finalStatement": "Décompte final",
+      "mainStatement": "Décompte principal",
+      "advancePayment": "Acompte",
+      "slopeList": "Registre des surfaces en pente",
+      "cultureList": "Registre des surfaces par culture",
+      "farmDataSheet": "Fiche des données de l'exploitation",
+      "geometry": {
+        "usages": "Géométrie surfaces d'exploitation",
+        "units": "Géométrie unités d'exploitation"
+      },
+      "statementSummary": "{{count}} blocs de détail, {{language}}",
+      "languages": {
+        "de": "allemand",
+        "it": "italien"
+      },
+      "usageCount_one": "{{count}} surface d'exploitation",
+      "usageCount_other": "{{count}} surfaces d'exploitation",
+      "unitCount_one": "{{count}} unité d'exploitation",
+      "unitCount_other": "{{count}} unités d'exploitation",
+      "cultureListSummary": "{{count}} entrées, arbres compris",
+      "farmDataSheetSummary": "{{animals}} catégories d'animaux, {{programs}} programmes annoncés"
+    },
+    "warnings": {
+      "missingCultureList": "Sans le registre des surfaces par culture, il manque les arbres, les dates de fauche et les durées des contrats.",
+      "missingAreaList": "Aucun registre des surfaces ajouté : les contributions ne peuvent pas être réparties sur les surfaces.",
+      "statementRowWithoutUsage": "{{block}} : {{unitNumber}} {{label}} ({{quantity}} a) sans surface d'exploitation correspondante",
+      "missingSlopeList": "{{contribution}} : registre des surfaces en pente manquant, la contribution reste au niveau de l'exploitation.",
+      "organicSplitByArea": "Contribution bio avec plusieurs taux : répartie selon la surface.",
+      "totalMismatch": "La somme des contributions ({{computed}}) diffère du total du décompte ({{official}}).",
+      "usagesWithoutGeometry": "{{count}} surfaces d'exploitation sans géométrie (GeoID absent de l'export) : {{geoIds}}",
+      "geometriesWithoutUsage": "{{count}} surfaces de l'export des géométries manquent dans les registres (p. ex. modifications l'année suivante).",
+      "geometryYearMismatch": "L'export des géométries concerne {{exportYears}}, le décompte {{statementYear}}. Les surfaces modifiées depuis manquent sur la carte."
+    },
+    "errors": {
+      "slopeListUnreadable": "Registre des surfaces en pente : tableau illisible.",
+      "cultureListUnreadable": "Registre des surfaces par culture : tableau illisible.",
+      "statementNotRecognized": "Aucun décompte principal ou final des paiements directs reconnu.",
+      "statementUnreadable": "Décompte : aperçu ou détails introuvables.",
+      "advancePaymentUnreadable": "Acompte : montant introuvable.",
+      "unsupportedProjection": "Seules les coordonnées suisses (MN95/MN03) sont prises en charge.",
+      "invalidShapefile": "Fichier shapefile non valide.",
+      "unsupportedShapeType": "Le type de géométrie {{shapeType}} n'est pas pris en charge (polygones uniquement).",
+      "shapefileRecordMismatch": "{{fileName}} : le nombre de géométries et d'attributs ne correspond pas."
+    },
+    "problems": {
+      "notRecognized": "Document non reconnu. Les PDF du portail LAWIS sont pris en charge.",
+      "unsupportedFileType": "Type de fichier non pris en charge (PDF ou ZIP de shapefile).",
+      "unknownGeometryFormat": "Format de géométrie inconnu.",
+      "incompleteShapefile": "Aucun shapefile complet trouvé (.shp et .dbf nécessaires)."
+    },
+    "upload": {
+      "intro": "Analysez vos paiements directs en ajoutant les PDF et l'export des géométries de votre portail agricole cantonal.",
+      "privacyTitle": "Vos données restent sur votre appareil.",
+      "privacyText": "Les fichiers sont lus et analysés uniquement ici dans le navigateur. Rien n'est envoyé à un serveur ni enregistré ; tout disparaît après le rechargement de la page ou la déconnexion.",
+      "providerTitle": "Portail agricole de votre canton",
+      "selected": "Sélectionné",
+      "comingSoon": "Bientôt disponible",
+      "providers": {
+        "lawis": {
+          "name": "LAWIS"
+        },
+        "gelan": {
+          "name": "GELAN"
+        },
+        "agis": {
+          "name": "AGIS / Agate"
+        }
+      },
+      "dropTitle": "Glissez les fichiers {{provider}} ici ou sélectionnez-les",
+      "dropHint": "PDF et ZIP, tous en une fois possible",
+      "reading": "Lecture des fichiers …",
+      "requirementsTitle": "Documents de {{provider}}",
+      "optional": "(facultatif)",
+      "requirements": {
+        "statement": {
+          "label": "Décompte final ou principal",
+          "hint": "Décision des paiements directs (PDF), décembre ou novembre"
+        },
+        "slopeList": {
+          "label": "Registre des surfaces en pente",
+          "hint": "Portail LAWIS → surfaces → registre des surfaces en pente (PDF)"
+        },
+        "cultureList": {
+          "label": "Registre des surfaces par culture",
+          "hint": "Portail LAWIS → surfaces → registre des surfaces (PDF) : arbres, dates de fauche, durées des contrats"
+        },
+        "usageGeometry": {
+          "label": "Géométrie surfaces d'exploitation",
+          "hint": "Portail LAWIS → exporter les géométries → betriebsansicht-kul.zip"
+        },
+        "unitGeometry": {
+          "label": "Géométrie unités d'exploitation",
+          "hint": "betriebsansicht-bwe.zip, pour les contours des parcelles"
+        },
+        "farmDataSheet": {
+          "label": "Fiche des données de l'exploitation",
+          "hint": "Portail LAWIS → fiche des données (PDF) : cheptel et programmes annoncés"
+        },
+        "advancePayment": {
+          "label": "Acompte",
+          "hint": "Décision d'acompte (PDF), pour l'aperçu des versements"
+        }
+      },
+      "testedHint": "Testé jusqu'ici uniquement avec des documents des Grisons. Aidez-nous à rendre l'analyse disponible pour d'autres cantons et portails agricoles : écrivez-nous à <mail>support@coltivio.ch</mail>."
+    },
+    "csv": {
+      "unit": "Parcelle",
+      "localName": "Lieu-dit",
+      "municipality": "Commune",
+      "areaManaged": "Ares exploités",
+      "areaTotal": "Ares total",
+      "totalOnAreas": "Total lié aux parcelles",
+      "perAre": "fr./a",
+      "farmLevelShare": "Part des contributions à l'exploitation (selon la surface)",
+      "landRegisterParcels": "Biens-fonds",
+      "zone": "Zone",
+      "code": "Code",
+      "usage": "Utilisation",
+      "trees": "Arbres",
+      "slope18to35": "Ares 18-35%",
+      "slope35to50": "Ares 35-50%",
+      "slopeAbove50": "Ares >50%",
+      "cuttingDate": "Date de fauche",
+      "qualityLevelOneUntil": "QI jusqu'en",
+      "qualityLevelTwoUntil": "QII jusqu'en",
+      "networkUntil": "Mise en réseau jusqu'en"
+    },
+    "units": {
+      "francsPerAre": "fr./a",
+      "francs": "fr."
+    },
+    "noticeCount_one": "{{count}} remarque",
+    "noticeCount_other": "{{count}} remarques",
+    "unitNotFound": "Cette parcelle ne figure pas dans les fichiers chargés."
   }
 }

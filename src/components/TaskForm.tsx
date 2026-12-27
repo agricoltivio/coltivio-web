@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { X, Plus, Sparkles } from "lucide-react";
 import { ChecklistGenerationDialog } from "@/components/ChecklistGenerationDialog";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export interface TaskFormData {
   name: string;
@@ -50,6 +51,7 @@ export function TaskForm({
     control,
     watch,
     setValue,
+    formState: { isDirty },
   } = useForm<TaskFormData>({
     defaultValues: task
       ? {
@@ -109,7 +111,7 @@ export function TaskForm({
   function addLabel() {
     const trimmed = labelInput.trim();
     if (trimmed && !watchedLabels.includes(trimmed)) {
-      setValue("labels", [...watchedLabels, trimmed]);
+      setValue("labels", [...watchedLabels, trimmed], { shouldDirty: true });
     }
     setLabelInput("");
   }
@@ -118,6 +120,7 @@ export function TaskForm({
     setValue(
       "labels",
       watchedLabels.filter((l) => l !== label),
+      { shouldDirty: true },
     );
   }
 
@@ -126,7 +129,7 @@ export function TaskForm({
       {/* Name */}
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="name">{t("tasks.name")} *</FieldLabel>
+          <FieldLabel htmlFor="name">{t("tasks.name")}</FieldLabel>
           <Input id="name" type="text" {...register("name", { required: true })} />
         </Field>
       </FieldGroup>
@@ -134,7 +137,7 @@ export function TaskForm({
       {/* Description */}
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="description">{t("tasks.description")}</FieldLabel>
+          <FieldLabel htmlFor="description" optional>{t("tasks.description")}</FieldLabel>
           <Textarea id="description" rows={3} {...register("description")} />
         </Field>
       </FieldGroup>
@@ -142,7 +145,7 @@ export function TaskForm({
       {/* Assignee + Due date row */}
       <FieldGroup className="flex-row">
         <Field>
-          <FieldLabel htmlFor="assigneeId">{t("tasks.assignee")}</FieldLabel>
+          <FieldLabel htmlFor="assigneeId" optional>{t("tasks.assignee")}</FieldLabel>
           <select
             id="assigneeId"
             className="w-full border rounded px-3 py-2 text-sm"
@@ -157,7 +160,7 @@ export function TaskForm({
           </select>
         </Field>
         <Field>
-          <FieldLabel htmlFor="dueDate">{t("tasks.dueDate")}</FieldLabel>
+          <FieldLabel htmlFor="dueDate" optional>{t("tasks.dueDate")}</FieldLabel>
           <Input id="dueDate" type="date" {...register("dueDate")} />
         </Field>
       </FieldGroup>
@@ -165,7 +168,7 @@ export function TaskForm({
       {/* Labels */}
       <FieldGroup>
         <Field>
-          <FieldLabel>{t("tasks.labels")}</FieldLabel>
+          <FieldLabel optional>{t("tasks.labels")}</FieldLabel>
           <div className="flex flex-wrap gap-2 mb-2">
             {watchedLabels.map((label) => (
               <Badge key={label} variant="secondary" className="flex items-center gap-1">
@@ -247,7 +250,7 @@ export function TaskForm({
                 />
               </Field>
               <Field>
-                <FieldLabel htmlFor="recurrenceUntil">
+                <FieldLabel htmlFor="recurrenceUntil" optional>
                   {t("tasks.recurrence.until")}
                 </FieldLabel>
                 <Input id="recurrenceUntil" type="date" {...register("recurrence.until")} />
@@ -312,6 +315,7 @@ export function TaskForm({
           {t("common.save")}
         </Button>
       </div>
+      <DiscardChangesPrompt when={isDirty} />
     </form>
   );
 }

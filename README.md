@@ -23,7 +23,7 @@ Deployed at `app.coltivio.ch`. The landing page lives in [coltivio-landing](http
 
 ## Getting started
 
-**Prerequisites:** Node.js 20+, pnpm 9+
+**Prerequisites:** Node.js 22.24.0 (see `.node-version`), pnpm 11
 
 ```sh
 git clone https://github.com/coltivio/coltivio-web
@@ -60,4 +60,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-[AGPL-3.0 with Commons Clause](./LICENSE) — free to use and self-host, not for resale.
+Licensed under the [GNU Affero General Public License v3.0](./LICENSE) with an additional app-store distribution permission and a trademark term. The licensor is Verein AgriColtivio. See [NOTICE](./NOTICE) for these terms and [CLA.md](./CLA.md) for contributions.

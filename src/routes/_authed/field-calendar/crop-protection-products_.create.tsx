@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 const searchSchema = z.object({ returnTo: z.string().optional() });
 
@@ -34,6 +35,7 @@ type ProductFormData = {
   name: string;
   unit: CropProtectionProductUnit;
   description: string;
+  registrationNumber: string;
 };
 
 function CreateCropProtectionProductPage() {
@@ -43,8 +45,8 @@ function CreateCropProtectionProductPage() {
   const queryClient = useQueryClient();
   const { returnTo } = Route.useSearch();
 
-  const { register, handleSubmit, setValue, watch } = useForm<ProductFormData>({
-    defaultValues: { name: "", unit: "ml", description: "" },
+  const { register, handleSubmit, setValue, watch, formState: { isDirty } } = useForm<ProductFormData>({
+    defaultValues: { name: "", unit: "ml", description: "", registrationNumber: "" },
   });
 
   const createMutation = useMutation({
@@ -54,6 +56,8 @@ function CreateCropProtectionProductPage() {
           name: data.name,
           unit: data.unit,
           description: data.description || undefined,
+          // An emptied field clears the number
+          registrationNumber: data.registrationNumber.trim() || null,
         },
       });
       if (response.error) {
@@ -86,16 +90,16 @@ function CreateCropProtectionProductPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("cropProtectionProducts.name")} *</Label>
+          <Label htmlFor="name">{t("cropProtectionProducts.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("cropProtectionProducts.unit")} *</Label>
+          <Label>{t("cropProtectionProducts.unit")}</Label>
           <Select
             value={watch("unit")}
             onValueChange={(val) =>
-              setValue("unit", val as CropProtectionProductUnit)
+              setValue("unit", val as CropProtectionProductUnit, { shouldDirty: true })
             }
           >
             <SelectTrigger>
@@ -112,10 +116,15 @@ function CreateCropProtectionProductPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="description">
+          <Label htmlFor="description" optional>
             {t("cropProtectionProducts.description")}
           </Label>
           <Textarea id="description" {...register("description")} />
+        </div>
+
+        <div className="space-y-1">
+          <Label htmlFor="registrationNumber" optional>{t("common.registrationNumber")}</Label>
+          <Input id="registrationNumber" placeholder="W-1234" {...register("registrationNumber")} />
         </div>
 
         <div className="flex gap-2 pt-2">
@@ -133,6 +142,7 @@ function CreateCropProtectionProductPage() {
           </Button>
         </div>
       </form>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
   );
 }

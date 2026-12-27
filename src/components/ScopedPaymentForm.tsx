@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export interface ScopedPaymentFormData {
   date: string;
@@ -20,22 +21,28 @@ export interface ScopedPaymentFormData {
   currency: string;
   method: PaymentMethod;
   notes: string | null;
+  periodStart: string | null;
 }
 
 export interface ScopedPaymentFormProps {
   payment?: ScopedPayment;
+  // Sponsorship payments only: the sponsorship years to choose from, the first matching default is preselected
+  periodOptions?: Array<{ value: string; label: string }>;
+  defaultPeriodStart?: string;
   onSubmit: (data: ScopedPaymentFormData) => void;
   isSubmitting?: boolean;
 }
 
 export function ScopedPaymentForm({
   payment,
+  periodOptions,
+  defaultPeriodStart,
   onSubmit,
   isSubmitting = false,
 }: ScopedPaymentFormProps) {
   const { t } = useTranslation();
 
-  const { register, handleSubmit, control } = useForm<ScopedPaymentFormData>({
+  const { register, handleSubmit, control, formState: { isDirty } } = useForm<ScopedPaymentFormData>({
     defaultValues: payment
       ? {
           date: payment.date.split("T")[0],
@@ -43,6 +50,7 @@ export function ScopedPaymentForm({
           currency: payment.currency,
           method: payment.method,
           notes: payment.notes,
+          periodStart: payment.periodStart?.slice(0, 10) ?? defaultPeriodStart ?? null,
         }
       : {
           date: toLocalDateString(new Date()),
@@ -50,6 +58,7 @@ export function ScopedPaymentForm({
           currency: "CHF",
           method: "bank_transfer",
           notes: null,
+          periodStart: defaultPeriodStart ?? null,
         },
   });
 
@@ -57,7 +66,7 @@ export function ScopedPaymentForm({
     <form onSubmit={handleSubmit(onSubmit)} className="max-w-lg">
       <FieldGroup className="flex-row">
         <Field>
-          <FieldLabel htmlFor="date">{t("payments.date")} *</FieldLabel>
+          <FieldLabel htmlFor="date">{t("payments.date")}</FieldLabel>
           <Input
             id="date"
             type="date"
@@ -65,7 +74,7 @@ export function ScopedPaymentForm({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="amount">{t("payments.amount")} *</FieldLabel>
+          <FieldLabel htmlFor="amount">{t("payments.amount")}</FieldLabel>
           <Input
             id="amount"
             type="number"
@@ -81,7 +90,7 @@ export function ScopedPaymentForm({
 
       <FieldGroup className="mt-7">
         <Field className="max-w-48">
-          <FieldLabel htmlFor="method">{t("payments.method")} *</FieldLabel>
+          <FieldLabel htmlFor="method">{t("payments.method")}</FieldLabel>
           <Controller
             name="method"
             control={control}
@@ -104,9 +113,35 @@ export function ScopedPaymentForm({
         </Field>
       </FieldGroup>
 
+      {periodOptions && periodOptions.length > 0 && (
+        <FieldGroup className="mt-7">
+          <Field className="max-w-md">
+            <FieldLabel htmlFor="periodStart" optional>{t("payments.forPeriod")}</FieldLabel>
+            <Controller
+              name="periodStart"
+              control={control}
+              render={({ field }) => (
+                <Select value={field.value ?? undefined} onValueChange={field.onChange}>
+                  <SelectTrigger id="periodStart" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {periodOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          </Field>
+        </FieldGroup>
+      )}
+
       <FieldGroup className="mt-7">
         <Field>
-          <FieldLabel htmlFor="notes">{t("payments.notes")}</FieldLabel>
+          <FieldLabel htmlFor="notes" optional>{t("payments.notes")}</FieldLabel>
           <Textarea id="notes" rows={3} {...register("notes")} />
         </Field>
       </FieldGroup>
@@ -116,6 +151,7 @@ export function ScopedPaymentForm({
           {t("common.save")}
         </Button>
       </div>
+      <DiscardChangesPrompt when={isDirty} />
     </form>
   );
 }

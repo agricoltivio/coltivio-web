@@ -20,6 +20,8 @@ import {
 export const Route = createFileRoute("/_authed/parasite-checks/create")({
   validateSearch: z.object({
     previousCheckId: z.string().optional(),
+    // Opened from an animal's page: the animal is preselected and saving returns there
+    animalId: z.string().optional(),
   }),
   loader: ({ context: { queryClient } }) => {
     queryClient.ensureQueryData(animalsQueryOptions(false));
@@ -35,7 +37,7 @@ function CreateParasiteCheckPage() {
   const navigate = useNavigate();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { previousCheckId } = Route.useSearch();
+  const { previousCheckId, animalId } = Route.useSearch();
 
   const animalsQuery = useQuery(animalsQueryOptions(false));
   const herdsQuery = useQuery(herdsQueryOptions());
@@ -64,7 +66,24 @@ function CreateParasiteCheckPage() {
           to: "/parasite-checks/$checkId",
           params: { checkId: createdCheck.previousCheckId },
           replace: true,
+          ignoreBlocker: true,
         });
+        return;
+      }
+      // Leaving after the save: back() pops later, when the mutation has settled, so without
+      // ignoreBlocker the discard prompt would ask about the changes that were just saved.
+      // Opened from an animal's page: back there
+      if (animalId) {
+        if (router.history.canGoBack()) {
+          router.history.back({ ignoreBlocker: true });
+        } else {
+          navigate({
+            to: "/animals/$animalId",
+            params: { animalId },
+            replace: true,
+            ignoreBlocker: true,
+          });
+        }
         return;
       }
       // A base check returns to the overview, showing its animal type
@@ -73,6 +92,8 @@ function CreateParasiteCheckPage() {
           to: "/animals/parasite-checks",
           search: { animalType: createdCheck.animalType ?? undefined },
           replace: true,
+          // runs from the history subscriber while the form is still mounted
+          ignoreBlocker: true,
         });
       if (!router.history.canGoBack()) {
         showOverview();
@@ -84,7 +105,7 @@ function CreateParasiteCheckPage() {
         unsubscribe();
         showOverview();
       });
-      router.history.back();
+      router.history.back({ ignoreBlocker: true });
     },
   });
 
@@ -102,7 +123,10 @@ function CreateParasiteCheckPage() {
   return (
     <PageContent title={t("parasiteChecks.newCheck")} showBackButton>
       <ParasiteCheckForm
-        defaults={{ previousCheckId }}
+        defaults={{
+          previousCheckId,
+          animalIds: animalId ? [animalId] : undefined,
+        }}
         animals={animalsQuery.data.result}
         herds={herdsQuery.data?.result ?? []}
         treatments={treatmentsQuery.data?.result ?? []}

@@ -127,6 +127,14 @@ function CropDetailPage() {
             <DetailItem label={t("crops.variety")} value={crop.variety || "-"} />
             <DetailItem label={t("crops.family")} value={crop.family?.name || "-"} />
             <DetailItem
+              label={t("crops.usage")}
+              value={
+                crop.usage != null
+                  ? `${t(`fieldCalendar.plots.usageCodes.${crop.usage}`, { defaultValue: String(crop.usage) })} (${crop.usage})`
+                  : "-"
+              }
+            />
+            <DetailItem
               label={t("crops.waitingTimeInYears")}
               value={crop.waitingTimeInYears ?? "-"}
             />

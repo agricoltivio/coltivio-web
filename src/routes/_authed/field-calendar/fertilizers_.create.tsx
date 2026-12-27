@@ -9,6 +9,7 @@ import {
   FERTILIZER_UNITS,
   type FertilizerType,
   type FertilizerUnit,
+  formatFertilizerUnit,
 } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 const searchSchema = z.object({ returnTo: z.string().optional() });
 
@@ -37,6 +39,7 @@ type FertilizerFormData = {
   type: FertilizerType;
   unit: FertilizerUnit;
   description: string;
+  registrationNumber: string;
 };
 
 function CreateFertilizerPage() {
@@ -46,13 +49,13 @@ function CreateFertilizerPage() {
   const queryClient = useQueryClient();
   const { returnTo } = Route.useSearch();
 
-  const { register, handleSubmit, setValue, watch } =
+  const { register, handleSubmit, setValue, watch, formState: { isDirty } } =
     useForm<FertilizerFormData>({
       defaultValues: {
         name: "",
         type: "mineral",
         unit: "kg",
-        description: "",
+        description: "", registrationNumber: "",
       },
     });
 
@@ -64,6 +67,8 @@ function CreateFertilizerPage() {
           type: data.type,
           unit: data.unit,
           description: data.description || undefined,
+          // An emptied field clears the number
+          registrationNumber: data.registrationNumber.trim() || null,
         },
       });
       if (response.error) {
@@ -94,15 +99,15 @@ function CreateFertilizerPage() {
         className="space-y-4 max-w-lg"
       >
         <div className="space-y-1">
-          <Label htmlFor="name">{t("fertilizers.name")} *</Label>
+          <Label htmlFor="name">{t("fertilizers.name")}</Label>
           <Input id="name" {...register("name", { required: true })} />
         </div>
 
         <div className="space-y-1">
-          <Label>{t("fertilizers.type")} *</Label>
+          <Label>{t("fertilizers.type")}</Label>
           <Select
             value={watch("type")}
-            onValueChange={(val) => setValue("type", val as FertilizerType)}
+            onValueChange={(val) => setValue("type", val as FertilizerType, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue />
@@ -118,10 +123,10 @@ function CreateFertilizerPage() {
         </div>
 
         <div className="space-y-1">
-          <Label>{t("fertilizers.unit")} *</Label>
+          <Label>{t("fertilizers.unit")}</Label>
           <Select
             value={watch("unit")}
-            onValueChange={(val) => setValue("unit", val as FertilizerUnit)}
+            onValueChange={(val) => setValue("unit", val as FertilizerUnit, { shouldDirty: true })}
           >
             <SelectTrigger>
               <SelectValue />
@@ -129,7 +134,7 @@ function CreateFertilizerPage() {
             <SelectContent>
               {FERTILIZER_UNITS.map((unit) => (
                 <SelectItem key={unit} value={unit}>
-                  {unit}
+                  {formatFertilizerUnit(unit)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -137,8 +142,13 @@ function CreateFertilizerPage() {
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="description">{t("fertilizers.description")}</Label>
+          <Label htmlFor="description" optional>{t("fertilizers.description")}</Label>
           <Textarea id="description" {...register("description")} />
+        </div>
+
+        <div className="space-y-1">
+          <Label htmlFor="registrationNumber" optional>{t("common.registrationNumber")}</Label>
+          <Input id="registrationNumber" {...register("registrationNumber")} />
         </div>
 
         <div className="flex gap-2 pt-2">
@@ -154,6 +164,7 @@ function CreateFertilizerPage() {
           </Button>
         </div>
       </form>
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
   );
 }

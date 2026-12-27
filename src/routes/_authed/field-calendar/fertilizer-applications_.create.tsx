@@ -20,12 +20,20 @@ import {
   FERTILIZER_UNITS,
   type FertilizerType,
   type FertilizerUnit,
+  formatFertilizerUnit,
 } from "@/api/types";
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
+import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
+import {
+  type FertilizerMethod,
+  fertilizerMethodsFor,
+  methodFitsFertilizer,
+} from "@/lib/fertilizerMethods";
 import { PlotDivideSection, sumDivided } from "@/components/PlotDivideSection";
-import { WizardNav, WizardProgress } from "@/components/wizard/WizardShell";
+import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
 import {
   Dialog,
   DialogContent,
@@ -43,9 +51,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useConfirmDelete } from "@/components/useConfirmDelete";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 type FertilizerApplicationUnit = FertilizerApplication["unit"];
-type FertilizerMethod = NonNullable<FertilizerApplication["method"]>;
 
 const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "load",
@@ -54,8 +63,6 @@ const FERTILIZER_APPLICATION_UNITS: FertilizerApplicationUnit[] = [
   "amount_per_hectare",
   "other",
 ];
-
-const FERTILIZER_METHODS: FertilizerMethod[] = ["spray", "spread", "other"];
 
 const ALL_STEPS = [
   "fertilizer",
@@ -103,7 +110,8 @@ type FertilizerModalFormData = {
 };
 
 function CreateFertilizerApplication() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { confirmDelete, confirmDeleteDialog } = useConfirmDelete();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { plotId: defaultPlotId, returnTo } = Route.useSearch();
@@ -121,6 +129,8 @@ function CreateFertilizerApplication() {
   }
 
   const [step, setStep] = useState<WizardStep>("fertilizer");
+  // parts of plots selected by drawing on the map, keyed by plot id
+  const [drawnAreas, setDrawnAreas] = useState<Record<string, DrawnArea>>({});
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
   const [savePresetOpen, setSavePresetOpen] = useState(false);
   const [managePresetsOpen, setManagePresetsOpen] = useState(false);
@@ -134,7 +144,7 @@ function CreateFertilizerApplication() {
   const fertilizersQuery = useQuery(fertilizersQueryOptions());
   const presetsQuery = useQuery(fertilizerApplicationPresetsQueryOptions());
 
-  const { register, setValue, watch, getValues } = useForm<FormData>({
+  const { register, setValue, watch, getValues, formState: { isDirty } } = useForm<FormData>({
     defaultValues: {
       plotIds: defaultPlotId ? [defaultPlotId] : [],
       fertilizerId: "",
@@ -147,15 +157,22 @@ function CreateFertilizerApplication() {
     },
   });
 
-  const fertilizerForm = useForm<FertilizerModalFormData>({
+  // A user change of the fertilizer clears a slurry method that doesn't fit it
+  function selectFertilizer(fertilizerId: string, type: FertilizerType | undefined) {
+    setValue("fertilizerId", fertilizerId, { shouldDirty: true });
+    const method = getValues("method");
+    if (method && !methodFitsFertilizer(type, method)) {
+      setValue("method", "", { shouldDirty: true });
+    }
+  }
+
+  const fertilizerForm =useForm<FertilizerModalFormData>({
     defaultValues: { name: "", type: "mineral", unit: "kg", description: "" },
   });
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const selectedPlots = data.plotIds
-        .map((plotId) => plots.find((p) => p.id === plotId))
-        .filter((p): p is Plot => p != null);
+      // the same list as the plots/summary steps show (drawn areas applied)
       if (selectedPlots.length === 0) throw new Error("Plot not found");
 
       const amountPerUnit = parseFloat(data.amountPerUnit) || 0;
@@ -268,7 +285,7 @@ function CreateFertilizerApplication() {
         return { ...old, result: [...old.result, newFertilizer] };
       });
       queryClient.invalidateQueries({ queryKey: ["fertilizers"] });
-      setValue("fertilizerId", newFertilizer.id);
+      selectFertilizer(newFertilizer.id, newFertilizer.type);
       setCreateFertilizerOpen(false);
       fertilizerForm.reset();
     },
@@ -295,11 +312,13 @@ function CreateFertilizerApplication() {
   }, [plotIdsKey]);
 
   const selectedFertilizer = fertilizers.find((f) => f.id === watchedFertilizerId);
-  const fertilizerUnitLabel = selectedFertilizer?.unit ?? "";
+  const fertilizerUnitLabel = formatFertilizerUnit(selectedFertilizer?.unit ?? "");
 
   const selectedPlots = watchedPlotIds
     .map((plotId) => plots.find((p) => p.id === plotId))
-    .filter((p): p is Plot => p != null);
+    .filter((p): p is Plot => p != null)
+    // drawn areas replace the geometry and size of partly covered plots
+    .map((plot) => withDrawnArea(plot, drawnAreas));
   const isMultiPlot = selectedPlots.length > 1;
 
   // total_amount and amount_per_hectare carry a fixed amount, so the number of
@@ -371,15 +390,15 @@ function CreateFertilizerApplication() {
     const preset = presets.find((p) => p.id === presetId);
     if (!preset) return;
     setSelectedPresetId(presetId);
-    setValue("fertilizerId", preset.fertilizerId);
-    setValue("unit", preset.unit);
-    setValue("method", preset.method ?? "");
-    setValue("amountPerUnit", preset.amountPerUnit.toString());
+    setValue("fertilizerId", preset.fertilizerId, { shouldDirty: true });
+    setValue("unit", preset.unit, { shouldDirty: true });
+    setValue("method", preset.method ?? "", { shouldDirty: true });
+    setValue("amountPerUnit", preset.amountPerUnit.toString(), { shouldDirty: true });
   }
 
   // Label for the "amount per unit" input, matching the RN app: "l / Fuder",
   // "Gesamtmenge (l)" for total_amount, "l / ha" for amount_per_hectare.
-  const fertilizerUnit = selectedFertilizer?.unit ?? "kg";
+  const fertilizerUnit = formatFertilizerUnit(selectedFertilizer?.unit ?? "kg");
   const amountPerUnitLabel =
     watchedUnit === "total_amount"
       ? `${t("fieldCalendar.fertilizerApplications.units.total_amount")} (${fertilizerUnit})`
@@ -400,6 +419,23 @@ function CreateFertilizerApplication() {
           label={t(
             `fieldCalendar.fertilizerApplications.wizard.steps.${activeStep}`,
           )}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={activeStep === "summary"}
+              canAdvance={
+                activeStep === "summary"
+                  ? !divideInvalid
+                  : stepValid(activeStep)
+              }
+              saving={createMutation.isPending}
+              onBack={goBack}
+              onCancel={goToOverview}
+              onNext={goNext}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {/* Step: fertilizer + date */}
@@ -412,7 +448,7 @@ function CreateFertilizerApplication() {
                   <Select
                     value={watchedFertilizerId}
                     onValueChange={(v) => {
-                      if (v) setValue("fertilizerId", v);
+                      if (v) selectFertilizer(v, fertilizers.find((f) => f.id === v)?.type);
                     }}
                   >
                     <SelectTrigger className="w-full">
@@ -504,7 +540,7 @@ function CreateFertilizerApplication() {
                   <Select
                     value={watchedUnit}
                     onValueChange={(v) =>
-                      setValue("unit", v as FertilizerApplicationUnit)
+                      setValue("unit", v as FertilizerApplicationUnit, { shouldDirty: true })
                     }
                   >
                     <SelectTrigger>
@@ -525,7 +561,7 @@ function CreateFertilizerApplication() {
                 <Label>{t("fieldCalendar.fertilizerApplications.method")}</Label>
                 <Select
                   value={watchedMethod}
-                  onValueChange={(v) => setValue("method", v as FertilizerMethod | "")}
+                  onValueChange={(v) => setValue("method", v as FertilizerMethod | "", { shouldDirty: true })}
                 >
                   <SelectTrigger>
                     <SelectValue
@@ -533,7 +569,7 @@ function CreateFertilizerApplication() {
                     />
                   </SelectTrigger>
                   <SelectContent>
-                    {FERTILIZER_METHODS.map((method) => (
+                    {fertilizerMethodsFor(selectedFertilizer?.type, watchedMethod).map((method) => (
                       <SelectItem key={method} value={method}>
                         {t(`fieldCalendar.fertilizerApplications.methods.${method}`)}
                       </SelectItem>
@@ -581,7 +617,9 @@ function CreateFertilizerApplication() {
             <MultiPlotPicker
               plots={plots}
               value={watchedPlotIds}
-              onChange={(ids) => setValue("plotIds", ids)}
+              onChange={(ids) => setValue("plotIds", ids, { shouldDirty: true })}
+              drawnAreas={drawnAreas}
+              onDrawnAreasChange={setDrawnAreas}
             />
           </div>
         )}
@@ -602,6 +640,21 @@ function CreateFertilizerApplication() {
         {/* Step: summary */}
         {activeStep === "summary" && (
           <div className="space-y-4">
+            <SelectedPlotsMap
+              plots={selectedPlots}
+              amountLabels={Object.fromEntries(
+                selectedPlots.map((plot) => {
+                  // a single plot gets the whole amount, several plots their split from the divide step
+                  const plotAmount = isMultiPlot
+                    ? parseFloat(unitsByPlot[plot.id] ?? "") || 0
+                    : roundedTotal;
+                  return [
+                    plot.id,
+                    `${plotAmount.toLocaleString(i18n.language, { maximumFractionDigits: 2 })} ${fertilizerUnitLabel}`,
+                  ];
+                }),
+              )}
+            />
             <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
                 label={t("fieldCalendar.fertilizerApplications.fertilizer")}
@@ -658,24 +711,12 @@ function CreateFertilizerApplication() {
             </dl>
 
             <div className="space-y-1">
-              <Label>{t("fieldCalendar.tillages.notes")}</Label>
+              <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
               <Textarea {...register("additionalNotes")} rows={3} />
             </div>
           </div>
         )}
 
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={activeStep === "summary"}
-          canAdvance={
-            activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
-          }
-          saving={createMutation.isPending}
-          onBack={goBack}
-          onCancel={goToOverview}
-          onNext={goNext}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
 
       {/* Save as preset dialog */}
@@ -734,7 +775,7 @@ function CreateFertilizerApplication() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    onClick={() => deletePresetMutation.mutate(preset.id)}
+                    onClick={() => confirmDelete(() => deletePresetMutation.mutate(preset.id))}
                     disabled={deletePresetMutation.isPending}
                   >
                     <Trash2Icon className="size-4 text-destructive" />
@@ -765,11 +806,11 @@ function CreateFertilizerApplication() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">
-              <Label>{t("fertilizers.name")} *</Label>
+              <Label>{t("fertilizers.name")}</Label>
               <Input {...fertilizerForm.register("name", { required: true })} />
             </div>
             <div className="space-y-1">
-              <Label>{t("fertilizers.type")} *</Label>
+              <Label>{t("fertilizers.type")}</Label>
               <Select
                 value={fertilizerForm.watch("type")}
                 onValueChange={(v) =>
@@ -789,7 +830,7 @@ function CreateFertilizerApplication() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("fertilizers.unit")} *</Label>
+              <Label>{t("fertilizers.unit")}</Label>
               <Select
                 value={fertilizerForm.watch("unit")}
                 onValueChange={(v) =>
@@ -802,14 +843,14 @@ function CreateFertilizerApplication() {
                 <SelectContent>
                   {FERTILIZER_UNITS.map((unit) => (
                     <SelectItem key={unit} value={unit}>
-                      {unit}
+                      {formatFertilizerUnit(unit)}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("fertilizers.description")}</Label>
+              <Label optional>{t("fertilizers.description")}</Label>
               <Textarea {...fertilizerForm.register("description")} />
             </div>
           </div>
@@ -834,21 +875,8 @@ function CreateFertilizerApplication() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {confirmDeleteDialog}
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
-  );
-}
-
-function SummaryRow({
-  label,
-  value,
-}: {
-  label: string;
-  value: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-start justify-between gap-4 px-3 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right">{value}</dd>
-    </div>
   );
 }

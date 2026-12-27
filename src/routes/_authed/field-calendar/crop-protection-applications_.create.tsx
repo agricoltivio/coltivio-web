@@ -22,8 +22,10 @@ import {
 import { PageContent } from "@/components/PageContent";
 import { Button } from "@/components/ui/button";
 import { MultiPlotPicker } from "@/components/MultiPlotPicker";
+import { SelectedPlotsMap } from "@/components/SelectedPlotsMap";
+import { withDrawnArea, type DrawnArea } from "@/lib/drawnAreas";
 import { PlotDivideSection, sumDivided } from "@/components/PlotDivideSection";
-import { WizardNav, WizardProgress } from "@/components/wizard/WizardShell";
+import { WizardNav, WizardProgress, SummaryRow } from "@/components/wizard/WizardShell";
 import {
   Dialog,
   DialogContent,
@@ -41,6 +43,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useConfirmDelete } from "@/components/useConfirmDelete";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 type CropProtectionMethod = NonNullable<CropProtectionApplication["method"]>;
 // Reuse the unit type from fertilizer since they share the same enum.
@@ -107,7 +111,8 @@ type ProductModalFormData = {
 };
 
 function CreateCropProtectionApplication() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { confirmDelete, confirmDeleteDialog } = useConfirmDelete();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { plotId: defaultPlotId, returnTo } = Route.useSearch();
@@ -125,6 +130,8 @@ function CreateCropProtectionApplication() {
   }
 
   const [step, setStep] = useState<WizardStep>("product");
+  // parts of plots selected by drawing on the map, keyed by plot id
+  const [drawnAreas, setDrawnAreas] = useState<Record<string, DrawnArea>>({});
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
   const [savePresetOpen, setSavePresetOpen] = useState(false);
   const [managePresetsOpen, setManagePresetsOpen] = useState(false);
@@ -138,7 +145,7 @@ function CreateCropProtectionApplication() {
   const productsQuery = useQuery(cropProtectionProductsQueryOptions());
   const presetsQuery = useQuery(cropProtectionApplicationPresetsQueryOptions());
 
-  const { register, setValue, watch, getValues } = useForm<FormData>({
+  const { register, setValue, watch, getValues, formState: { isDirty } } = useForm<FormData>({
     defaultValues: {
       plotIds: defaultPlotId ? [defaultPlotId] : [],
       productId: "",
@@ -157,14 +164,12 @@ function CreateCropProtectionApplication() {
 
   const createMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const selectedPlotsForSubmit = data.plotIds
-        .map((plotId) => plots.find((p) => p.id === plotId))
-        .filter((p): p is Plot => p != null);
-      if (selectedPlotsForSubmit.length === 0) throw new Error("Plot not found");
+      // the same list as the plots/summary steps show (drawn areas applied)
+      if (selectedPlots.length === 0) throw new Error("Plot not found");
 
       const amountPerUnit = parseFloat(data.amountPerUnit) || 0;
       const numberOfUnits = parseFloat(data.numberOfUnits) || 0;
-      const multi = selectedPlotsForSubmit.length > 1;
+      const multi = selectedPlots.length > 1;
 
       const response = await apiClient.POST(
         "/v1/cropProtectionApplications/batch",
@@ -178,7 +183,7 @@ function CreateCropProtectionApplication() {
             additionalNotes: data.additionalNotes || undefined,
             // The divide step works in total-amount space (amountPerUnit ×
             // numberOfUnits); convert each plot's amount back to a unit count.
-            plots: selectedPlotsForSubmit.map((plot) => {
+            plots: selectedPlots.map((plot) => {
               if (!multi) {
                 return {
                   plotId: plot.id,
@@ -285,7 +290,7 @@ function CreateCropProtectionApplication() {
         },
       );
       queryClient.invalidateQueries({ queryKey: ["cropProtectionProducts"] });
-      setValue("productId", newProduct.id);
+      setValue("productId", newProduct.id, { shouldDirty: true });
       setCreateProductOpen(false);
       productForm.reset();
     },
@@ -316,7 +321,9 @@ function CreateCropProtectionApplication() {
 
   const selectedPlots = watchedPlotIds
     .map((plotId) => plots.find((p) => p.id === plotId))
-    .filter((p): p is Plot => p != null);
+    .filter((p): p is Plot => p != null)
+    // drawn areas replace the geometry and size of partly covered plots
+    .map((plot) => withDrawnArea(plot, drawnAreas));
   const isMultiPlot = selectedPlots.length > 1;
 
   // total_amount and amount_per_hectare carry a fixed amount, so the number of
@@ -384,9 +391,9 @@ function CreateCropProtectionApplication() {
     const preset = presets.find((p) => p.id === presetId);
     if (!preset) return;
     setSelectedPresetId(presetId);
-    setValue("method", preset.method ?? "spraying");
-    setValue("unit", preset.unit);
-    setValue("amountPerUnit", preset.amountPerUnit.toString());
+    setValue("method", preset.method ?? "spraying", { shouldDirty: true });
+    setValue("unit", preset.unit, { shouldDirty: true });
+    setValue("amountPerUnit", preset.amountPerUnit.toString(), { shouldDirty: true });
   }
 
   // Label for the "amount per unit" input, matching the RN app: "l / Fuder",
@@ -411,6 +418,21 @@ function CreateCropProtectionApplication() {
           label={t(
             `fieldCalendar.cropProtectionApplications.wizard.steps.${activeStep}`,
           )}
+          actions={
+            <WizardNav
+              compact
+              isFirst={stepIndex === 0}
+              isLast={activeStep === "summary"}
+              canAdvance={
+                activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
+              }
+              saving={createMutation.isPending}
+              onBack={goBack}
+              onCancel={goToOverview}
+              onNext={goNext}
+              onSave={() => createMutation.mutate(getValues())}
+            />
+          }
         />
 
         {/* Step: product + date */}
@@ -425,7 +447,7 @@ function CreateCropProtectionApplication() {
                   <Select
                     value={watchedProductId}
                     onValueChange={(v) => {
-                      if (v) setValue("productId", v);
+                      if (v) setValue("productId", v, { shouldDirty: true });
                     }}
                   >
                     <SelectTrigger className="w-full">
@@ -526,7 +548,7 @@ function CreateCropProtectionApplication() {
                   <Select
                     value={watchedUnit}
                     onValueChange={(v) =>
-                      setValue("unit", v as ApplicationUnit)
+                      setValue("unit", v as ApplicationUnit, { shouldDirty: true })
                     }
                   >
                     <SelectTrigger>
@@ -552,7 +574,7 @@ function CreateCropProtectionApplication() {
                 <Select
                   value={watchedMethod}
                   onValueChange={(v) =>
-                    setValue("method", v as CropProtectionMethod)
+                    setValue("method", v as CropProtectionMethod, { shouldDirty: true })
                   }
                 >
                   <SelectTrigger>
@@ -614,7 +636,9 @@ function CreateCropProtectionApplication() {
             <MultiPlotPicker
               plots={plots}
               value={watchedPlotIds}
-              onChange={(ids) => setValue("plotIds", ids)}
+              onChange={(ids) => setValue("plotIds", ids, { shouldDirty: true })}
+              drawnAreas={drawnAreas}
+              onDrawnAreasChange={setDrawnAreas}
             />
           </div>
         )}
@@ -635,6 +659,21 @@ function CreateCropProtectionApplication() {
         {/* Step: summary */}
         {activeStep === "summary" && (
           <div className="space-y-4">
+            <SelectedPlotsMap
+              plots={selectedPlots}
+              amountLabels={Object.fromEntries(
+                selectedPlots.map((plot) => {
+                  // a single plot gets the whole amount, several plots their split from the divide step
+                  const plotAmount = isMultiPlot
+                    ? parseFloat(unitsByPlot[plot.id] ?? "") || 0
+                    : roundedTotal;
+                  return [
+                    plot.id,
+                    `${plotAmount.toLocaleString(i18n.language, { maximumFractionDigits: 2 })} ${productUnitLabel}`,
+                  ];
+                }),
+              )}
+            />
             <dl className="divide-y rounded-lg border text-sm">
               <SummaryRow
                 label={t("fieldCalendar.cropProtectionApplications.product")}
@@ -694,24 +733,12 @@ function CreateCropProtectionApplication() {
             </dl>
 
             <div className="space-y-1">
-              <Label>{t("fieldCalendar.tillages.notes")}</Label>
+              <Label optional>{t("fieldCalendar.tillages.notes")}</Label>
               <Textarea {...register("additionalNotes")} rows={3} />
             </div>
           </div>
         )}
 
-        <WizardNav
-          isFirst={stepIndex === 0}
-          isLast={activeStep === "summary"}
-          canAdvance={
-            activeStep === "summary" ? !divideInvalid : stepValid(activeStep)
-          }
-          saving={createMutation.isPending}
-          onBack={goBack}
-          onCancel={goToOverview}
-          onNext={goNext}
-          onSave={() => createMutation.mutate(getValues())}
-        />
       </div>
 
       {/* Save as preset dialog */}
@@ -770,7 +797,7 @@ function CreateCropProtectionApplication() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    onClick={() => deletePresetMutation.mutate(preset.id)}
+                    onClick={() => confirmDelete(() => deletePresetMutation.mutate(preset.id))}
                     disabled={deletePresetMutation.isPending}
                   >
                     <Trash2Icon className="size-4 text-destructive" />
@@ -804,11 +831,11 @@ function CreateCropProtectionApplication() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">
-              <Label>{t("cropProtectionProducts.name")} *</Label>
+              <Label>{t("cropProtectionProducts.name")}</Label>
               <Input {...productForm.register("name", { required: true })} />
             </div>
             <div className="space-y-1">
-              <Label>{t("cropProtectionProducts.unit")} *</Label>
+              <Label>{t("cropProtectionProducts.unit")}</Label>
               <Select
                 value={productForm.watch("unit")}
                 onValueChange={(v) =>
@@ -828,7 +855,7 @@ function CreateCropProtectionApplication() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label>{t("cropProtectionProducts.description")}</Label>
+              <Label optional>{t("cropProtectionProducts.description")}</Label>
               <Textarea {...productForm.register("description")} />
             </div>
           </div>
@@ -853,21 +880,8 @@ function CreateCropProtectionApplication() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {confirmDeleteDialog}
+      <DiscardChangesPrompt when={isDirty} />
     </PageContent>
-  );
-}
-
-function SummaryRow({
-  label,
-  value,
-}: {
-  label: string;
-  value: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-start justify-between gap-4 px-3 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right">{value}</dd>
-    </div>
   );
 }

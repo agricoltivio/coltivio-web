@@ -50,6 +50,7 @@ type FamilyTreeNode = {
   dateOfBirth: string;
   dateOfDeath: string | null;
   sex: "male" | "female";
+  external: boolean;
 };
 
 type FamilyTreeEdge = {
@@ -169,9 +170,9 @@ function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
         <Badge variant="secondary" className="px-1.5 py-0 text-xs">
           {animal.sex === "male" ? "♂" : "♀"}
         </Badge>
-        {animal.earTagNumber && (
+        {(animal.earTagNumber || animal.external) && (
           <span className="truncate text-xs text-muted-foreground">
-            {animal.earTagNumber}
+            {[animal.earTagNumber, animal.external && t("animals.externalAnimal")].filter(Boolean).join(" · ")}
           </span>
         )}
       </div>

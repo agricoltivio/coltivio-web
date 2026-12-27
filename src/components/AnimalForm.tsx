@@ -12,8 +12,11 @@ import {
   type DeathReason,
 } from "@/api/types";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
+import { Info } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
 import {
@@ -31,6 +34,7 @@ import {
   ComboboxItem,
   ComboboxEmpty,
 } from "@/components/ui/combobox";
+import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 export interface AnimalFormData {
   name: string;
@@ -44,15 +48,33 @@ export interface AnimalFormData {
   deathReason: DeathReason | null;
   registered: boolean;
   usage: AnimalUsage;
+  color: string;
+  notes: string;
+  // an animal of another farm, mainly for the family tree
+  external: boolean;
+  originFarm: string;
 }
 
-type ComboboxOption = { value: string; label: string };
+// description is an optional secondary line (e.g. the ear tag number)
+type ComboboxOption = { value: string; label: string; description?: string };
+
+// Parent search matches both the name and the ear tag number
+function matchesParentOption(option: ComboboxOption, query: string) {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) return true;
+  return (
+    option.label.toLowerCase().includes(normalizedQuery) ||
+    (option.description?.toLowerCase().includes(normalizedQuery) ?? false)
+  );
+}
 
 export interface AnimalFormProps {
   animal?: AnimalDetail;
   earTagOptions: ComboboxOption[];
   motherOptions: ComboboxOption[];
   fatherOptions: ComboboxOption[];
+  // Presets for a new animal, e.g. the parent when creating offspring
+  initialValues?: Partial<AnimalFormData>;
   onSubmit: (data: AnimalFormData) => void;
   isSubmitting?: boolean;
 }
@@ -62,12 +84,13 @@ export function AnimalForm({
   earTagOptions,
   motherOptions,
   fatherOptions,
+  initialValues,
   onSubmit,
   isSubmitting = false,
 }: AnimalFormProps) {
   const { t } = useTranslation();
 
-  const { register, handleSubmit, control, watch, setValue } =
+  const { register, handleSubmit, control, watch, setValue, formState: { isDirty } } =
     useForm<AnimalFormData>({
       defaultValues: animal
         ? {
@@ -86,6 +109,10 @@ export function AnimalForm({
             deathReason: animal.deathReason,
             registered: animal.registered,
             usage: animal.usage,
+            color: animal.color ?? "",
+            notes: animal.notes ?? "",
+            external: animal.external,
+            originFarm: animal.originFarm ?? "",
           }
         : {
             name: "",
@@ -99,10 +126,17 @@ export function AnimalForm({
             deathReason: null,
             registered: false,
             usage: "other" as AnimalUsage,
+            color: "",
+            notes: "",
+            external: false,
+            originFarm: "",
+            ...initialValues,
           },
     });
 
   const dateOfDeath = watch("dateOfDeath");
+  // An animal of another farm: no TVD registration or usage, but where it comes from
+  const external = watch("external");
 
   // Clear death reason when date of death is cleared
   useEffect(() => {
@@ -116,7 +150,7 @@ export function AnimalForm({
       <FieldGroup className="flex-row">
         {/* Name */}
         <Field>
-          <FieldLabel htmlFor="name">{t("animals.name")} *</FieldLabel>
+          <FieldLabel htmlFor="name">{t("animals.name")}</FieldLabel>
           <Input
             id="name"
             type="text"
@@ -126,7 +160,7 @@ export function AnimalForm({
 
         {/* Type */}
         <Field className="max-w-40">
-          <FieldLabel htmlFor="type">{t("animals.type")} *</FieldLabel>
+          <FieldLabel htmlFor="type">{t("animals.type")}</FieldLabel>
           <Controller
             name="type"
             control={control}
@@ -148,9 +182,33 @@ export function AnimalForm({
           />
         </Field>
       </FieldGroup>
+      <FieldGroup className="mt-7">
+        <Field orientation="horizontal" className="gap-2">
+          <Controller
+            name="external"
+            control={control}
+            render={({ field }) => (
+              <Switch id="external" checked={field.value} onCheckedChange={field.onChange} />
+            )}
+          />
+          <Label htmlFor="external">{t("animals.externalAnimal")}</Label>
+        </Field>
+        {external && (
+          <>
+            <div className="flex gap-2 rounded-md bg-primary/10 p-3 text-sm text-primary">
+              <Info className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{t("animals.externalAnimalInfo")}</span>
+            </div>
+            <Field>
+              <FieldLabel htmlFor="originFarm" optional>{t("animals.originFarm")}</FieldLabel>
+              <Input id="originFarm" type="text" {...register("originFarm")} />
+            </Field>
+          </>
+        )}
+      </FieldGroup>
       <FieldGroup className="flex-row mt-7">
         <Field className="max-w-40">
-          <FieldLabel htmlFor="sex">{t("animals.sex")} *</FieldLabel>
+          <FieldLabel htmlFor="sex">{t("animals.sex")}</FieldLabel>
           <Controller
             name="sex"
             control={control}
@@ -172,7 +230,7 @@ export function AnimalForm({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="earTagId">{t("animals.earTag")}</FieldLabel>
+          <FieldLabel htmlFor="earTagId" optional>{t("animals.earTag")}</FieldLabel>
           <Controller
             name="earTagId"
             control={control}
@@ -197,7 +255,14 @@ export function AnimalForm({
                   <ComboboxList>
                     {(option) => (
                       <ComboboxItem key={option.value} value={option}>
-                        {option.label}
+                        <div className="flex flex-col">
+                          <span>{option.label}</span>
+                          {option.description && (
+                            <span className="text-xs text-muted-foreground">
+                              {option.description}
+                            </span>
+                          )}
+                        </div>
                       </ComboboxItem>
                     )}
                   </ComboboxList>
@@ -207,9 +272,10 @@ export function AnimalForm({
           />
         </Field>
 
-        {/* Usage */}
+        {/* Usage, not for an animal of another farm */}
+        {!external && (
         <Field className="max-w-40">
-          <FieldLabel htmlFor="usage">{t("animals.usage")} *</FieldLabel>
+          <FieldLabel htmlFor="usage">{t("animals.usage")}</FieldLabel>
           <Controller
             name="usage"
             control={control}
@@ -227,8 +293,11 @@ export function AnimalForm({
             )}
           />
         </Field>
+        )}
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
+        {/* TVD registration doesn't apply to an animal of another farm */}
+        {!external && (
         <Field className="flex flex-row items-center gap-2 pt-6">
           <Controller
             name="registered"
@@ -243,16 +312,21 @@ export function AnimalForm({
           />
           <Label htmlFor="registered">{t("animals.registered")}</Label>
         </Field>
+        )}
+        <Field>
+          <FieldLabel htmlFor="color" optional>{t("animals.color")}</FieldLabel>
+          <Input id="color" type="text" {...register("color")} />
+        </Field>
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
         <Field>
           <FieldLabel htmlFor="dateOfBirth">
-            {t("animals.dateOfBirth")} *
+            {t("animals.dateOfBirth")}
           </FieldLabel>
           <Input id="dateOfBirth" type="date" {...register("dateOfBirth")} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="dateOfDeath">
+          <FieldLabel htmlFor="dateOfDeath" optional>
             {t("animals.dateOfDeath")}
           </FieldLabel>
           <Input id="dateOfDeath" type="date" {...register("dateOfDeath")} />
@@ -261,7 +335,7 @@ export function AnimalForm({
         {/* Death Reason (only show if date of death is set) */}
         {dateOfDeath && (
           <Field>
-            <FieldLabel htmlFor="deathReason">
+            <FieldLabel htmlFor="deathReason" optional>
               {t("animals.deathReason")}
             </FieldLabel>
             <Controller
@@ -290,7 +364,7 @@ export function AnimalForm({
       </FieldGroup>
       <FieldGroup className="flex-row mt-7">
         <Field>
-          <FieldLabel htmlFor="motherId">{t("animals.mother")}</FieldLabel>
+          <FieldLabel htmlFor="motherId" optional>{t("animals.mother")}</FieldLabel>
           <Controller
             name="motherId"
             control={control}
@@ -298,6 +372,7 @@ export function AnimalForm({
               <Combobox
                 items={motherOptions}
                 itemToStringValue={(item: ComboboxOption) => item.label}
+                filter={matchesParentOption}
                 value={
                   motherOptions.find((o) => o.value === field.value) || null
                 }
@@ -315,7 +390,14 @@ export function AnimalForm({
                   <ComboboxList>
                     {(option) => (
                       <ComboboxItem key={option.value} value={option}>
-                        {option.label}
+                        <div className="flex flex-col">
+                          <span>{option.label}</span>
+                          {option.description && (
+                            <span className="text-xs text-muted-foreground">
+                              {option.description}
+                            </span>
+                          )}
+                        </div>
                       </ComboboxItem>
                     )}
                   </ComboboxList>
@@ -327,7 +409,7 @@ export function AnimalForm({
 
         {/* Father */}
         <Field>
-          <FieldLabel htmlFor="fatherId">{t("animals.father")}</FieldLabel>
+          <FieldLabel htmlFor="fatherId" optional>{t("animals.father")}</FieldLabel>
           <Controller
             name="fatherId"
             control={control}
@@ -335,6 +417,7 @@ export function AnimalForm({
               <Combobox
                 items={fatherOptions}
                 itemToStringValue={(item: ComboboxOption) => item.label}
+                filter={matchesParentOption}
                 value={
                   fatherOptions.find((o) => o.value === field.value) || null
                 }
@@ -352,7 +435,14 @@ export function AnimalForm({
                   <ComboboxList>
                     {(option) => (
                       <ComboboxItem key={option.value} value={option}>
-                        {option.label}
+                        <div className="flex flex-col">
+                          <span>{option.label}</span>
+                          {option.description && (
+                            <span className="text-xs text-muted-foreground">
+                              {option.description}
+                            </span>
+                          )}
+                        </div>
                       </ComboboxItem>
                     )}
                   </ComboboxList>
@@ -362,13 +452,19 @@ export function AnimalForm({
           />
         </Field>
 
-        {/* Actions */}
+      </FieldGroup>
+      <FieldGroup className="mt-7">
+        <Field>
+          <FieldLabel htmlFor="notes" optional>{t("animals.notes")}</FieldLabel>
+          <Textarea id="notes" rows={4} {...register("notes")} />
+        </Field>
       </FieldGroup>
       <div className="flex justify-end gap-3 pt-6">
         <Button type="submit" disabled={isSubmitting}>
           {t("common.save")}
         </Button>
       </div>
+      <DiscardChangesPrompt when={isDirty} />
     </form>
   );
 }
