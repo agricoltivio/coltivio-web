@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  useNavigate,
+  useRouter,
+} from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import ReactECharts from "echarts-for-react";
@@ -47,6 +51,7 @@ const ANIMAL_TYPES = [
   "donkey",
   "pig",
   "deer",
+  "chicken",
 ] as const;
 type AnimalType = (typeof ANIMAL_TYPES)[number];
 const WEEKDAY_ORDER = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
@@ -74,7 +79,11 @@ function MeadowUsagePage() {
   );
   const monthlyUsage = useMemo(
     () =>
-      computeMeadowMonthlyUsage(usageQuery.data ?? [], selectedYear, new Date()),
+      computeMeadowMonthlyUsage(
+        usageQuery.data ?? [],
+        selectedYear,
+        new Date(),
+      ),
     [usageQuery.data, selectedYear],
   );
 
@@ -87,7 +96,9 @@ function MeadowUsagePage() {
             .filter((schedule) => schedule.meadowId === meadowId)
             .map((schedule) => ({ herd, schedule })),
         )
-        .sort((a, b) => b.schedule.startDate.localeCompare(a.schedule.startDate)),
+        .sort((a, b) =>
+          b.schedule.startDate.localeCompare(a.schedule.startDate),
+        ),
     [herdsQuery.data, meadowId],
   );
 
@@ -109,13 +120,15 @@ function MeadowUsagePage() {
     donkey: t("animals.types.donkey"),
     pig: t("animals.types.pig"),
     deer: t("animals.types.deer"),
+    chicken: t("animals.types.chicken"),
   };
 
   // Tooltip of a month: days on the meadow and average animals per type
   function monthTooltip(month: number): string {
     const occupiedDays = monthlyUsage.occupiedDays[month];
     const lines = ANIMAL_TYPES.flatMap((animalType) => {
-      const animalDays = monthlyUsage.animalDaysByType[animalType]?.[month] ?? 0;
+      const animalDays =
+        monthlyUsage.animalDaysByType[animalType]?.[month] ?? 0;
       if (animalDays === 0 || occupiedDays === 0) return [];
       const average = Math.round((animalDays / occupiedDays) * 10) / 10;
       return [
@@ -170,7 +183,9 @@ function MeadowUsagePage() {
     if (schedule.recurrence) {
       const frequency = t(`herds.frequencies.${schedule.recurrence.frequency}`);
       // 2024-01-01 is a Monday
-      const formatter = new Intl.DateTimeFormat(i18n.language, { weekday: "short" });
+      const formatter = new Intl.DateTimeFormat(i18n.language, {
+        weekday: "short",
+      });
       const weekdayNames =
         isWeekdayStay && weekdays.length < 7
           ? weekdays
@@ -179,7 +194,9 @@ function MeadowUsagePage() {
               .map((index) => formatter.format(new Date(2024, 0, 1 + index)))
               .join(", ")
           : null;
-      summary += weekdayNames ? ` · ${frequency}: ${weekdayNames}` : ` · ${frequency}`;
+      summary += weekdayNames
+        ? ` · ${frequency}: ${weekdayNames}`
+        : ` · ${frequency}`;
     }
     return summary;
   }
@@ -187,14 +204,18 @@ function MeadowUsagePage() {
   if (meadowQuery.isLoading) {
     return (
       <PageContent title={t("common.loading")}>
-        <div className="py-8 text-center text-muted-foreground">{t("common.loading")}</div>
+        <div className="py-8 text-center text-muted-foreground">
+          {t("common.loading")}
+        </div>
       </PageContent>
     );
   }
   if (!meadow) {
     return (
       <PageContent title={t("common.error")}>
-        <div className="py-8 text-center text-destructive">{t("common.error")}</div>
+        <div className="py-8 text-center text-destructive">
+          {t("common.error")}
+        </div>
       </PageContent>
     );
   }
@@ -225,7 +246,7 @@ function MeadowUsagePage() {
             }
             isRestoring={restoreMutation.isPending}
             restoreFailed={restoreMutation.isError}
-          canRestore={canRestore}
+            canRestore={canRestore}
           />
         )}
         <p className="text-sm text-muted-foreground">
@@ -256,7 +277,11 @@ function MeadowUsagePage() {
                 ))}
               </div>
             )}
-            <ReactECharts option={chartOption} style={{ height: 240, width: "100%" }} notMerge />
+            <ReactECharts
+              option={chartOption}
+              style={{ height: 240, width: "100%" }}
+              notMerge
+            />
           </CardContent>
         </Card>
 

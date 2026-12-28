@@ -2,13 +2,21 @@ import { queryOptions } from "@tanstack/react-query";
 import { apiClient } from "./client";
 
 // includeExternal: animals of other farms too (e.g. as parents); the API leaves them out by default
-export const animalsQueryOptions = (onlyLiving?: boolean, includeExternal: boolean = false) => {
+export const animalsQueryOptions = (
+  onlyLiving?: boolean,
+  includeExternal: boolean = false,
+) => {
   return queryOptions({
-    queryKey: includeExternal ? ["animals", onlyLiving, "withExternal"] : ["animals", onlyLiving],
+    queryKey: includeExternal
+      ? ["animals", onlyLiving, "withExternal"]
+      : ["animals", onlyLiving],
     queryFn: async () => {
       const response = await apiClient.GET("/v1/animals", {
         params: {
-          query: { onlyLiving: String(onlyLiving), includeExternal: includeExternal ? "true" : undefined },
+          query: {
+            onlyLiving: String(onlyLiving),
+            includeExternal: includeExternal ? "true" : undefined,
+          },
         },
       });
       if (response.error) {
@@ -33,7 +41,8 @@ export const animalFamilyTreeQueryOptions = (type: string) => {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer",
+              | "deer"
+              | "chicken",
           },
         },
       });

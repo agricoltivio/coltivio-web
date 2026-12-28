@@ -193,7 +193,8 @@
       "horse": "Cavallo",
       "donkey": "Asino",
       "pig": "Maiale",
-      "deer": "Cervo"
+      "deer": "Cervo",
+      "chicken": "Gallina"
     },
     "typesPlural": {
       "goat": "Capre",
@@ -202,7 +203,8 @@
       "horse": "Cavalli",
       "donkey": "Asini",
       "pig": "Maiali",
-      "deer": "Cervi"
+      "deer": "Cervi",
+      "chicken": "Galline"
     },
     "deathReasons": {
       "died": "Morto",
@@ -2233,7 +2235,8 @@
       "horse": "In calore",
       "donkey": "In calore",
       "pig": "In calore",
-      "deer": "In calore"
+      "deer": "In calore",
+      "chicken": "Chioccia"
     },
     "amount": "Quantità",
     "conceptionFailed": "Non rimasta gravida",

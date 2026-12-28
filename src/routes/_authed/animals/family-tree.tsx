@@ -33,7 +33,16 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/_authed/animals/family-tree")({
   validateSearch: z.object({
     type: z
-      .enum(["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"])
+      .enum([
+        "goat",
+        "sheep",
+        "cow",
+        "horse",
+        "donkey",
+        "pig",
+        "deer",
+        "chicken",
+      ])
       .optional(),
     focusId: z.string().optional(),
   }),
@@ -75,7 +84,13 @@ function computeLayoutedElements(
   connectedIds: Set<string>,
 ): { nodes: AnimalRFNode[]; edges: Edge[] } {
   const g = new dagre.graphlib.Graph();
-  g.setGraph({ rankdir: "TB", ranksep: 80, nodesep: 24, marginx: 32, marginy: 32 });
+  g.setGraph({
+    rankdir: "TB",
+    ranksep: 80,
+    nodesep: 24,
+    marginx: 32,
+    marginy: 32,
+  });
   g.setDefaultEdgeLabel(() => ({}));
 
   for (const node of animals) {
@@ -147,57 +162,73 @@ function AnimalNode({ data }: NodeProps<AnimalRFNode>) {
 
   return (
     <>
-    <Handle type="target" position={Position.Top} style={{ visibility: "hidden" }} />
-    <div
-      style={{
-        width: NODE_W,
-        opacity: hasFocus && !isFocused && !isConnected ? 0.3 : isDead ? 0.65 : 1,
-        transition: "opacity 0.15s",
-      }}
-      className={[
-        "cursor-pointer rounded-lg border bg-card p-2.5 flex flex-col gap-1 shadow-sm hover:shadow-md transition-shadow",
-        isFocused
-          ? "border-primary ring-2 ring-primary/30"
-          : isConnected
-            ? "border-violet-400 ring-2 ring-violet-300/40"
-            : "border-slate-200",
-      ].join(" ")}
-    >
-      <div className="text-sm font-semibold break-words leading-tight">
-        {animal.name}
-      </div>
-      <div className="flex items-center gap-1.5 flex-wrap">
-        <Badge variant="secondary" className="px-1.5 py-0 text-xs">
-          {animal.sex === "male" ? "♂" : "♀"}
-        </Badge>
-        {(animal.earTagNumber || animal.external) && (
-          <span className="truncate text-xs text-muted-foreground">
-            {[animal.earTagNumber, animal.external && t("animals.externalAnimal")].filter(Boolean).join(" · ")}
-          </span>
+      <Handle
+        type="target"
+        position={Position.Top}
+        style={{ visibility: "hidden" }}
+      />
+      <div
+        style={{
+          width: NODE_W,
+          opacity:
+            hasFocus && !isFocused && !isConnected ? 0.3 : isDead ? 0.65 : 1,
+          transition: "opacity 0.15s",
+        }}
+        className={[
+          "cursor-pointer rounded-lg border bg-card p-2.5 flex flex-col gap-1 shadow-sm hover:shadow-md transition-shadow",
+          isFocused
+            ? "border-primary ring-2 ring-primary/30"
+            : isConnected
+              ? "border-violet-400 ring-2 ring-violet-300/40"
+              : "border-slate-200",
+        ].join(" ")}
+      >
+        <div className="text-sm font-semibold break-words leading-tight">
+          {animal.name}
+        </div>
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <Badge variant="secondary" className="px-1.5 py-0 text-xs">
+            {animal.sex === "male" ? "♂" : "♀"}
+          </Badge>
+          {(animal.earTagNumber || animal.external) && (
+            <span className="truncate text-xs text-muted-foreground">
+              {[
+                animal.earTagNumber,
+                animal.external && t("animals.externalAnimal"),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          )}
+        </div>
+        {ageYears !== null && (
+          <div className="text-xs text-muted-foreground">
+            {ageYears} {t("animals.years")}
+          </div>
+        )}
+        {isDead && (
+          <div className="text-xs text-destructive/70">
+            {t("animals.deceased")}
+          </div>
+        )}
+        {isFocused && (
+          <div className="mt-1 border-t pt-1">
+            <Link
+              to="/animals/$animalId"
+              params={{ animalId: animal.id }}
+              className="text-xs text-primary hover:underline"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {t("animals.viewProfile")} →
+            </Link>
+          </div>
         )}
       </div>
-      {ageYears !== null && (
-        <div className="text-xs text-muted-foreground">
-          {ageYears} {t("animals.years")}
-        </div>
-      )}
-      {isDead && (
-        <div className="text-xs text-destructive/70">{t("animals.deceased")}</div>
-      )}
-      {isFocused && (
-        <div className="mt-1 border-t pt-1">
-          <Link
-            to="/animals/$animalId"
-            params={{ animalId: animal.id }}
-            className="text-xs text-primary hover:underline"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {t("animals.viewProfile")} →
-          </Link>
-        </div>
-      )}
-    </div>
-    <Handle type="source" position={Position.Bottom} style={{ visibility: "hidden" }} />
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        style={{ visibility: "hidden" }}
+      />
     </>
   );
 }
@@ -235,7 +266,12 @@ function FamilyTreeCanvas({
 
     requestAnimationFrame(() => {
       if (focusIdRef.current) {
-        fitView({ nodes: [{ id: focusIdRef.current }], duration: 500, maxZoom: 1.2, padding: 0.3 });
+        fitView({
+          nodes: [{ id: focusIdRef.current }],
+          duration: 500,
+          maxZoom: 1.2,
+          padding: 0.3,
+        });
       } else {
         fitView({ duration: 500, padding: 0.1 });
       }
@@ -256,7 +292,12 @@ function FamilyTreeCanvas({
       minZoom={0.1}
       maxZoom={2}
     >
-      <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#e2e8f0" />
+      <Background
+        variant={BackgroundVariant.Dots}
+        gap={20}
+        size={1}
+        color="#e2e8f0"
+      />
       <Controls showInteractive={false} />
     </ReactFlow>
   );
@@ -311,7 +352,10 @@ function AnimalFamilyTreePage() {
     (id: string) => {
       navigate({
         to: "/animals/family-tree",
-        search: { type: type as AnimalType, focusId: id === focusId ? undefined : id },
+        search: {
+          type: type as AnimalType,
+          focusId: id === focusId ? undefined : id,
+        },
         replace: true,
       });
     },

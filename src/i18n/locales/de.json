@@ -193,7 +193,8 @@
       "horse": "Pferd",
       "donkey": "Esel",
       "pig": "Schwein",
-      "deer": "Hirsch"
+      "deer": "Hirsch",
+      "chicken": "Huhn"
     },
     "typesPlural": {
       "goat": "Ziegen",
@@ -202,7 +203,8 @@
       "horse": "Pferde",
       "donkey": "Esel",
       "pig": "Schweine",
-      "deer": "Hirsche"
+      "deer": "Hirsche",
+      "chicken": "Hühner"
     },
     "deathReasons": {
       "died": "Gestorben",
@@ -2233,7 +2235,8 @@
       "horse": "Rossig",
       "donkey": "Rossig",
       "pig": "Rauschig",
-      "deer": "Brunftig"
+      "deer": "Brunftig",
+      "chicken": "Brütig"
     },
     "amount": "Menge",
     "conceptionFailed": "Nicht trächtig geworden",

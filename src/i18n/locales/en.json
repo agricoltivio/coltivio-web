@@ -193,7 +193,8 @@
       "horse": "Horse",
       "donkey": "Donkey",
       "pig": "Pig",
-      "deer": "Deer"
+      "deer": "Deer",
+      "chicken": "Chicken"
     },
     "typesPlural": {
       "goat": "Goats",
@@ -202,7 +203,8 @@
       "horse": "Horses",
       "donkey": "Donkeys",
       "pig": "Pigs",
-      "deer": "Deer"
+      "deer": "Deer",
+      "chicken": "Chickens"
     },
     "deathReasons": {
       "died": "Died",
@@ -2233,7 +2235,8 @@
       "horse": "In heat",
       "donkey": "In heat",
       "pig": "In heat",
-      "deer": "In heat"
+      "deer": "In heat",
+      "chicken": "Broody"
     },
     "amount": "Amount",
     "conceptionFailed": "Did not conceive",

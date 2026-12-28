@@ -29,8 +29,25 @@ export const Route = createFileRoute("/_authed/animals/treatments-journal")({
   component: TreatmentsJournal,
 });
 
-type AnimalType = "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
-const ALL_ANIMAL_TYPES: AnimalType[] = ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"];
+type AnimalType =
+  | "goat"
+  | "sheep"
+  | "cow"
+  | "horse"
+  | "donkey"
+  | "pig"
+  | "deer"
+  | "chicken";
+const ALL_ANIMAL_TYPES: AnimalType[] = [
+  "goat",
+  "sheep",
+  "cow",
+  "horse",
+  "donkey",
+  "pig",
+  "deer",
+  "chicken",
+];
 
 function TreatmentsJournal() {
   const { t } = useTranslation();
@@ -42,7 +59,9 @@ function TreatmentsJournal() {
   const [exportOpen, setExportOpen] = useState(false);
   const [exportFromDate, setExportFromDate] = useState(`${currentYear}-01-01`);
   const [exportToDate, setExportToDate] = useState(`${currentYear}-12-31`);
-  const [selectedAnimalTypes, setSelectedAnimalTypes] = useState<AnimalType[]>([]);
+  const [selectedAnimalTypes, setSelectedAnimalTypes] = useState<AnimalType[]>(
+    [],
+  );
   const [exporting, setExporting] = useState(false);
 
   async function handleExport() {
@@ -52,15 +71,17 @@ function TreatmentsJournal() {
         body: {
           fromDate: exportFromDate,
           toDate: exportToDate,
-          animalTypes: selectedAnimalTypes.length > 0 ? selectedAnimalTypes : undefined,
+          animalTypes:
+            selectedAnimalTypes.length > 0 ? selectedAnimalTypes : undefined,
         },
       });
       if (response.error || !response.data) throw new Error("Export failed");
       const { base64, fileName } = response.data.data;
       // Decode base64 and trigger a file download
       const byteCharacters = atob(base64);
-      const byteNumbers = Array.from({ length: byteCharacters.length }, (_, i) =>
-        byteCharacters.charCodeAt(i),
+      const byteNumbers = Array.from(
+        { length: byteCharacters.length },
+        (_, i) => byteCharacters.charCodeAt(i),
       );
       const blob = new Blob([new Uint8Array(byteNumbers)], {
         type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -106,7 +127,9 @@ function TreatmentsJournal() {
             <span className="font-medium">
               {visible.map((a) => a.name).join(", ")}
               {overflow > 0 && (
-                <span className="ml-1 text-xs text-muted-foreground">+{overflow}</span>
+                <span className="ml-1 text-xs text-muted-foreground">
+                  +{overflow}
+                </span>
               )}
             </span>
           );
@@ -116,7 +139,9 @@ function TreatmentsJournal() {
         accessorKey: "name",
         header: t("treatments.name"),
         cell: ({ row }) => (
-          <span className="block max-w-48 truncate">{row.getValue("name")}</span>
+          <span className="block max-w-48 truncate">
+            {row.getValue("name")}
+          </span>
         ),
       },
       {
@@ -170,7 +195,9 @@ function TreatmentsJournal() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t("treatments.exportDialog.title")}</DialogTitle>
-            <DialogDescription>{t("treatments.exportDialog.description")}</DialogDescription>
+            <DialogDescription>
+              {t("treatments.exportDialog.description")}
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="grid grid-cols-2 gap-4">
@@ -201,7 +228,10 @@ function TreatmentsJournal() {
                       checked={selectedAnimalTypes.includes(animalType)}
                       onCheckedChange={() => toggleAnimalType(animalType)}
                     />
-                    <label htmlFor={`animal-type-${animalType}`} className="text-sm cursor-pointer">
+                    <label
+                      htmlFor={`animal-type-${animalType}`}
+                      className="text-sm cursor-pointer"
+                    >
                       {t(`animals.typesPlural.${animalType}`)}
                     </label>
                   </div>
@@ -213,7 +243,10 @@ function TreatmentsJournal() {
             <Button variant="outline" onClick={() => setExportOpen(false)}>
               {t("common.cancel")}
             </Button>
-            <Button onClick={handleExport} disabled={exporting || !exportFromDate || !exportToDate}>
+            <Button
+              onClick={handleExport}
+              disabled={exporting || !exportFromDate || !exportToDate}
+            >
               {exporting ? t("common.exporting") : t("common.download")}
             </Button>
           </DialogFooter>
@@ -232,7 +265,9 @@ function TreatmentsJournal() {
           const treatment = row.original;
           const searchValue = filterValue.toLowerCase();
           return (
-            treatment.animals.some((a) => a.name.toLowerCase().includes(searchValue)) ||
+            treatment.animals.some((a) =>
+              a.name.toLowerCase().includes(searchValue),
+            ) ||
             treatment.name.toLowerCase().includes(searchValue) ||
             (treatment.drug?.name?.toLowerCase().includes(searchValue) ?? false)
           );

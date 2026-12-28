@@ -19,6 +19,7 @@ export const ANIMAL_TYPES: AnimalType[] = [
   "donkey",
   "pig",
   "deer",
+  "chicken",
 ];
 
 export const ANIMAL_SEX_OPTIONS: AnimalSex[] = ["male", "female"];
