@@ -8,7 +8,11 @@ import {
   reorderWithinSlots,
   type FeatureVisibilitySettings,
 } from "./featureVisibility";
-import { SECTIONS, applyFeatureVisibility } from "@/components/navigation/navConfig";
+import {
+  SECTIONS,
+  applyFeatureVisibility,
+  applySectionVisibility,
+} from "@/components/navigation/navConfig";
 
 describe("mergeHomeTiles", () => {
   test("keeps stored order and visibility, drops unknown and duplicate ids, appends new defaults", () => {
@@ -204,5 +208,26 @@ describe("applyFeatureVisibility", () => {
     ]);
     expect(fieldSection?.items.map((item) => item.to)).not.toContain("/field-calendar/export");
     expect(fieldSection?.to).toBe("/field-calendar/plots");
+  });
+});
+
+describe("applySectionVisibility", () => {
+  test("filters groups and items of a section whose area is hidden (direct links)", () => {
+    const settings: FeatureVisibilitySettings = {
+      ...DEFAULT_FEATURE_VISIBILITY,
+      homeTiles: DEFAULT_FEATURE_VISIBILITY.homeTiles.map((tile) =>
+        tile.id === "animalHusbandry" ? { ...tile, visible: false } : tile,
+      ),
+      animalsGroups: DEFAULT_FEATURE_VISIBILITY.animalsGroups.map((group) =>
+        group.groupId === "health" ? { ...group, visible: false } : group,
+      ),
+    };
+    const animalsSection = SECTIONS.find((section) => section.id === "animals");
+    expect(animalsSection).toBeDefined();
+    if (!animalsSection) return;
+
+    const section = applySectionVisibility(animalsSection, settings);
+    expect(section.groups?.map((group) => group.key)).not.toContain("health");
+    expect(section.items.map((item) => item.visibilityItemId)).not.toContain("treatments");
   });
 });

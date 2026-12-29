@@ -61,13 +61,24 @@ function RouteComponent() {
 
   const { data, isLoading, isError } = useQuery(farmDashboardQueryOptions(year));
 
+  // Areas switched off in the browser's feature settings are left out of the overview
+  const hiddenHomeTileIds = new Set(
+    featureVisibility.homeTiles.filter((tile) => !tile.visible).map((tile) => tile.id),
+  );
+  const showAnimals = !hiddenHomeTileIds.has("animalHusbandry");
+  const showFieldCalendar = !hiddenHomeTileIds.has("fieldCalendar");
+  const showTasks = !hiddenHomeTileIds.has("tasks");
+
   const fromDate = `${year}-01-01`;
   const toDate = `${year}-12-31`;
-  const fieldEventsQuery = useQuery(farmFieldEventsQueryOptions(fromDate, toDate));
+  const fieldEventsQuery = useQuery({
+    ...farmFieldEventsQueryOptions(fromDate, toDate),
+    enabled: showFieldCalendar,
+  });
   const farmQuery = useQuery(farmQueryOptions());
-  const tasksQuery = useQuery(tasksQueryOptions({ status: "todo" }));
+  const tasksQuery = useQuery({ ...tasksQueryOptions({ status: "todo" }), enabled: showTasks });
   // All animals (including dead) to compute born/died/slaughtered for the selected year
-  const allAnimalsQuery = useQuery(animalsQueryOptions(false));
+  const allAnimalsQuery = useQuery({ ...animalsQueryOptions(false), enabled: showAnimals });
   const membershipStatusQuery = useQuery(membershipStatusQueryOptions());
   const isMember = checkUserHasAccess(membershipStatusQuery.data);
   const forumThreadsQuery = useQuery({
@@ -289,13 +300,6 @@ function RouteComponent() {
     ],
   };
 
-  // Areas switched off in the browser's feature settings are left out of the overview
-  const hiddenHomeTileIds = new Set(
-    featureVisibility.homeTiles.filter((tile) => !tile.visible).map((tile) => tile.id),
-  );
-  const showAnimals = !hiddenHomeTileIds.has("animalHusbandry");
-  const showFieldCalendar = !hiddenHomeTileIds.has("fieldCalendar");
-  const showTasks = !hiddenHomeTileIds.has("tasks");
   const totalAreaHa = (plots.totalAreaM2 / 10000).toFixed(2);
   const harvestByCropHeight = Math.max(120, harvestByCropSorted.length * 36 + 30);
   const fertilizerHeight = Math.max(100, fertilizerApplications.byFertilizer.length * 36 + 30);
@@ -321,36 +325,38 @@ function RouteComponent() {
       </div>
 
       {/* KPI cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {showAnimals && (
-          <StatCard
-            label={t("nav.animals")}
-            value={animals.total}
-            sub={`+${yearAnimalStats.born} ${t("dashboard.animalsBorn")} · -${yearAnimalStats.died} ${t("dashboard.animalsDied")} · -${yearAnimalStats.slaughtered} ${t("dashboard.animalsSlaughtered")}`}
-          />
-        )}
-        {showFieldCalendar && (
-          <StatCard
-            label={t("nav.plots")}
-            value={plots.total}
-            sub={`${totalAreaHa} ha`}
-          />
-        )}
-        {showFieldCalendar && topCropByArea && (
-          <StatCard
-            label={t("dashboard.topCropByArea")}
-            value={topCropByArea.cropName}
-            sub={`${(topCropByArea.totalAreaM2 / 10000).toFixed(2)} ha`}
-          />
-        )}
-        {showFieldCalendar && topHarvestedCrop && (
-          <StatCard
-            label={t("dashboard.topHarvestedCrop")}
-            value={topHarvestedCrop.cropName}
-            sub={`${topHarvestedCrop.totalKilos.toLocaleString()} kg`}
-          />
-        )}
-      </div>
+      {(showAnimals || showFieldCalendar) && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {showAnimals && (
+            <StatCard
+              label={t("nav.animals")}
+              value={animals.total}
+              sub={`+${yearAnimalStats.born} ${t("dashboard.animalsBorn")} · -${yearAnimalStats.died} ${t("dashboard.animalsDied")} · -${yearAnimalStats.slaughtered} ${t("dashboard.animalsSlaughtered")}`}
+            />
+          )}
+          {showFieldCalendar && (
+            <StatCard
+              label={t("nav.plots")}
+              value={plots.total}
+              sub={`${totalAreaHa} ha`}
+            />
+          )}
+          {showFieldCalendar && topCropByArea && (
+            <StatCard
+              label={t("dashboard.topCropByArea")}
+              value={topCropByArea.cropName}
+              sub={`${(topCropByArea.totalAreaM2 / 10000).toFixed(2)} ha`}
+            />
+          )}
+          {showFieldCalendar && topHarvestedCrop && (
+            <StatCard
+              label={t("dashboard.topHarvestedCrop")}
+              value={topHarvestedCrop.cropName}
+              sub={`${topHarvestedCrop.totalKilos.toLocaleString()} kg`}
+            />
+          )}
+        </div>
+      )}
 
       {/* Upcoming tasks + Treffpunkt, side by side */}
       <div className="grid gap-4 md:grid-cols-2">
@@ -483,24 +489,26 @@ function RouteComponent() {
       </div>
 
       {/* Donuts: animals by type + plots by current crop */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {showAnimals && (
-          <div className="bg-card rounded-xl border p-4">
-            <p className="text-sm font-semibold mb-2">
-              {t("dashboard.animalsByType")}
-            </p>
-            <ReactECharts option={animalsByTypeOption} style={{ height: 220 }} />
-          </div>
-        )}
-        {showFieldCalendar && cropRotations.active.length > 0 && (
-          <div className="bg-card rounded-xl border p-4">
-            <p className="text-sm font-semibold mb-2">
-              {t("dashboard.plotsByCrop")}
-            </p>
-            <ReactECharts option={plotsByCropOption} style={{ height: 220 }} />
-          </div>
-        )}
-      </div>
+      {(showAnimals || (showFieldCalendar && cropRotations.active.length > 0)) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {showAnimals && (
+            <div className="bg-card rounded-xl border p-4">
+              <p className="text-sm font-semibold mb-2">
+                {t("dashboard.animalsByType")}
+              </p>
+              <ReactECharts option={animalsByTypeOption} style={{ height: 220 }} />
+            </div>
+          )}
+          {showFieldCalendar && cropRotations.active.length > 0 && (
+            <div className="bg-card rounded-xl border p-4">
+              <p className="text-sm font-semibold mb-2">
+                {t("dashboard.plotsByCrop")}
+              </p>
+              <ReactECharts option={plotsByCropOption} style={{ height: 220 }} />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Harvest */}
       {showFieldCalendar && harvests.byCrop.length > 0 && (

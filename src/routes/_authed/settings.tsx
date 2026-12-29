@@ -27,6 +27,41 @@ export const Route = createFileRoute("/_authed/settings")({
   component: Settings,
 });
 
+// At module scope so React keeps the same buttons (and their focus) when an entry moves
+function MoveButtons({
+  index,
+  count,
+  onMove,
+}: {
+  index: number;
+  count: number;
+  onMove: (direction: -1 | 1) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="flex items-center">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        disabled={index === 0}
+        onClick={() => onMove(-1)}
+        aria-label={t("settings.featureVisibility.moveUp")}
+      >
+        <ChevronUp />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        disabled={index === count - 1}
+        onClick={() => onMove(1)}
+        aria-label={t("settings.featureVisibility.moveDown")}
+      >
+        <ChevronDown />
+      </Button>
+    </div>
+  );
+}
+
 function Settings() {
   const { t, i18n } = useTranslation();
   const [language, setLanguage] = useState(i18n.language);
@@ -37,39 +72,6 @@ function Settings() {
     setLanguage(lang);
     i18n.changeLanguage(lang);
     localStorage.setItem("language", lang);
-  }
-
-  function MoveButtons({
-    index,
-    count,
-    onMove,
-  }: {
-    index: number;
-    count: number;
-    onMove: (direction: -1 | 1) => void;
-  }) {
-    return (
-      <div className="flex items-center">
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          disabled={index === 0}
-          onClick={() => onMove(-1)}
-          aria-label={t("settings.featureVisibility.moveUp")}
-        >
-          <ChevronUp />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          disabled={index === count - 1}
-          onClick={() => onMove(1)}
-          aria-label={t("settings.featureVisibility.moveDown")}
-        >
-          <ChevronDown />
-        </Button>
-      </div>
-    );
   }
 
   // Group cards of one area (animals or field calendar): group switch + reorder, item switches.

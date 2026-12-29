@@ -21,25 +21,45 @@ const FeatureVisibilityContext = createContext<FeatureVisibilityContextValue>({
   resetFeatureVisibility: () => {},
 });
 
+// Storage can be unavailable (private mode, disabled) or full; the settings then only last for this page load
+function readStoredFeatureVisibility(): FeatureVisibilitySettings {
+  try {
+    return parseStoredFeatureVisibility(localStorage.getItem(FEATURE_VISIBILITY_STORAGE_KEY));
+  } catch {
+    return DEFAULT_FEATURE_VISIBILITY;
+  }
+}
+
+function writeStoredFeatureVisibility(settings: FeatureVisibilitySettings | null): void {
+  try {
+    if (settings) {
+      localStorage.setItem(FEATURE_VISIBILITY_STORAGE_KEY, JSON.stringify(settings));
+    } else {
+      localStorage.removeItem(FEATURE_VISIBILITY_STORAGE_KEY);
+    }
+  } catch {
+    // ignore, see above
+  }
+}
+
 /** Which areas and pages the user wants to see. Stored in this browser only. */
 export function FeatureVisibilityProvider({ children }: { children: ReactNode }) {
-  const [featureVisibility, setFeatureVisibility] = useState<FeatureVisibilitySettings>(() =>
-    parseStoredFeatureVisibility(localStorage.getItem(FEATURE_VISIBILITY_STORAGE_KEY)),
+  const [featureVisibility, setFeatureVisibility] = useState<FeatureVisibilitySettings>(
+    readStoredFeatureVisibility,
   );
 
   function updateFeatureVisibility<K extends keyof FeatureVisibilitySettings>(
     setting: K,
     value: FeatureVisibilitySettings[K],
   ) {
-    setFeatureVisibility((previousSettings) => {
-      const nextSettings = { ...previousSettings, [setting]: value };
-      localStorage.setItem(FEATURE_VISIBILITY_STORAGE_KEY, JSON.stringify(nextSettings));
-      return nextSettings;
-    });
+    // Written outside the state updater, which StrictMode runs twice
+    const nextSettings = { ...featureVisibility, [setting]: value };
+    setFeatureVisibility(nextSettings);
+    writeStoredFeatureVisibility(nextSettings);
   }
 
   function resetFeatureVisibility() {
-    localStorage.removeItem(FEATURE_VISIBILITY_STORAGE_KEY);
+    writeStoredFeatureVisibility(null);
     setFeatureVisibility(DEFAULT_FEATURE_VISIBILITY);
   }
 

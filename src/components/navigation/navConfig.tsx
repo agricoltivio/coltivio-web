@@ -282,36 +282,42 @@ export function applyFeatureVisibility(
 
   return orderedSections
     .filter((section) => !section.homeTileId || !hiddenHomeTileIds.has(section.homeTileId))
-    .map((section) => {
-      if (!section.visibilityGroupsKey) return section;
-      const groupConfigs = settings[section.visibilityGroupsKey];
-      const hiddenGroupIds = new Set(
-        groupConfigs.filter((group) => !group.visible).map((group) => group.groupId),
-      );
-      // Items of a hidden group count as hidden too
-      const hiddenItemIds = new Set(
-        groupConfigs.flatMap((group) =>
-          group.items
-            .filter((item) => !group.visible || !item.visible)
-            .map((item) => item.itemId),
-        ),
-      );
-      // Groups without a config (e.g. the field map) stay where they are
-      const configuredGroupIds = groupConfigs.map((group) => group.groupId);
-      const groups = reorderWithinSlots(
-        section.groups ?? [],
-        (group) => (configuredGroupIds.includes(group.key) ? group.key : undefined),
-        configuredGroupIds,
-      ).filter((group) => !hiddenGroupIds.has(group.key));
-      const items = section.items.filter(
-        (item) => !item.visibilityItemId || !hiddenItemIds.has(item.visibilityItemId),
-      );
-      // The rail link points at the first visible page when its default page is hidden
-      const firstVisibleItem = groups
-        .flatMap((group) => items.filter((item) => item.groupKey === group.key))
-        .at(0);
-      const sectionTargetVisible = items.some((item) => item.to === section.to);
-      const to = sectionTargetVisible || !firstVisibleItem ? section.to : firstVisibleItem.to;
-      return { ...section, groups, items, to };
-    });
+    .map((section) => applySectionVisibility(section, settings));
+}
+
+/** Hides and reorders the groups and items of one section; keeps the section itself even if its area is hidden. */
+export function applySectionVisibility(
+  section: NavSection,
+  settings: FeatureVisibilitySettings,
+): NavSection {
+  if (!section.visibilityGroupsKey) return section;
+  const groupConfigs = settings[section.visibilityGroupsKey];
+  const hiddenGroupIds = new Set(
+    groupConfigs.filter((group) => !group.visible).map((group) => group.groupId),
+  );
+  // Items of a hidden group count as hidden too
+  const hiddenItemIds = new Set(
+    groupConfigs.flatMap((group) =>
+      group.items
+        .filter((item) => !group.visible || !item.visible)
+        .map((item) => item.itemId),
+    ),
+  );
+  // Groups without a config (e.g. the field map) stay where they are
+  const configuredGroupIds = groupConfigs.map((group) => group.groupId);
+  const groups = reorderWithinSlots(
+    section.groups ?? [],
+    (group) => (configuredGroupIds.includes(group.key) ? group.key : undefined),
+    configuredGroupIds,
+  ).filter((group) => !hiddenGroupIds.has(group.key));
+  const items = section.items.filter(
+    (item) => !item.visibilityItemId || !hiddenItemIds.has(item.visibilityItemId),
+  );
+  // The rail link points at the first visible page when its default page is hidden
+  const firstVisibleItem = groups
+    .flatMap((group) => items.filter((item) => item.groupKey === group.key))
+    .at(0);
+  const sectionTargetVisible = items.some((item) => item.to === section.to);
+  const to = sectionTargetVisible || !firstVisibleItem ? section.to : firstVisibleItem.to;
+  return { ...section, groups, items, to };
 }

@@ -12,7 +12,7 @@ import {
 import { meQueryOptions } from "@/api/user.queries";
 import { cn } from "@/lib/utils";
 import {
-  applyFeatureVisibility,
+  applySectionVisibility,
   findActiveSection,
   type NavSubItem,
 } from "@/components/navigation/navConfig";
@@ -38,9 +38,7 @@ export function SectionNav() {
   // then take the version with the hidden groups/items removed
   const matchedSection = findActiveSection(pathname);
   const section = useMemo(
-    () =>
-      matchedSection &&
-      (applyFeatureVisibility([matchedSection], featureVisibility).at(0) ?? matchedSection),
+    () => matchedSection && applySectionVisibility(matchedSection, featureVisibility),
     [matchedSection, featureVisibility],
   );
 
