@@ -9,7 +9,7 @@ Thanks for your interest in contributing. Coltivio is built by a small team of f
 
 ## Setup
 
-**Prerequisites:** Node.js 20+, pnpm 9+
+**Prerequisites:** Node.js 22.24.0 (see `.node-version`), pnpm 11
 
 ```sh
 git clone https://github.com/agricoltivio/coltivio-web

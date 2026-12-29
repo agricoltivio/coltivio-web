@@ -23,7 +23,7 @@ Deployed at `app.coltivio.ch`. The landing page lives in [coltivio-landing](http
 
 ## Getting started
 
-**Prerequisites:** Node.js 20+, pnpm 9+
+**Prerequisites:** Node.js 22.24.0 (see `.node-version`), pnpm 11
 
 ```sh
 git clone https://github.com/coltivio/coltivio-web
