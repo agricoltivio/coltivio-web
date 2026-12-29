@@ -17,6 +17,7 @@ import { CHART_COLORS, groupSmallPieSlices, pieTooltipFormatter } from "@/compon
 import { Badge } from "@/components/ui/badge";
 import { Lock, MessageSquare } from "lucide-react";
 import { forumAuthorName } from "@/lib/forum";
+import { useFeatureVisibility } from "@/context/FeatureVisibilityContext";
 import {
   Select,
   SelectContent,
@@ -52,6 +53,7 @@ function StatCard({
 
 function RouteComponent() {
   const { t } = useTranslation();
+  const { featureVisibility } = useFeatureVisibility();
   const currentYear = new Date().getFullYear();
   const [year, setYear] = useState(currentYear);
 
@@ -287,6 +289,13 @@ function RouteComponent() {
     ],
   };
 
+  // Areas switched off in the browser's feature settings are left out of the overview
+  const hiddenHomeTileIds = new Set(
+    featureVisibility.homeTiles.filter((tile) => !tile.visible).map((tile) => tile.id),
+  );
+  const showAnimals = !hiddenHomeTileIds.has("animalHusbandry");
+  const showFieldCalendar = !hiddenHomeTileIds.has("fieldCalendar");
+  const showTasks = !hiddenHomeTileIds.has("tasks");
   const totalAreaHa = (plots.totalAreaM2 / 10000).toFixed(2);
   const harvestByCropHeight = Math.max(120, harvestByCropSorted.length * 36 + 30);
   const fertilizerHeight = Math.max(100, fertilizerApplications.byFertilizer.length * 36 + 30);
@@ -313,24 +322,28 @@ function RouteComponent() {
 
       {/* KPI cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard
-          label={t("nav.animals")}
-          value={animals.total}
-          sub={`+${yearAnimalStats.born} ${t("dashboard.animalsBorn")} · -${yearAnimalStats.died} ${t("dashboard.animalsDied")} · -${yearAnimalStats.slaughtered} ${t("dashboard.animalsSlaughtered")}`}
-        />
-        <StatCard
-          label={t("nav.plots")}
-          value={plots.total}
-          sub={`${totalAreaHa} ha`}
-        />
-        {topCropByArea && (
+        {showAnimals && (
+          <StatCard
+            label={t("nav.animals")}
+            value={animals.total}
+            sub={`+${yearAnimalStats.born} ${t("dashboard.animalsBorn")} · -${yearAnimalStats.died} ${t("dashboard.animalsDied")} · -${yearAnimalStats.slaughtered} ${t("dashboard.animalsSlaughtered")}`}
+          />
+        )}
+        {showFieldCalendar && (
+          <StatCard
+            label={t("nav.plots")}
+            value={plots.total}
+            sub={`${totalAreaHa} ha`}
+          />
+        )}
+        {showFieldCalendar && topCropByArea && (
           <StatCard
             label={t("dashboard.topCropByArea")}
             value={topCropByArea.cropName}
             sub={`${(topCropByArea.totalAreaM2 / 10000).toFixed(2)} ha`}
           />
         )}
-        {topHarvestedCrop && (
+        {showFieldCalendar && topHarvestedCrop && (
           <StatCard
             label={t("dashboard.topHarvestedCrop")}
             value={topHarvestedCrop.cropName}
@@ -341,62 +354,64 @@ function RouteComponent() {
 
       {/* Upcoming tasks + Treffpunkt, side by side */}
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="bg-card rounded-xl border">
-          <div className="flex items-center justify-between border-b px-4 py-3">
-            <p className="text-sm font-semibold">{t("nav.tasks")}</p>
-            <Link to="/tasks" className="text-xs text-muted-foreground hover:text-foreground">
-              {t("common.viewAll")}
-            </Link>
-          </div>
-          {upcomingTasks.length === 0 ? (
-            <p className="px-4 py-10 text-center text-sm text-muted-foreground">
-              {t("dashboard.noUpcomingTasks")}
-            </p>
-          ) : (
-            <div className="divide-y">
-              {upcomingTasks.map((task) => {
-                const dueDate = task.dueDate ? new Date(task.dueDate as string) : null;
-                const isOverdue = dueDate ? dueDate < now : false;
-                return (
-                  <Link
-                    key={task.id}
-                    to="/tasks/$taskId"
-                    params={{ taskId: task.id }}
-                    className="flex h-14 flex-col justify-center gap-0.5 px-4 transition-colors hover:bg-muted/50"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                        {task.name}
-                      </span>
-                      {task.assignee && (
-                        <Badge
-                          variant="secondary"
-                          className="max-w-[9rem] shrink-0 text-ellipsis font-normal"
-                        >
-                          {task.assignee.fullName || task.assignee.email}
-                        </Badge>
-                      )}
-                      {dueDate && (
-                        <Badge
-                          variant="outline"
-                          className={cn(
-                            "shrink-0 font-normal",
-                            isOverdue && "border-destructive/40 text-destructive",
-                          )}
-                        >
-                          {dueDate.toLocaleDateString()}
-                        </Badge>
-                      )}
-                    </div>
-                    <span className="block h-4 truncate text-xs leading-4 text-muted-foreground">
-                      {task.description}
-                    </span>
-                  </Link>
-                );
-              })}
+        {showTasks && (
+          <div className="bg-card rounded-xl border">
+            <div className="flex items-center justify-between border-b px-4 py-3">
+              <p className="text-sm font-semibold">{t("nav.tasks")}</p>
+              <Link to="/tasks" className="text-xs text-muted-foreground hover:text-foreground">
+                {t("common.viewAll")}
+              </Link>
             </div>
-          )}
-        </div>
+            {upcomingTasks.length === 0 ? (
+              <p className="px-4 py-10 text-center text-sm text-muted-foreground">
+                {t("dashboard.noUpcomingTasks")}
+              </p>
+            ) : (
+              <div className="divide-y">
+                {upcomingTasks.map((task) => {
+                  const dueDate = task.dueDate ? new Date(task.dueDate as string) : null;
+                  const isOverdue = dueDate ? dueDate < now : false;
+                  return (
+                    <Link
+                      key={task.id}
+                      to="/tasks/$taskId"
+                      params={{ taskId: task.id }}
+                      className="flex h-14 flex-col justify-center gap-0.5 px-4 transition-colors hover:bg-muted/50"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                          {task.name}
+                        </span>
+                        {task.assignee && (
+                          <Badge
+                            variant="secondary"
+                            className="max-w-[9rem] shrink-0 text-ellipsis font-normal"
+                          >
+                            {task.assignee.fullName || task.assignee.email}
+                          </Badge>
+                        )}
+                        {dueDate && (
+                          <Badge
+                            variant="outline"
+                            className={cn(
+                              "shrink-0 font-normal",
+                              isOverdue && "border-destructive/40 text-destructive",
+                            )}
+                          >
+                            {dueDate.toLocaleDateString()}
+                          </Badge>
+                        )}
+                      </div>
+                      <span className="block h-4 truncate text-xs leading-4 text-muted-foreground">
+                        {task.description}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="bg-card rounded-xl border">
           <div className="flex items-center justify-between border-b px-4 py-3">
@@ -469,13 +484,15 @@ function RouteComponent() {
 
       {/* Donuts: animals by type + plots by current crop */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-card rounded-xl border p-4">
-          <p className="text-sm font-semibold mb-2">
-            {t("dashboard.animalsByType")}
-          </p>
-          <ReactECharts option={animalsByTypeOption} style={{ height: 220 }} />
-        </div>
-        {cropRotations.active.length > 0 && (
+        {showAnimals && (
+          <div className="bg-card rounded-xl border p-4">
+            <p className="text-sm font-semibold mb-2">
+              {t("dashboard.animalsByType")}
+            </p>
+            <ReactECharts option={animalsByTypeOption} style={{ height: 220 }} />
+          </div>
+        )}
+        {showFieldCalendar && cropRotations.active.length > 0 && (
           <div className="bg-card rounded-xl border p-4">
             <p className="text-sm font-semibold mb-2">
               {t("dashboard.plotsByCrop")}
@@ -486,7 +503,7 @@ function RouteComponent() {
       </div>
 
       {/* Harvest */}
-      {harvests.byCrop.length > 0 && (
+      {showFieldCalendar && harvests.byCrop.length > 0 && (
         <div className="bg-card rounded-xl border p-4">
           <p className="text-sm font-semibold mb-2">
             {t("dashboard.harvestByCrop")}
@@ -496,7 +513,7 @@ function RouteComponent() {
       )}
 
       {/* Fertilizer */}
-      {fertilizerApplications.byFertilizer.length > 0 && (
+      {showFieldCalendar && fertilizerApplications.byFertilizer.length > 0 && (
         <div className="bg-card rounded-xl border p-4">
           <p className="text-sm font-semibold mb-2">
             {t("dashboard.fertilizerApplications")}
@@ -522,7 +539,7 @@ function RouteComponent() {
       )}
 
       {/* Crop protection */}
-      {cropProtectionApplications.byProduct.length > 0 && (
+      {showFieldCalendar && cropProtectionApplications.byProduct.length > 0 && (
         <div className="bg-card rounded-xl border p-4">
           <p className="text-sm font-semibold mb-2">
             {t("dashboard.cropProtection")}
@@ -532,7 +549,7 @@ function RouteComponent() {
       )}
 
       {/* Crop rotations */}
-      {cropRotations.active.length > 0 && (
+      {showFieldCalendar && cropRotations.active.length > 0 && (
         <div className="bg-card rounded-xl border p-4">
           <p className="text-sm font-semibold mb-2">
             {t("dashboard.cropRotations")}
@@ -542,7 +559,7 @@ function RouteComponent() {
       )}
 
       {/* Fieldwork playback map */}
-      {fieldEventsQuery.data && fieldEventsQuery.data.length > 0 && (
+      {showFieldCalendar && fieldEventsQuery.data && fieldEventsQuery.data.length > 0 && (
         <div>
           <p className="text-sm font-semibold mb-2">
             {t("dashboard.fieldworkMap")}

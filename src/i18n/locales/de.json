@@ -379,6 +379,15 @@
   },
   "settings": {
     "title": "Einstellungen",
+    "featureVisibility": {
+      "title": "Bereiche & Funktionen",
+      "description": "Blende Bereiche und Seiten aus, die du nicht brauchst, und ändere ihre Reihenfolge in der Navigation. Ausgeblendete Seiten bleiben über direkte Links erreichbar.",
+      "browserOnlyNote": "Diese Einstellungen werden nur in diesem Browser gespeichert. In anderen Browsern, auf anderen Geräten und in der App können sie anders sein.",
+      "mainAreas": "Hauptbereiche",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "reset": "Zurücksetzen"
+    },
     "language": "Sprache",
     "account": "Konto",
     "loggedInAs": "Angemeldet als",
