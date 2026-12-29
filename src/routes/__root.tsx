@@ -3,6 +3,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
 import { ActiveFarmProvider } from "@/context/ActiveFarmContext";
+import { FeatureVisibilityProvider } from "@/context/FeatureVisibilityContext";
 import type { SupabaseAuthState } from "@/context/SupabaseAuthContext";
 import type { QueryClient } from "@tanstack/react-query";
 
@@ -15,7 +16,9 @@ export const Route = createRootRouteWithContext<ColtivioRouterContext>()({
   component: () => (
     <ActiveFarmProvider>
       {/* <Header /> */}
-      <Outlet />
+      <FeatureVisibilityProvider>
+        <Outlet />
+      </FeatureVisibilityProvider>
       <TanStackDevtools
         config={{
           position: "bottom-right",

@@ -11,6 +11,7 @@ import {
   Monitor,
   Moon,
   Plus,
+  Settings,
   Sun,
   Trash2,
   User,
@@ -62,7 +63,12 @@ import { useAuth } from "@/context/SupabaseAuthContext";
 import { useActiveFarm } from "@/context/ActiveFarmContext";
 import { cn } from "@/lib/utils";
 import type { FarmPermissionFeature } from "@/api/types";
-import { SECTIONS, findActiveSection } from "@/components/navigation/navConfig";
+import {
+  SECTIONS,
+  applyFeatureVisibility,
+  findActiveSection,
+} from "@/components/navigation/navConfig";
+import { useFeatureVisibility } from "@/context/FeatureVisibilityContext";
 import { Badge } from "@/components/ui/badge";
 
 const LANGUAGES = [
@@ -149,16 +155,25 @@ export function AppSidebar() {
   };
 
   const activeSection = findActiveSection(pathname);
+  const { featureVisibility } = useFeatureVisibility();
 
   const visibleSections = useMemo(
     () =>
-      SECTIONS.filter((section) => {
+      applyFeatureVisibility(SECTIONS, featureVisibility).filter((section) => {
         if (section.requiresFarm && !hasFarm) return false;
         if (section.ownerOnly && !isOwner) return false;
         if (section.feature && !access[section.feature]) return false;
         return true;
       }),
-    [hasFarm, isOwner, access.animals, access.field_calendar, access.commerce, access.tasks],
+    [
+      featureVisibility,
+      hasFarm,
+      isOwner,
+      access.animals,
+      access.field_calendar,
+      access.commerce,
+      access.tasks,
+    ],
   );
 
   function changeLanguage(code: string) {
@@ -339,6 +354,12 @@ export function AppSidebar() {
                   <Link to="/account">
                     <User className="size-4" />
                     {t("nav.account")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/settings">
+                    <Settings className="size-4" />
+                    {t("nav.settings")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />

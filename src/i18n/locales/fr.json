@@ -379,6 +379,15 @@
   },
   "settings": {
     "title": "Paramètres",
+    "featureVisibility": {
+      "title": "Domaines & fonctions",
+      "description": "Masque les domaines et les pages dont tu n'as pas besoin et modifie leur ordre dans la navigation. Les pages masquées restent accessibles via des liens directs.",
+      "browserOnlyNote": "Ces paramètres sont enregistrés uniquement dans ce navigateur. Ils peuvent être différents dans d'autres navigateurs, sur d'autres appareils et dans l'application.",
+      "mainAreas": "Domaines principaux",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "reset": "Réinitialiser"
+    },
     "language": "Langue",
     "account": "Compte",
     "loggedInAs": "Connecté en tant que",

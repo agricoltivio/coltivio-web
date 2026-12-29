@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import type { FileRouteTypes } from "@/routeTree.gen";
 import type { FarmPermissionFeature } from "@/api/types";
+import {
+  reorderWithinSlots,
+  type FeatureVisibilityGroupsKey,
+  type FeatureVisibilitySettings,
+} from "@/lib/featureVisibility";
 
 /** A route path that <Link to> accepts. */
 export type NavPath = FileRouteTypes["to"];
@@ -27,6 +32,8 @@ export interface NavSubItem {
   groupKey?: string;
   /** only render for wiki moderators */
   moderatorOnly?: boolean;
+  /** item id in the section's feature visibility groups (same ids as the app); omit = always shown */
+  visibilityItemId?: string;
 }
 
 export interface NavSection {
@@ -45,6 +52,10 @@ export interface NavSection {
   ownerOnly?: boolean;
   /** shows a "Beta" badge next to the label */
   beta?: boolean;
+  /** home tile id in the feature visibility settings (same ids as the app); omit = always shown */
+  homeTileId?: string;
+  /** which feature visibility groups configure this section's groups and items */
+  visibilityGroupsKey?: FeatureVisibilityGroupsKey;
   /** ordered subnav groups; omit for a flat list */
   groups?: readonly { key: string; labelKey: string }[];
   items: readonly NavSubItem[];
@@ -89,6 +100,7 @@ export const SECTIONS: readonly NavSection[] = [
     to: "/tasks",
     match: ["/tasks"],
     feature: "tasks",
+    homeTileId: "tasks",
     requiresFarm: true,
     items: [],
   },
@@ -99,23 +111,25 @@ export const SECTIONS: readonly NavSection[] = [
     to: "/animals",
     match: ["/animals", "/drugs", "/treatments", "/parasite-checks"],
     feature: "animals",
+    homeTileId: "animalHusbandry",
+    visibilityGroupsKey: "animalsGroups",
     requiresFarm: true,
     groups: [
-      { key: "registry", labelKey: "nav.animalGroups.registry" },
+      { key: "animals", labelKey: "nav.animalGroups.registry" },
       { key: "health", labelKey: "nav.animalGroups.health" },
-      { key: "analysis", labelKey: "nav.animalsExport" },
+      { key: "tools", labelKey: "nav.animalsExport" },
     ],
     items: [
-      { labelKey: "nav.animals", to: "/animals", groupKey: "registry" },
-      { labelKey: "nav.earTags", to: "/animals/ear-tags", groupKey: "registry" },
-      { labelKey: "nav.herds", to: "/animals/herds", groupKey: "registry" },
-      { labelKey: "nav.turnoutJournal", to: "/animals/turnout-journal", groupKey: "registry" },
-      { labelKey: "breeding.calendarTitle", to: "/animals/breeding-calendar", groupKey: "registry" },
-      { labelKey: "nav.tvdImport", to: "/animals/import", groupKey: "registry" },
-      { labelKey: "treatments.title", to: "/animals/treatments-journal", groupKey: "health" },
-      { labelKey: "nav.drugs", to: "/drugs", groupKey: "health" },
-      { labelKey: "parasiteChecks.title", to: "/animals/parasite-checks", groupKey: "health" },
-      { labelKey: "nav.animalsExport", to: "/animals/export", groupKey: "analysis" },
+      { labelKey: "nav.animals", to: "/animals", groupKey: "animals", visibilityItemId: "animals" },
+      { labelKey: "nav.earTags", to: "/animals/ear-tags", groupKey: "animals", visibilityItemId: "earTags" },
+      { labelKey: "nav.herds", to: "/animals/herds", groupKey: "animals", visibilityItemId: "herds" },
+      { labelKey: "nav.turnoutJournal", to: "/animals/turnout-journal", groupKey: "animals", visibilityItemId: "outdoorJournal" },
+      { labelKey: "breeding.calendarTitle", to: "/animals/breeding-calendar", groupKey: "animals", visibilityItemId: "breedingCalendar" },
+      { labelKey: "nav.tvdImport", to: "/animals/import", groupKey: "animals", visibilityItemId: "tvdImport" },
+      { labelKey: "treatments.title", to: "/animals/treatments-journal", groupKey: "health", visibilityItemId: "treatments" },
+      { labelKey: "nav.drugs", to: "/drugs", groupKey: "health", visibilityItemId: "drugs" },
+      { labelKey: "parasiteChecks.title", to: "/animals/parasite-checks", groupKey: "health", visibilityItemId: "parasiteChecks" },
+      { labelKey: "nav.animalsExport", to: "/animals/export", groupKey: "tools", visibilityItemId: "export" },
     ],
   },
   {
@@ -125,28 +139,30 @@ export const SECTIONS: readonly NavSection[] = [
     to: "/field-calendar/plots",
     match: ["/field-calendar"],
     feature: "field_calendar",
+    homeTileId: "fieldCalendar",
+    visibilityGroupsKey: "fieldCalendarGroups",
     requiresFarm: true,
     groups: [
       { key: "areas", labelKey: "nav.fieldGroups.areas" },
       { key: "crops", labelKey: "nav.fieldGroups.crops" },
       { key: "measures", labelKey: "nav.fieldGroups.measures" },
-      { key: "inputs", labelKey: "nav.fieldGroups.inputs" },
-      { key: "analysis", labelKey: "nav.fieldGroups.analysis" },
+      { key: "resources", labelKey: "nav.fieldGroups.inputs" },
+      { key: "tools", labelKey: "nav.fieldGroups.analysis" },
     ],
     items: [
       { labelKey: "nav.map", to: "/field-calendar/plots", groupKey: "areas" },
-      { labelKey: "nav.crops", to: "/field-calendar/crops", groupKey: "crops" },
-      { labelKey: "nav.cropFamilies", to: "/field-calendar/crop-families", groupKey: "crops" },
-      { labelKey: "nav.cropRotations", to: "/field-calendar/crop-rotations", groupKey: "crops" },
-      { labelKey: "nav.sowings", to: "/field-calendar/sowings", groupKey: "measures" },
-      { labelKey: "nav.tillages", to: "/field-calendar/tillages", groupKey: "measures" },
-      { labelKey: "nav.fertilizerApplications", to: "/field-calendar/fertilizer-applications", groupKey: "measures" },
-      { labelKey: "nav.cropProtectionApplications", to: "/field-calendar/crop-protection-applications", groupKey: "measures" },
-      { labelKey: "nav.harvests", to: "/field-calendar/harvests", groupKey: "measures" },
-      { labelKey: "nav.seeds", to: "/field-calendar/seeds", groupKey: "inputs" },
-      { labelKey: "nav.fertilizers", to: "/field-calendar/fertilizers", groupKey: "inputs" },
-      { labelKey: "nav.cropProtectionProducts", to: "/field-calendar/crop-protection-products", groupKey: "inputs" },
-      { labelKey: "nav.fieldCalendarExport", to: "/field-calendar/export", groupKey: "analysis" },
+      { labelKey: "nav.crops", to: "/field-calendar/crops", groupKey: "crops", visibilityItemId: "crops" },
+      { labelKey: "nav.cropFamilies", to: "/field-calendar/crop-families", groupKey: "crops", visibilityItemId: "cropFamilies" },
+      { labelKey: "nav.cropRotations", to: "/field-calendar/crop-rotations", groupKey: "crops", visibilityItemId: "cropRotations" },
+      { labelKey: "nav.sowings", to: "/field-calendar/sowings", groupKey: "measures", visibilityItemId: "sowings" },
+      { labelKey: "nav.tillages", to: "/field-calendar/tillages", groupKey: "measures", visibilityItemId: "tillages" },
+      { labelKey: "nav.fertilizerApplications", to: "/field-calendar/fertilizer-applications", groupKey: "measures", visibilityItemId: "fertilizerApplications" },
+      { labelKey: "nav.cropProtectionApplications", to: "/field-calendar/crop-protection-applications", groupKey: "measures", visibilityItemId: "cropProtectionApplications" },
+      { labelKey: "nav.harvests", to: "/field-calendar/harvests", groupKey: "measures", visibilityItemId: "harvests" },
+      { labelKey: "nav.seeds", to: "/field-calendar/seeds", groupKey: "resources", visibilityItemId: "seeds" },
+      { labelKey: "nav.fertilizers", to: "/field-calendar/fertilizers", groupKey: "resources", visibilityItemId: "fertilizers" },
+      { labelKey: "nav.cropProtectionProducts", to: "/field-calendar/crop-protection-products", groupKey: "resources", visibilityItemId: "cropProtectionProducts" },
+      { labelKey: "nav.fieldCalendarExport", to: "/field-calendar/export", groupKey: "tools", visibilityItemId: "export" },
     ],
   },
   {
@@ -207,6 +223,7 @@ export const SECTIONS: readonly NavSection[] = [
     icon: NotebookPen,
     to: "/journal",
     match: ["/journal"],
+    homeTileId: "journal",
     requiresFarm: true,
     items: [],
   },
@@ -216,6 +233,7 @@ export const SECTIONS: readonly NavSection[] = [
     icon: BookOpen,
     to: "/wiki",
     match: ["/wiki"],
+    homeTileId: "wiki",
     requiresFarm: true,
     items: [
       { labelKey: "nav.wiki", to: "/wiki" },
@@ -242,4 +260,64 @@ export function findActiveSection(pathname: string): NavSection | undefined {
   return SECTIONS.find((section) =>
     section.match.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/")),
   );
+}
+
+/**
+ * Applies the browser's feature visibility settings: hides sections/groups/items that are
+ * switched off and reorders the configurable sections and groups. Sections and groups without
+ * a config id keep their place. Routes stay reachable, this only affects navigation.
+ */
+export function applyFeatureVisibility(
+  sections: readonly NavSection[],
+  settings: FeatureVisibilitySettings,
+): NavSection[] {
+  const hiddenHomeTileIds = new Set(
+    settings.homeTiles.filter((tile) => !tile.visible).map((tile) => tile.id),
+  );
+  const orderedSections = reorderWithinSlots(
+    sections,
+    (section) => section.homeTileId,
+    settings.homeTiles.map((tile) => tile.id),
+  );
+
+  return orderedSections
+    .filter((section) => !section.homeTileId || !hiddenHomeTileIds.has(section.homeTileId))
+    .map((section) => applySectionVisibility(section, settings));
+}
+
+/** Hides and reorders the groups and items of one section; keeps the section itself even if its area is hidden. */
+export function applySectionVisibility(
+  section: NavSection,
+  settings: FeatureVisibilitySettings,
+): NavSection {
+  if (!section.visibilityGroupsKey) return section;
+  const groupConfigs = settings[section.visibilityGroupsKey];
+  const hiddenGroupIds = new Set(
+    groupConfigs.filter((group) => !group.visible).map((group) => group.groupId),
+  );
+  // Items of a hidden group count as hidden too
+  const hiddenItemIds = new Set(
+    groupConfigs.flatMap((group) =>
+      group.items
+        .filter((item) => !group.visible || !item.visible)
+        .map((item) => item.itemId),
+    ),
+  );
+  // Groups without a config (e.g. the field map) stay where they are
+  const configuredGroupIds = groupConfigs.map((group) => group.groupId);
+  const groups = reorderWithinSlots(
+    section.groups ?? [],
+    (group) => (configuredGroupIds.includes(group.key) ? group.key : undefined),
+    configuredGroupIds,
+  ).filter((group) => !hiddenGroupIds.has(group.key));
+  const items = section.items.filter(
+    (item) => !item.visibilityItemId || !hiddenItemIds.has(item.visibilityItemId),
+  );
+  // The rail link points at the first visible page when its default page is hidden
+  const firstVisibleItem = groups
+    .flatMap((group) => items.filter((item) => item.groupKey === group.key))
+    .at(0);
+  const sectionTargetVisible = items.some((item) => item.to === section.to);
+  const to = sectionTargetVisible || !firstVisibleItem ? section.to : firstVisibleItem.to;
+  return { ...section, groups, items, to };
 }

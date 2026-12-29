@@ -379,6 +379,15 @@
   },
   "settings": {
     "title": "Impostazioni",
+    "featureVisibility": {
+      "title": "Aree e funzioni",
+      "description": "Nascondi le aree e le pagine di cui non hai bisogno e modificane l'ordine nella navigazione. Le pagine nascoste restano raggiungibili tramite link diretti.",
+      "browserOnlyNote": "Queste impostazioni vengono salvate solo in questo browser. Potrebbero essere diverse in altri browser, su altri dispositivi e nell'app.",
+      "mainAreas": "Aree principali",
+      "moveUp": "Sposta su",
+      "moveDown": "Sposta giù",
+      "reset": "Ripristina"
+    },
     "language": "Lingua",
     "account": "Account",
     "loggedInAs": "Accesso come",

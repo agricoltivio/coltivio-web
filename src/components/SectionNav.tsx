@@ -11,7 +11,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { meQueryOptions } from "@/api/user.queries";
 import { cn } from "@/lib/utils";
-import { findActiveSection, type NavSubItem } from "@/components/navigation/navConfig";
+import {
+  applySectionVisibility,
+  findActiveSection,
+  type NavSubItem,
+} from "@/components/navigation/navConfig";
+import { useFeatureVisibility } from "@/context/FeatureVisibilityContext";
 
 /**
  * Second-tier navigation, rendered as a horizontal bar in the top strip.
@@ -27,7 +32,15 @@ export function SectionNav() {
   const meQuery = useQuery(meQueryOptions());
   const isModerator = meQuery.data?.isWikiModerator ?? false;
 
-  const section = findActiveSection(pathname);
+  const { featureVisibility } = useFeatureVisibility();
+
+  // Match on all sections so hidden areas still get their bar when opened via a direct link,
+  // then take the version with the hidden groups/items removed
+  const matchedSection = findActiveSection(pathname);
+  const section = useMemo(
+    () => matchedSection && applySectionVisibility(matchedSection, featureVisibility),
+    [matchedSection, featureVisibility],
+  );
 
   const visibleItems = useMemo(
     () => (section?.items ?? []).filter((item) => !item.moderatorOnly || isModerator),

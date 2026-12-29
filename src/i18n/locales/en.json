@@ -379,6 +379,15 @@
   },
   "settings": {
     "title": "Settings",
+    "featureVisibility": {
+      "title": "Areas & features",
+      "description": "Hide areas and pages you don't need and change their order in the navigation. Hidden pages stay reachable via direct links.",
+      "browserOnlyNote": "These settings are stored in this browser only. They may be different in other browsers, on other devices and in the app.",
+      "mainAreas": "Main areas",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "reset": "Reset"
+    },
     "language": "Language",
     "account": "Account",
     "loggedInAs": "Logged in as",
