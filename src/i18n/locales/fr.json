@@ -230,6 +230,8 @@
     "batchEdit": "Modifier les champs",
     "batchEditCount": "Modifier {{count}} animaux",
     "batchApply": "Appliquer à {{count}} animal(aux)",
+    "batchDelete": "Supprimer {{count}} animal(aux)",
+    "batchDeleteConfirm": "Veux-tu vraiment supprimer {{count}} animal(aux) ? Leurs entrées de journal, traitements et appartenances aux troupeaux seront aussi supprimés. Cette action est irréversible.",
     "showLivingOnly": "Afficher les vivants uniquement",
     "import": "Importer",
     "importTitle": "Importer des animaux",

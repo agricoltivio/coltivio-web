@@ -11,6 +11,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -142,6 +153,27 @@ function Animals() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["animals", false] });
+      setBatchSheetOpen(false);
+      setRowSelection({});
+    },
+  });
+
+  // The IDs go in the query string, so large selections are deleted in chunks to keep URLs short
+  const batchDeleteMutation = useMutation({
+    mutationFn: async (animalIds: string[]) => {
+      const chunkSize = 50;
+      for (let start = 0; start < animalIds.length; start += chunkSize) {
+        const response = await apiClient.DELETE("/v1/animals", {
+          params: { query: { animalIds: animalIds.slice(start, start + chunkSize) } },
+        });
+        if (response.error) throw new Error(t("common.error"));
+      }
+    },
+    onSettled: () => {
+      // Also after a failed chunk, the earlier chunks are already gone
+      queryClient.invalidateQueries({ queryKey: ["animals"] });
+    },
+    onSuccess: () => {
       setBatchSheetOpen(false);
       setRowSelection({});
     },
@@ -577,6 +609,42 @@ function Animals() {
                 ? t("common.loading")
                 : t("animals.batchApply", { count: selectedIds.length })}
             </Button>
+
+            <div className="border-t pt-4">
+              {batchDeleteMutation.error && (
+                <p className="text-destructive text-sm mb-2">{batchDeleteMutation.error.message}</p>
+              )}
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    variant="destructive"
+                    className="w-full"
+                    disabled={selectedIds.length === 0 || batchDeleteMutation.isPending}
+                  >
+                    {batchDeleteMutation.isPending
+                      ? t("common.loading")
+                      : t("animals.batchDelete", { count: selectedIds.length })}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t("common.confirm")}</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t("animals.batchDeleteConfirm", { count: selectedIds.length })}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => batchDeleteMutation.mutate(selectedIds)}
+                      className="bg-destructive text-white hover:bg-destructive/90"
+                    >
+                      {t("common.delete")}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
           </div>
         </SheetContent>
       </Sheet>
