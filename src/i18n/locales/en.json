@@ -230,6 +230,8 @@
     "batchEdit": "Edit fields",
     "batchEditCount": "Edit {{count}} animals",
     "batchApply": "Apply to {{count}} animal(s)",
+    "batchDelete": "Delete {{count}} animal(s)",
+    "batchDeleteConfirm": "Do you really want to delete {{count}} animal(s)? Their journal entries, treatments and herd memberships are deleted too. This cannot be undone.",
     "showLivingOnly": "Show living only",
     "import": "Import",
     "importTitle": "Import animals",

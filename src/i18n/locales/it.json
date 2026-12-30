@@ -230,6 +230,8 @@
     "batchEdit": "Modifica campi",
     "batchEditCount": "Modifica {{count}} animali",
     "batchApply": "Applica a {{count}} animale/i",
+    "batchDelete": "Elimina {{count}} animale/i",
+    "batchDeleteConfirm": "Vuoi davvero eliminare {{count}} animale/i? Anche le voci del diario, i trattamenti e le appartenenze alle mandrie verranno eliminati. Questa azione è irreversibile.",
     "showLivingOnly": "Mostra solo i vivi",
     "import": "Importa",
     "importTitle": "Importa animali",

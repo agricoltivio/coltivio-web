@@ -231,6 +231,8 @@
     "batchEdit": "Felder bearbeiten",
     "batchEditCount": "{{count}} Tiere bearbeiten",
     "batchApply": "Auf {{count}} Tier(e) anwenden",
+    "batchDelete": "{{count}} Tier(e) löschen",
+    "batchDeleteConfirm": "Möchtest du {{count}} Tier(e) wirklich löschen? Ihre Journaleinträge, Behandlungen und Herdenzugehörigkeiten werden mitgelöscht. Das kann nicht rückgängig gemacht werden.",
     "import": "Importieren",
     "importTitle": "Tiere importieren",
     "importDescription": "Lade eine Excel-Datei hoch, um Tiere zu importieren. Die Datei sollte Spalten für Ohrmarkennummer, Name, Geburtsdatum, Geschlecht, Mutter-Ohrmarke und Vater-Ohrmarke enthalten.",
