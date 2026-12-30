@@ -174,7 +174,6 @@ function Animals() {
       queryClient.invalidateQueries({ queryKey: ["animals"] });
     },
     onSuccess: () => {
-      setBatchSheetOpen(false);
       setRowSelection({});
     },
   });
@@ -346,9 +345,40 @@ function Animals() {
         filterSlot={
           <>
           {canWriteAnimals && selectedIds.length > 0 && (
-            <Button className="ml-auto" onClick={() => setBatchSheetOpen(true)}>
-              {t("animals.batchEditCount", { count: selectedIds.length })}
-            </Button>
+            <div className="ml-auto flex items-center gap-2">
+              {batchDeleteMutation.error && (
+                <p className="text-destructive text-sm">{batchDeleteMutation.error.message}</p>
+              )}
+              <Button onClick={() => setBatchSheetOpen(true)}>
+                {t("animals.batchEditCount", { count: selectedIds.length })}
+              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="destructive" disabled={batchDeleteMutation.isPending}>
+                    {batchDeleteMutation.isPending
+                      ? t("common.loading")
+                      : t("animals.batchDelete", { count: selectedIds.length })}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t("common.confirm")}</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t("animals.batchDeleteConfirm", { count: selectedIds.length })}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => batchDeleteMutation.mutate(selectedIds)}
+                      className="bg-destructive text-white hover:bg-destructive/90"
+                    >
+                      {t("common.delete")}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
           )}
           <Popover>
             <PopoverTrigger asChild>
@@ -610,41 +640,6 @@ function Animals() {
                 : t("animals.batchApply", { count: selectedIds.length })}
             </Button>
 
-            <div className="border-t pt-4">
-              {batchDeleteMutation.error && (
-                <p className="text-destructive text-sm mb-2">{batchDeleteMutation.error.message}</p>
-              )}
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="destructive"
-                    className="w-full"
-                    disabled={selectedIds.length === 0 || batchDeleteMutation.isPending}
-                  >
-                    {batchDeleteMutation.isPending
-                      ? t("common.loading")
-                      : t("animals.batchDelete", { count: selectedIds.length })}
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>{t("common.confirm")}</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      {t("animals.batchDeleteConfirm", { count: selectedIds.length })}
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-                    <AlertDialogAction
-                      onClick={() => batchDeleteMutation.mutate(selectedIds)}
-                      className="bg-destructive text-white hover:bg-destructive/90"
-                    >
-                      {t("common.delete")}
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
           </div>
         </SheetContent>
       </Sheet>
