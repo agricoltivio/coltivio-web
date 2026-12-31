@@ -10194,7 +10194,7 @@ export interface components {
                     /** @enum {string|null} */
                     drugDoseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
                     /** @enum {string|null} */
-                    drugDosePerUnit: "kg" | "animal" | "day" | "total_amount" | null;
+                    drugDosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
                     drugDoseValue: number | null;
                     drugReceivedFrom: string | null;
                     isAntibiotic: boolean;
@@ -11851,7 +11851,7 @@ export interface components {
                         /** @enum {string} */
                         doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop";
                         /** @enum {string} */
-                        dosePerUnit: "kg" | "animal" | "day" | "total_amount";
+                        dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount";
                         doseValue: number;
                         milkWaitingDays: number;
                         meatWaitingDays: number;
@@ -11878,7 +11878,7 @@ export interface components {
                     /** @enum {string} */
                     doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop";
                     /** @enum {string} */
-                    dosePerUnit: "kg" | "animal" | "day" | "total_amount";
+                    dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount";
                     doseValue: number;
                     milkWaitingDays: number;
                     meatWaitingDays: number;
@@ -11900,7 +11900,7 @@ export interface components {
                 /** @enum {string} */
                 doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop";
                 /** @enum {string} */
-                dosePerUnit: "kg" | "animal" | "day" | "total_amount";
+                dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount";
                 milkWaitingDays: number;
                 meatWaitingDays: number;
                 organsWaitingDays: number;
@@ -11923,7 +11923,7 @@ export interface components {
                     /** @enum {string} */
                     doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop";
                     /** @enum {string} */
-                    dosePerUnit: "kg" | "animal" | "day" | "total_amount";
+                    dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount";
                     doseValue: number;
                     milkWaitingDays: number;
                     meatWaitingDays: number;
@@ -11948,7 +11948,7 @@ export interface components {
                     /** @enum {string} */
                     doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop";
                     /** @enum {string} */
-                    dosePerUnit: "kg" | "animal" | "day" | "total_amount";
+                    dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount";
                     doseValue: number;
                     milkWaitingDays: number;
                     meatWaitingDays: number;
@@ -11968,7 +11968,7 @@ export interface components {
                 /** @enum {string} */
                 doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop";
                 /** @enum {string} */
-                dosePerUnit: "kg" | "animal" | "day" | "total_amount";
+                dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount";
                 milkWaitingDays: number;
                 meatWaitingDays: number;
                 organsWaitingDays: number;
@@ -12660,7 +12660,7 @@ export interface components {
                     /** @enum {string|null} */
                     drugDoseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
                     /** @enum {string|null} */
-                    drugDosePerUnit: "kg" | "animal" | "day" | "total_amount" | null;
+                    drugDosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
                     drugDoseValue: number | null;
                     drugReceivedFrom: string | null;
                     isAntibiotic: boolean;
@@ -12757,7 +12757,7 @@ export interface components {
                             /** @enum {string|null} */
                             doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
                             /** @enum {string|null} */
-                            dosePerUnit: "kg" | "animal" | "day" | "total_amount" | null;
+                            dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
                             doseValue: number;
                             milkWaitingDays: number;
                             meatWaitingDays: number;
@@ -12776,7 +12776,7 @@ export interface components {
                 /** @enum {string|null} */
                 drugDoseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
                 /** @enum {string|null} */
-                drugDosePerUnit: "kg" | "animal" | "day" | "total_amount" | null;
+                drugDosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
                 drugDoseValue: number | null;
                 drugReceivedFrom: string | null;
                 isAntibiotic: boolean;
@@ -12850,7 +12850,7 @@ export interface components {
             /** @enum {string|null} */
             drugDoseUnit?: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
             /** @enum {string|null} */
-            drugDosePerUnit?: "kg" | "animal" | "day" | "total_amount" | null;
+            drugDosePerUnit?: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
             drugDoseValue?: number | null;
             drugReceivedFrom?: string | null;
             /** @default false */
@@ -12874,7 +12874,7 @@ export interface components {
                 /** @enum {string|null} */
                 drugDoseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
                 /** @enum {string|null} */
-                drugDosePerUnit: "kg" | "animal" | "day" | "total_amount" | null;
+                drugDosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
                 drugDoseValue: number | null;
                 drugReceivedFrom: string | null;
                 isAntibiotic: boolean;
@@ -12971,7 +12971,7 @@ export interface components {
                         /** @enum {string|null} */
                         doseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
                         /** @enum {string|null} */
-                        dosePerUnit: "kg" | "animal" | "day" | "total_amount" | null;
+                        dosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
                         doseValue: number;
                         milkWaitingDays: number;
                         meatWaitingDays: number;
@@ -12988,7 +12988,7 @@ export interface components {
                 /** @enum {string|null} */
                 drugDoseUnit: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
                 /** @enum {string|null} */
-                drugDosePerUnit: "kg" | "animal" | "day" | "total_amount" | null;
+                drugDosePerUnit: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
                 drugDoseValue: number | null;
                 drugReceivedFrom: string | null;
                 isAntibiotic: boolean;
@@ -13062,7 +13062,7 @@ export interface components {
             /** @enum {string|null} */
             drugDoseUnit?: "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop" | null;
             /** @enum {string|null} */
-            drugDosePerUnit?: "kg" | "animal" | "day" | "total_amount" | null;
+            drugDosePerUnit?: "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount" | null;
             drugDoseValue?: number | null;
             drugReceivedFrom?: string | null;
             isAntibiotic?: boolean;
