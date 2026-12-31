@@ -11958,6 +11958,7 @@ export interface components {
         };
         PatchV1DrugsByIdDrugIdRequestBody: {
             name?: string;
+            receivedFrom?: string;
             isAntibiotic?: boolean;
             criticalAntibiotic?: boolean;
             notes?: string;

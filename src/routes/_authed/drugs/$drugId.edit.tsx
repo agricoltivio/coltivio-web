@@ -19,6 +19,7 @@ function formDataToApiBody(data: DrugFormData) {
     notes: data.notes || undefined,
     isAntibiotic: data.isAntibiotic,
     criticalAntibiotic: data.criticalAntibiotic,
+    receivedFrom: data.receivedFrom,
     drugTreatment: data.drugTreatment,
   };
 }
