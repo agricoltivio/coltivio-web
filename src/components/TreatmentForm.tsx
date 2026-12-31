@@ -43,7 +43,7 @@ export interface TreatmentFormData {
   drugDoseUnit: DrugTreatment["doseUnit"] | null;
   drugDosePerUnit: DrugTreatment["dosePerUnit"] | null;
   drugReceivedFrom: string | null;
-  // Weight and amount of every animal for per-kg doses (empty otherwise), stored by the server as sent
+  // Weight and amount of every animal for doses per kg or 100 kg (empty otherwise), stored by the server as sent
   animalWeights?: { animalId: string; weightKg: number | null }[];
   effectiveDoseOverrides?: { animalId: string; effectiveDoseValue: number | null }[];
 }
@@ -61,6 +61,12 @@ export interface TreatmentFormProps {
   defaultValues?: {
     animalIds?: string[];
   };
+}
+
+type WeightDosePerUnit = "kg" | "hundred_kg";
+
+function isWeightDosePerUnit(dosePerUnit: string | null | undefined): dosePerUnit is WeightDosePerUnit {
+  return dosePerUnit === "kg" || dosePerUnit === "hundred_kg";
 }
 
 export function TreatmentForm({
@@ -132,10 +138,16 @@ export function TreatmentForm({
   // Effective amounts the user typed, keyed by animal id
   const [effectiveDoseInputs, setEffectiveDoseInputs] = useState<Record<string, string>>({});
 
-  function computeEffectiveDoseValue(weightKg: number | null, doseValue: number | string | null | undefined) {
+  function computeEffectiveDoseValue(
+    weightKg: number | null,
+    doseValue: number | string | null | undefined,
+    dosePerUnit: WeightDosePerUnit,
+  ) {
     const parsedDoseValue = typeof doseValue === "number" ? doseValue : parseFloat(doseValue ?? "");
     if (weightKg == null || !Number.isFinite(parsedDoseValue)) return null;
-    return Math.round(weightKg * parsedDoseValue * 1000) / 1000;
+    // Per kg, or per 100 kg body weight (common for cattle)
+    const weightDivisor = dosePerUnit === "hundred_kg" ? 100 : 1;
+    return Math.round(((weightKg * parsedDoseValue) / weightDivisor) * 1000) / 1000;
   }
 
   // Same weight the server uses (resolveAnimalDoses): the weight stored at treatment time as long as the
@@ -162,7 +174,13 @@ export function TreatmentForm({
     const isManual =
       storedEffectiveDoseValue != null &&
       storedEffectiveDoseValue !==
-        computeEffectiveDoseValue(storedDose?.animalWeightKg ?? null, treatment?.drugDoseValue);
+        (isWeightDosePerUnit(treatment?.drugDosePerUnit)
+          ? computeEffectiveDoseValue(
+              storedDose?.animalWeightKg ?? null,
+              treatment?.drugDoseValue,
+              treatment.drugDosePerUnit,
+            )
+          : null);
     return {
       animal,
       weightKg,
@@ -192,21 +210,21 @@ export function TreatmentForm({
 
   function submitWithDoses(data: TreatmentFormData) {
     if (
-      data.drugDosePerUnit === "kg" &&
+      isWeightDosePerUnit(data.drugDosePerUnit) &&
       data.animalIds.some((animalId) => invalidAmountAnimalIds.has(animalId))
     ) {
       setShowAmountErrors(true);
       return;
     }
-    // Weight and amount of every animal for per-kg doses, the API stores them as sent and derives nothing.
+    // Weight and amount of every animal for doses per kg or 100 kg, the API stores them as sent and derives nothing.
     // The amount is the typed one, else one entered by hand earlier, else dose × weight (also for a cleared input).
-    const perKgDose = data.drugDosePerUnit === "kg";
+    const weightDosePerUnit = isWeightDosePerUnit(data.drugDosePerUnit) ? data.drugDosePerUnit : null;
     onSubmit({
       ...data,
-      animalWeights: perKgDose
+      animalWeights: weightDosePerUnit
         ? data.animalIds.map((animalId) => ({ animalId, weightKg: doseInfo(animalId).weightKg }))
         : [],
-      effectiveDoseOverrides: perKgDose
+      effectiveDoseOverrides: weightDosePerUnit
         ? data.animalIds.map((animalId) => {
             const typedInput = effectiveDoseInputs[animalId];
             if (typedInput !== undefined && typedInput.trim() !== "") {
@@ -217,7 +235,7 @@ export function TreatmentForm({
             if (typedInput === undefined && manualEffectiveDoseValue != null) {
               return { animalId, effectiveDoseValue: manualEffectiveDoseValue };
             }
-            return { animalId, effectiveDoseValue: computeEffectiveDoseValue(weightKg, data.drugDoseValue) };
+            return { animalId, effectiveDoseValue: computeEffectiveDoseValue(weightKg, data.drugDoseValue, weightDosePerUnit) };
           })
         : [],
     });
@@ -236,7 +254,7 @@ export function TreatmentForm({
   const weightQueries = useQueries({
     queries: watchedAnimalIds.map((animalId) => ({
       ...animalWeightsQueryOptions(animalId),
-      enabled: watchedDosePerUnit === "kg",
+      enabled: isWeightDosePerUnit(watchedDosePerUnit),
     })),
   });
   const weightsFailed = weightQueries.some((query) => query.isError);
@@ -509,20 +527,20 @@ export function TreatmentForm({
               <FieldLabel htmlFor="drugDosePerUnit" optional>{t("treatments.drugDosePerUnit")}</FieldLabel>
               <select id="drugDosePerUnit" className="w-full border rounded px-3 py-2 text-sm" {...register("drugDosePerUnit")}>
                 <option value="">-</option>
-                {(["kg", "animal", "day", "total_amount"] as const).map((u) => (
+                {(["kg", "hundred_kg", "animal", "day", "total_amount"] as const).map((u) => (
                   <option key={u} value={u}>{t(`drugs.dosePerUnits.${u}`)}</option>
                 ))}
               </select>
             </Field>
           </FieldGroup>
-          {watchedDosePerUnit === "kg" && watchedAnimalIds.length > 0 && (
+          {isWeightDosePerUnit(watchedDosePerUnit) && watchedAnimalIds.length > 0 && (
             <div className="mt-7 rounded-md border p-4">
               <div className="mb-3 text-sm font-medium">{t("breeding.weightPerAnimal")}</div>
               <div className="space-y-3">
                 {watchedAnimalIds.map((animalId) => {
                   const { animal, weightKg, weightDate, weightStatus, manualEffectiveDoseValue } = doseInfo(animalId);
                   if (!animal) return null;
-                  const computedEffectiveDoseValue = computeEffectiveDoseValue(weightKg, watchedDoseValue);
+                  const computedEffectiveDoseValue = computeEffectiveDoseValue(weightKg, watchedDoseValue, watchedDosePerUnit);
                   const shownEffectiveDoseValue = manualEffectiveDoseValue ?? computedEffectiveDoseValue;
                   const effectiveDoseInput =
                     effectiveDoseInputs[animalId] ??
@@ -680,7 +698,7 @@ export function TreatmentForm({
           disabled={
             isSubmitting ||
             mixedAnimalTypes ||
-            (watchedDosePerUnit === "kg" &&
+            (isWeightDosePerUnit(watchedDosePerUnit) &&
               watchedAnimalIds.some((animalId) => doseInfo(animalId).weightStatus !== "ready"))
           }
         >

@@ -651,6 +651,7 @@
     },
     "dosePerUnits": {
       "kg": "kg",
+      "hundred_kg": "100 kg",
       "animal": "Animale",
       "day": "Giorno",
       "total_amount": "Quantità totale"

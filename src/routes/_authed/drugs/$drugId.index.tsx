@@ -170,7 +170,7 @@ function DrugDetailPage() {
                       </TableCell>
                       <TableCell>{dt.doseValue}</TableCell>
                       <TableCell>{dt.doseUnit}</TableCell>
-                      <TableCell>{dt.dosePerUnit}</TableCell>
+                      <TableCell>{t(`drugs.dosePerUnits.${dt.dosePerUnit}`)}</TableCell>
                       <TableCell>{dt.milkWaitingDays}</TableCell>
                       <TableCell>{dt.meatWaitingDays}</TableCell>
                       <TableCell>{dt.organsWaitingDays}</TableCell>
