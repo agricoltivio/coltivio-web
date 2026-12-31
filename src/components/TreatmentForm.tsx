@@ -43,7 +43,7 @@ export interface TreatmentFormData {
   drugDoseUnit: DrugTreatment["doseUnit"] | null;
   drugDosePerUnit: DrugTreatment["dosePerUnit"] | null;
   drugReceivedFrom: string | null;
-  // Weight and amount of every animal for doses per kg or 100 kg (empty otherwise), stored by the server as sent
+  // Weight and amount of every animal for doses per kg, 10 kg or 100 kg (empty otherwise), stored by the server as sent
   animalWeights?: { animalId: string; weightKg: number | null }[];
   effectiveDoseOverrides?: { animalId: string; effectiveDoseValue: number | null }[];
 }
@@ -63,10 +63,12 @@ export interface TreatmentFormProps {
   };
 }
 
-type WeightDosePerUnit = "kg" | "hundred_kg";
+type WeightDosePerUnit = "kg" | "ten_kg" | "hundred_kg";
+
+const WEIGHT_DIVISOR: Record<WeightDosePerUnit, number> = { kg: 1, ten_kg: 10, hundred_kg: 100 };
 
 function isWeightDosePerUnit(dosePerUnit: string | null | undefined): dosePerUnit is WeightDosePerUnit {
-  return dosePerUnit === "kg" || dosePerUnit === "hundred_kg";
+  return dosePerUnit === "kg" || dosePerUnit === "ten_kg" || dosePerUnit === "hundred_kg";
 }
 
 export function TreatmentForm({
@@ -145,9 +147,8 @@ export function TreatmentForm({
   ) {
     const parsedDoseValue = typeof doseValue === "number" ? doseValue : parseFloat(doseValue ?? "");
     if (weightKg == null || !Number.isFinite(parsedDoseValue)) return null;
-    // Per kg, or per 100 kg body weight (common for cattle)
-    const weightDivisor = dosePerUnit === "hundred_kg" ? 100 : 1;
-    return Math.round(((weightKg * parsedDoseValue) / weightDivisor) * 1000) / 1000;
+    // Per kg, 10 kg or 100 kg body weight (common for cattle)
+    return Math.round(((weightKg * parsedDoseValue) / WEIGHT_DIVISOR[dosePerUnit]) * 1000) / 1000;
   }
 
   // Same weight the server uses (resolveAnimalDoses): the weight stored at treatment time as long as the
@@ -216,7 +217,7 @@ export function TreatmentForm({
       setShowAmountErrors(true);
       return;
     }
-    // Weight and amount of every animal for doses per kg or 100 kg, the API stores them as sent and derives nothing.
+    // Weight and amount of every animal for doses per kg, 10 kg or 100 kg, the API stores them as sent and derives nothing.
     // The amount is the typed one, else one entered by hand earlier, else dose × weight (also for a cleared input).
     const weightDosePerUnit = isWeightDosePerUnit(data.drugDosePerUnit) ? data.drugDosePerUnit : null;
     onSubmit({
@@ -527,7 +528,7 @@ export function TreatmentForm({
               <FieldLabel htmlFor="drugDosePerUnit" optional>{t("treatments.drugDosePerUnit")}</FieldLabel>
               <select id="drugDosePerUnit" className="w-full border rounded px-3 py-2 text-sm" {...register("drugDosePerUnit")}>
                 <option value="">-</option>
-                {(["kg", "hundred_kg", "animal", "day", "total_amount"] as const).map((u) => (
+                {(["kg", "ten_kg", "hundred_kg", "animal", "day", "total_amount"] as const).map((u) => (
                   <option key={u} value={u}>{t(`drugs.dosePerUnits.${u}`)}</option>
                 ))}
               </select>

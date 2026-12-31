@@ -651,6 +651,7 @@
     },
     "dosePerUnits": {
       "kg": "kg",
+      "ten_kg": "10 kg",
       "hundred_kg": "100 kg",
       "animal": "Tier",
       "day": "Tag",

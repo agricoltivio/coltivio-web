@@ -18,7 +18,7 @@ import { Trash2 } from "lucide-react";
 import { DiscardChangesPrompt } from "@/components/DiscardChangesPrompt";
 
 type DoseUnit = "tablet" | "capsule" | "patch" | "dose" | "mg" | "mcg" | "g" | "ml" | "drop";
-type DosePerUnit = "kg" | "hundred_kg" | "animal" | "day" | "total_amount";
+type DosePerUnit = "kg" | "ten_kg" | "hundred_kg" | "animal" | "day" | "total_amount";
 
 interface DrugTreatmentFormData {
   animalType: AnimalType;
@@ -58,7 +58,7 @@ export function drugFormDataToApiBody(data: DrugFormData) {
 }
 
 const DOSE_UNITS: DoseUnit[] = ["tablet", "capsule", "patch", "dose", "mg", "mcg", "g", "ml", "drop"];
-const DOSE_PER_UNITS: DosePerUnit[] = ["kg", "hundred_kg", "animal", "day", "total_amount"];
+const DOSE_PER_UNITS: DosePerUnit[] = ["kg", "ten_kg", "hundred_kg", "animal", "day", "total_amount"];
 
 export function DrugForm({ drug, onSubmit, isSubmitting = false }: DrugFormProps) {
   const { t } = useTranslation();
